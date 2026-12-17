@@ -2,6 +2,7 @@
 
 import React, { useId, useState } from "react";
 import { playSound } from "@/lib/sound";
+import { HandNudge } from "@/components/ui/HandNudge";
 
 const TenantId = {
   A: "a",
@@ -202,7 +203,12 @@ export function HashmatoRequestTracer() {
     <figure className="space-y-3">
       <div className="overflow-hidden rounded-[12px] border border-[var(--line)] bg-[var(--paper)]">
         {/* Header + segmented selectors */}
-        <div className="flex flex-col gap-5 border-b border-[var(--line)] bg-[var(--paper-2)]/50 p-4 md:p-5">
+        <div className="relative flex flex-col gap-5 border-b border-[var(--line)] bg-[var(--paper-2)]/50 p-4 md:p-5">
+          <HandNudge
+            label="Switch tenant or request"
+            arrow="down-left"
+            className="top-4 right-5 !hidden lg:!flex"
+          />
           <div className="space-y-1">
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--ink)]">
               <span
