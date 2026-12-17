@@ -668,7 +668,7 @@ export const caseStudies: CaseStudy[] = [
         context: "Shipped for a Vietnamese government client, with a full audit trail.",
       },
     ],
-    stack: ["React", "React Flow", "TypeScript", "Python", "FastAPI", "PostgreSQL", "React Native", "Flutter", "Docker"],
+    stack: ["React", "React Flow", "TypeScript", "Python", "FastAPI", "PostgreSQL", "React Native", "Flutter", "Docker", "CI/CD"],
     related: ["app-builder", "cocoding"],
     seoDescription:
       "Case study: the React Flow graph engine behind iGOT.ai’s no-code AI agent builder, and leading 7 engineers across 5 AI products as engineering manager.",
