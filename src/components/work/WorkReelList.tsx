@@ -1,0 +1,81 @@
+"use client";
+
+import React from "react";
+import { caseStudies } from "@/data/case-studies";
+import { CaseStudyShowcase } from "@/components/showcases/CaseStudyShowcase";
+import { MeasureFrame } from "@/components/motion/MeasureFrame";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { PillButton } from "@/components/ui/PillButton";
+import { BrowserBar } from "@/components/ui/BrowserBar";
+
+export function WorkReelList() {
+  return (
+    <section data-chapter="Reels" className="shell space-y-24 pb-24 md:space-y-36">
+      {caseStudies.map((study, idx) => {
+        const reversed = idx % 2 === 1;
+        return (
+          <ScrollReveal
+            key={study.slug}
+            assemble
+            delayMs={60}
+            className="grid items-center gap-10 md:grid-cols-12 md:gap-12"
+          >
+            {/* 7-col browser-framed interactive reel */}
+            <div
+              data-loupe-target={idx === 0 ? "reel" : undefined}
+              className={`min-w-0 md:col-span-7 ${reversed ? "md:order-2" : "md:order-1"}`}
+            >
+              <MeasureFrame>
+                <div className="cx-body-clip overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]">
+                  <BrowserBar label={`${study.company.toLowerCase()}.com/${study.slug}`} />
+                  <div className="frame-bleed">
+                    <CaseStudyShowcase slug={study.slug} mode="compact" />
+                  </div>
+                </div>
+              </MeasureFrame>
+            </div>
+
+            {/* 5-col metadata column with ghost index */}
+            <div
+              className={`relative min-w-0 space-y-5 md:col-span-5 ${
+                reversed ? "md:order-1" : "md:order-2"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none block font-display text-[clamp(4.5rem,11vw,9.5rem)] leading-[0.82] font-semibold tracking-[-0.04em] text-[var(--ink)] opacity-[0.06] select-none"
+              >
+                {study.index}
+              </span>
+
+              <div className="-mt-6 space-y-3">
+                <div className="measure text-[var(--accent)]">
+                  {study.company} · {study.period}
+                </div>
+                <h2 className="display-3 text-[var(--ink)]">{study.title}</h2>
+                <p className="text-base leading-relaxed text-[var(--ink-2)]">{study.summary}</p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {study.disciplines.map((pill) => (
+                  <span
+                    key={pill}
+                    className="rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-2)]"
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <PillButton href={`/work/${study.slug}`} variant="secondary" magnetic={false}>
+                  See the case study
+                </PillButton>
+              </div>
+            </div>
+          </ScrollReveal>
+        );
+      })}
+    </section>
+  );
+}
