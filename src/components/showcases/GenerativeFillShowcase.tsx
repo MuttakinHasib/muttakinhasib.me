@@ -1,0 +1,166 @@
+"use client";
+
+import React, { useCallback, useState } from "react";
+import { playSound } from "@/lib/sound";
+import { GenFillPlate } from "./imagineart/GenFillPlate";
+import { CompositorPlate } from "./imagineart/CompositorPlate";
+import { CreativeAnalyzerPlate } from "./imagineart/CreativeAnalyzerPlate";
+import { CombineAvPlate } from "./imagineart/CombineAvPlate";
+import { HandNudge } from "@/components/ui/HandNudge";
+import { BrowserBar } from "@/components/ui/BrowserBar";
+
+type PlateId = "genfill" | "compositor" | "analyzer" | "combine";
+
+interface PlateMeta {
+  id: PlateId;
+  num: string;
+  label: string;
+  title: string;
+  caption: string;
+}
+
+const PLATES: PlateMeta[] = [
+  {
+    id: "genfill",
+    num: "01",
+    label: "Generative Fill",
+    title: "Generative Fill: In-Place Inpaint & Outpaint Editor",
+    caption:
+      "Paint masks directly on the canvas with brush, eraser, and undo history, or switch to Outpaint and drag the frame handles with aspect presets.",
+  },
+  {
+    id: "compositor",
+    num: "02",
+    label: "Compositor",
+    title: "Compositor: Multi-Layer Artboard Editor",
+    caption:
+      "Drag layers across the artboard with 5px center snap guides, adjust opacity and blend modes, align layers, or toggle Remove Background live.",
+  },
+  {
+    id: "analyzer",
+    num: "03",
+    label: "Creative Analyzer",
+    title: "Creative Analyzer: Brainsuite ACE Score & KPI Gauges",
+    caption:
+      "Switch between campaign creatives (Red 29, Amber 58, Green 80) to watch the ACE ring, 3-band meter, and six Brainsuite KPI gauges update live.",
+  },
+  {
+    id: "combine",
+    num: "04",
+    label: "Combine A/V",
+    title: "Combine Audio & Video: Tracker Timeline Node",
+    caption:
+      "Drag or edge-trim video and ElevenLabs audio clips on a 0.1s snap grid, scrub the synced playhead, mute tracks, and re-render stale outputs.",
+  },
+];
+
+function PlateView({ id, compact }: { id: PlateId; compact: boolean }) {
+  switch (id) {
+    case "genfill":
+      return <GenFillPlate compact={compact} />;
+    case "compositor":
+      return <CompositorPlate compact={compact} />;
+    case "analyzer":
+      return <CreativeAnalyzerPlate compact={compact} />;
+    case "combine":
+      return <CombineAvPlate compact={compact} />;
+  }
+}
+
+export function GenerativeFillShowcase({
+  mode = "compact",
+}: {
+  mode?: "compact" | "expanded";
+}) {
+  const [activeId, setActiveId] = useState<PlateId>("genfill");
+  const active = PLATES.find((p) => p.id === activeId) ?? PLATES[0];
+
+  const selectPlate = useCallback((id: PlateId) => {
+    playSound("tick");
+    setActiveId(id);
+  }, []);
+
+  return (
+    <div data-no-lens="true" className="relative space-y-4 [.frame-bleed_&]:space-y-0">
+      {/* Metic-exact Edge-to-Edge Browser Frame (zero inner padding, vector-sharp code) */}
+      <div
+        data-x="Cover"
+        data-note="Interactive Retina-sharp reconstruction of the shipped ImagineArt Flow tools."
+        className="overflow-hidden rounded-[12px] border border-[var(--line)] bg-[#0d0d10]"
+      >
+        {mode === "expanded" && (
+          <BrowserBar label="imagine.art" href="https://www.imagine.art" />
+        )}
+
+        <PlateView id={activeId} compact={mode === "compact"} />
+      </div>
+
+      {mode === "compact" && (
+        <HandNudge label="Try all four" arrow="left" className="right-5 bottom-[11px] !hidden lg:!flex" />
+      )}
+
+      {/* Outside Frame on Warm Paper Canvas: Switcher Pills (compact) or Caption + Pills (expanded) */}
+      <div
+        className={
+          mode === "compact"
+            ? "flex items-center justify-between gap-2 [.frame-bleed_&]:border-t [.frame-bleed_&]:border-[var(--line)] [.frame-bleed_&]:bg-[color-mix(in_srgb,var(--paper)_80%,transparent)] [.frame-bleed_&]:px-3 [.frame-bleed_&]:py-2.5"
+            : "flex flex-col gap-3 pt-1 lg:flex-row lg:items-start lg:justify-between"
+        }
+      >
+        {mode === "expanded" && (
+          <div className="min-w-0">
+            <p className="text-[14px] font-medium tracking-[-0.015em] text-[var(--ink)]">
+              <span className="mr-2 font-mono text-[11px] text-[var(--accent)]">
+                {active.num}
+              </span>
+              {active.title}
+            </p>
+            <p className="mt-1 max-w-[62ch] text-[13px] leading-[1.55] text-[var(--ink-2)]">
+              {active.caption}
+            </p>
+          </div>
+        )}
+
+        <div
+          role="tablist"
+          aria-label="ImagineArt creative studio tools"
+          onKeyDown={(e) => {
+            const idx = PLATES.findIndex((p) => p.id === activeId);
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              selectPlate(PLATES[(idx + 1) % PLATES.length].id);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              selectPlate(PLATES[(idx - 1 + PLATES.length) % PLATES.length].id);
+            }
+          }}
+          className={`flex items-center gap-1.5 ${
+            mode === "compact"
+              ? "min-w-0 flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              : "shrink-0 flex-wrap"
+          }`}
+        >
+          {PLATES.map((plate) => {
+            const isActive = plate.id === activeId;
+            return (
+              <button
+                key={plate.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => selectPlate(plate.id)}
+                className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none ${
+                  isActive
+                    ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
+                    : "border-[var(--line)] bg-transparent text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
+                }`}
+              >
+                {plate.num} {plate.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
