@@ -86,7 +86,7 @@ export function GenerativeFillShowcase({
       <div
         data-x="Cover"
         data-note="Interactive Retina-sharp reconstruction of the shipped ImagineArt Flow tools."
-        className="overflow-hidden rounded-[12px] border border-[var(--line)] bg-[#0d0d10]"
+        className="overflow-hidden rounded-[12px] border border-[var(--line)] bg-[var(--paper-2)]"
       >
         {mode === "expanded" && (
           <BrowserBar label="imagine.art" href="https://www.imagine.art" />
@@ -121,44 +121,54 @@ export function GenerativeFillShowcase({
           </div>
         )}
 
-        <div
-          role="tablist"
-          aria-label="ImagineArt creative studio tools"
-          onKeyDown={(e) => {
-            const idx = PLATES.findIndex((p) => p.id === activeId);
-            if (e.key === "ArrowRight") {
-              e.preventDefault();
-              selectPlate(PLATES[(idx + 1) % PLATES.length].id);
-            } else if (e.key === "ArrowLeft") {
-              e.preventDefault();
-              selectPlate(PLATES[(idx - 1 + PLATES.length) % PLATES.length].id);
-            }
-          }}
-          className={`flex items-center gap-1.5 ${
-            mode === "compact"
-              ? "min-w-0 flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              : "shrink-0 flex-wrap"
-          }`}
-        >
-          {PLATES.map((plate) => {
-            const isActive = plate.id === activeId;
-            return (
-              <button
-                key={plate.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => selectPlate(plate.id)}
-                className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none ${
-                  isActive
-                    ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
-                    : "border-[var(--line)] bg-transparent text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
-                }`}
-              >
-                {plate.num} {plate.label}
-              </button>
-            );
-          })}
+        <div className={mode === "compact" ? "min-w-0" : "relative shrink-0"}>
+          <div
+            role="tablist"
+            aria-label="ImagineArt creative studio tools"
+            onKeyDown={(e) => {
+              const idx = PLATES.findIndex((p) => p.id === activeId);
+              if (e.key === "ArrowRight") {
+                e.preventDefault();
+                selectPlate(PLATES[(idx + 1) % PLATES.length].id);
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                selectPlate(PLATES[(idx - 1 + PLATES.length) % PLATES.length].id);
+              }
+            }}
+            className={`flex items-center gap-1.5 ${
+              mode === "compact"
+                ? "min-w-0 flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                : "flex-wrap"
+            }`}
+          >
+            {PLATES.map((plate) => {
+              const isActive = plate.id === activeId;
+              return (
+                <button
+                  key={plate.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => selectPlate(plate.id)}
+                  className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none ${
+                    isActive
+                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
+                      : "border-[var(--line)] bg-transparent text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {plate.num} {plate.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {mode === "expanded" && (
+            <HandNudge
+              label="Try all four tools"
+              arrow="up-left"
+              className="top-[calc(100%+10px)] right-4 !hidden lg:!flex"
+            />
+          )}
         </div>
       </div>
     </div>

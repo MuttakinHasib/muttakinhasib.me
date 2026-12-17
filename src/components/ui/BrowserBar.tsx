@@ -37,7 +37,7 @@ export function BrowserBar({ label, href }: BrowserBarProps) {
   );
 
   return (
-    <div className="grid h-[44px] grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-3 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--paper)_80%,transparent)] px-3.5 backdrop-blur-xl backdrop-saturate-150">
+    <div className="grid h-[44px] grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-3 border-b border-[var(--line)] bg-[var(--paper)] px-3.5">
       <div className="flex items-center gap-2" aria-hidden="true">
         {LIGHTS.map((color) => (
           <span
