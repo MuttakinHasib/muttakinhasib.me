@@ -8,6 +8,8 @@ import { CaseStudyShowcase } from "@/components/showcases/CaseStudyShowcase";
 import { ArchitectureBlueprintGrid } from "@/components/showcases/ArchitectureBlueprintGrid";
 import { AppBuilderDeepDives } from "@/components/showcases/AppBuilderShowcase";
 import { CocodingDatabaseStudio } from "@/components/showcases/CocodingDatabaseStudio";
+import { HashmatoRequestTracer } from "@/components/showcases/HashmatoRequestTracer";
+import { IgotAgentRewirer } from "@/components/showcases/IgotAgentRewirer";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { BrowserBar } from "@/components/ui/BrowserBar";
@@ -349,6 +351,39 @@ export default async function CaseStudyDetailPage({
               <CocodingDatabaseStudio />
             </section>
           )}
+
+          {study.slug === "hashmato" && (
+            <section className="rule mt-16 space-y-8 pt-10 md:mt-24">
+              <div className="max-w-[68ch] space-y-3">
+                <p className="label text-[var(--steel)]">Inside the backend</p>
+                <h2 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
+                  Selected implementation details
+                </h2>
+                <p className="text-[var(--ink-2)]">
+                  Every tenant resolves its own payment adapter, delivery partner, pricing schedule,
+                  and PostgreSQL database through the same NestJS service interfaces.
+                </p>
+              </div>
+              <HashmatoRequestTracer />
+            </section>
+          )}
+
+          {study.slug === "igot" && (
+            <section className="rule mt-16 space-y-8 pt-10 md:mt-24">
+              <div className="max-w-[68ch] space-y-3">
+                <p className="label text-[var(--steel)]">Inside the graph engine</p>
+                <h2 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
+                  Edge-to-execution sync
+                </h2>
+                <p className="text-[var(--ink-2)]">
+                  In iGOT.ai Studio, the canvas is the program. Rewiring edges recomputes the
+                  topological run order immediately, refuses cycles, and reconciles optimistic nodes
+                  with the backend.
+                </p>
+              </div>
+              <IgotAgentRewirer />
+            </section>
+          )}
         </div>
       </section>
 
@@ -386,6 +421,22 @@ export default async function CaseStudyDetailPage({
               </div>
             ))}
           </div>
+
+          {study.implementation.length > 0 && (
+            <div className="mt-14">
+              <p className="label mb-6 text-[var(--steel)]">Selected implementation details</p>
+              <div className="grid gap-8 md:grid-cols-3">
+                {study.implementation.map((impl) => (
+                  <div key={impl.title} className="rule pt-4">
+                    <h3 className="font-display text-lg font-medium tracking-[-0.015em] text-[var(--ink)]">
+                      {impl.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">{impl.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="rule pt-12">
