@@ -36,3 +36,29 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Code rules
+
+- A function, method or constructor takes at most two positional parameters. With three or more, it takes one object parameter typed by a named `interface`/`type` declared at the top of the file, never an inline object type.
+- Enum-likes are a `const` object plus a same-named union type, never a TypeScript `enum`.
+- Conditional `className` lists (where `cn()` is used) go through the app's configured `cn()` in object notation (`cn('base', { 'opacity-50': isDisabled })`), never ternaries or string concatenation. See `docs/agents/rules/cn-object-notation.md`.
+- Import a symbol from where it lives. Never create a file that only re-exports another module, and never leave one behind when moving code: update every caller in the same change. Curated barrel `index.ts` files are the exception. See `docs/agents/rules/no-pass-through-re-exports.md`.
+
+## Commits
+
+A commit title is one line that completes "If merged, this commit will …": imperative, first letter capitalized, no `fix:`/`feat:`/`chore:` prefix, no attribution trailer. Multi-line only when the user asks. Before every commit, read `docs/agents/rules/commit-conventions.md`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked as local markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Uses the five default canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root, created lazily). See `docs/agents/domain.md`.
+
