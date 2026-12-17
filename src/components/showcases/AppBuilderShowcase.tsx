@@ -24,6 +24,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { StudioVaseSvg } from "./StudioVaseSvg";
 import { playSound } from "@/lib/sound";
+import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 type PlaygroundMode = "planner" | "group" | "lod" | "presets";
 type PortKind = "text" | "image" | "video" | "audio";
@@ -1319,6 +1320,7 @@ function StandaloneWorkflowCanvas({
   }, []);
 
   const canvasWrapRef = useRef<HTMLDivElement | null>(null);
+  useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.18, maxZoom: 1.4 });
 
   const fitOptions = useMemo(
     () =>
@@ -1790,10 +1792,12 @@ function StandaloneWorkflowCanvas({
             maxZoom={1.4}
             selectionOnDrag={fixedMode === "group"}
             selectionMode={SelectionMode.Partial}
-            panOnDrag={fixedMode === "group" ? [1, 2] : true}
+            panOnDrag={false}
+            panOnScroll={false}
             onNodesChange={fixedMode === "group" ? handleGroupNodesChange : undefined}
             zoomOnScroll={false}
             zoomOnPinch
+            zoomOnDoubleClick={false}
             preventScrolling={false}
             proOptions={{ hideAttribution: true }}
             onMove={(_evt, viewport: Viewport) => {

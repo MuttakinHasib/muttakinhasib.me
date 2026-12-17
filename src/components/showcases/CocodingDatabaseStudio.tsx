@@ -20,6 +20,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { playSound } from "@/lib/sound";
+import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 type TableId = "todo_tags" | "todos" | "tags" | "lists" | "sessions" | "users";
 
@@ -542,6 +543,8 @@ function DatabaseStudioInner() {
   );
 
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const canvasWrapRef = React.useRef<HTMLDivElement | null>(null);
+  useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.35, maxZoom: 1.35 });
 
   const viewNodes = useMemo(
     () =>
@@ -735,6 +738,7 @@ function DatabaseStudioInner() {
       {/* Flush Indigo Stage (zoomed out cleanly with generous edge margin) */}
       {tab === "schema" ? (
         <div
+          ref={canvasWrapRef}
           style={{ backgroundColor: DB_TOKENS.bgCanvas }}
           className="h-[360px] w-full"
         >
@@ -750,6 +754,10 @@ function DatabaseStudioInner() {
             minZoom={0.35}
             maxZoom={1.35}
             zoomOnScroll={false}
+            panOnScroll={false}
+            zoomOnPinch
+            zoomOnDoubleClick={false}
+            panOnDrag={false}
             preventScrolling={false}
             proOptions={{ hideAttribution: true }}
             style={{ backgroundColor: DB_TOKENS.bgCanvas }}

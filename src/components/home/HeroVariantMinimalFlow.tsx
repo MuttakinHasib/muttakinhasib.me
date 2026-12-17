@@ -23,6 +23,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { playSound } from "@/lib/sound";
+import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 type MinimalNodeData = {
   stage: number;
@@ -206,6 +207,8 @@ const INITIAL_EDGES: Edge<MinimalEdgeData>[] = [
 
 function MinimalFlowInner() {
   const { fitView } = useReactFlow();
+  const canvasWrapRef = useRef<HTMLDivElement | null>(null);
+  useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.35, maxZoom: 1.15 });
   const { prefersReducedMotion, unlockDiscovery } = usePortfolio();
   const [activeStage, setActiveStage] = useState(0);
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
@@ -308,6 +311,7 @@ function MinimalFlowInner() {
 
   return (
     <div
+      ref={canvasWrapRef}
       data-no-lens="true"
       className="hero-flow-surface relative h-[340px] w-full bg-transparent sm:h-[400px] lg:h-[460px]"
     >
@@ -326,8 +330,9 @@ function MinimalFlowInner() {
         maxZoom={1.15}
         zoomOnScroll={false}
         panOnScroll={false}
-        zoomOnPinch={false}
-        panOnDrag={!isCoarsePointer}
+        zoomOnPinch
+        zoomOnDoubleClick={false}
+        panOnDrag={false}
         preventScrolling={false}
         proOptions={{ hideAttribution: true }}
       >

@@ -24,6 +24,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { playSound } from "@/lib/sound";
+import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 interface DisciplineNodeSpec {
   id: string;
@@ -369,6 +370,8 @@ interface HeroFiveNodeCanvasProps {
 
 function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) {
   const { fitView } = useReactFlow();
+  const canvasWrapRef = React.useRef<HTMLDivElement | null>(null);
+  useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.25, maxZoom: 1.15 });
   const { prefersReducedMotion, unlockDiscovery } = usePortfolio();
 
   const [nodes, setNodes, onNodesChange] = useNodesState<Node<FiveNodeData>>(buildInitialNodes());
@@ -461,6 +464,7 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
 
   return (
     <div
+      ref={canvasWrapRef}
       data-no-lens="true"
       data-x="ReactFlow"
       data-note="Unboxed 5-node @xyflow/react v13 canvas synced with the rolling Hero headline."
@@ -483,7 +487,8 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
         maxZoom={1.15}
         zoomOnScroll={false}
         panOnScroll={false}
-        zoomOnPinch={false}
+        zoomOnPinch
+        zoomOnDoubleClick={false}
         panOnDrag={false}
         preventScrolling={false}
         proOptions={{ hideAttribution: true }}

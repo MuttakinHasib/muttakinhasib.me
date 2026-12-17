@@ -23,6 +23,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { playSound } from "@/lib/sound";
+import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 type CapId = "cap-interactive" | "cap-ai" | "cap-fullstack" | "cap-platform";
 type ProjId = "proj-app-builder" | "proj-genfill" | "proj-cocoding" | "proj-hashmato" | "proj-igot";
@@ -478,6 +479,8 @@ function buildInitialEdges(): Edge<TraceEdgeData>[] {
 
 function HeroFlowInner() {
   const { fitView } = useReactFlow();
+  const canvasWrapRef = React.useRef<HTMLDivElement | null>(null);
+  useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.28, maxZoom: 1.15 });
   const { unlockDiscovery, prefersReducedMotion } = usePortfolio();
 
   const [selectedId, setSelectedId] = useState<SelectableId>("output");
@@ -608,6 +611,7 @@ function HeroFlowInner() {
 
   return (
     <div
+      ref={canvasWrapRef}
       data-no-lens="true"
       data-x="ReactFlow"
       data-note="Unboxed @xyflow/react v13 capability-to-project trace graph floating directly on --paper."
@@ -628,8 +632,9 @@ function HeroFlowInner() {
         maxZoom={1.15}
         zoomOnScroll={false}
         panOnScroll={false}
-        zoomOnPinch={false}
-        panOnDrag={!isCoarsePointer}
+        zoomOnPinch
+        zoomOnDoubleClick={false}
+        panOnDrag={false}
         preventScrolling={false}
         proOptions={{ hideAttribution: true }}
       >
