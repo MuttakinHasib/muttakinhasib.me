@@ -1,0 +1,117 @@
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getNote, notes } from "@/data/notes";
+import { getCaseStudy } from "@/data/case-studies";
+import { getRequestOrigin } from "@/lib/origin";
+import { NoteDiagram } from "@/components/showcases/NoteDiagrams";
+import { CodeSnippetBlock } from "@/components/notes/CodeSnippetBlock";
+import { KineticHeading } from "@/components/motion/KineticHeading";
+import { PillButton } from "@/components/ui/PillButton";
+
+export function generateStaticParams() {
+  return notes.map((note) => ({ slug: note.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const note = getNote(slug);
+  if (!note) return { title: "Note" };
+
+  const origin = await getRequestOrigin();
+  return {
+    title: note.title,
+    description: note.summary,
+    alternates: {
+      canonical: `${origin}/notes/${note.slug}`,
+    },
+  };
+}
+
+export default async function NoteDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const note = getNote(slug);
+  if (!note) notFound();
+
+  const related = getCaseStudy(note.relatedCaseStudy);
+
+  return (
+    <article className="pt-[calc(var(--nav-h)+3rem)] pb-24">
+      <div className="shell max-w-[960px] space-y-10">
+        <div className="space-y-4">
+          <div className="measure flex flex-wrap items-center gap-3 text-[var(--steel)]">
+            <Link href="/notes" className="hover:text-[var(--accent)]">
+              ← Notes
+            </Link>
+            <span>/</span>
+            <span className="text-[var(--accent)]">{note.cropLabel}</span>
+            <span>{note.dateLabel}</span>
+            <span>· {note.readTime}</span>
+          </div>
+
+          <KineticHeading
+            as="h1"
+            text={note.title}
+            entrance
+            data-x="Heading"
+            className="display-2 text-[var(--ink)]"
+          />
+          <p className="lead max-w-[56ch]">{note.summary}</p>
+        </div>
+
+        <NoteDiagram slug={note.slug} expanded />
+
+        {/* Key takeaways */}
+        <div className="rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/60 p-6">
+          <div className="label mb-3 text-[var(--accent)]">Key takeaways</div>
+          <ul className="space-y-2">
+            {note.takeaways.map((point) => (
+              <li key={point} className="flex gap-3 text-sm leading-relaxed text-[var(--ink)]">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Prose sections */}
+        <div className="space-y-10">
+          {note.sections.map((section) => (
+            <section key={section.heading} className="space-y-4">
+              <h2 className="display-3 text-[var(--ink)]">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="text-base leading-relaxed text-[var(--ink-2)]">
+                  {p}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
+
+        {/* Syntax-highlighted copyable implementation block */}
+        <CodeSnippetBlock slug={note.slug} />
+
+        {related && (
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-8">
+            <div>
+              <div className="label text-[var(--steel)]">Related case study</div>
+              <div className="display-4 mt-1 text-[var(--ink)]">{related.title}</div>
+            </div>
+            <PillButton href={`/work/${related.slug}`} variant="primary" magnetic={false}>
+              Read case study
+            </PillButton>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
