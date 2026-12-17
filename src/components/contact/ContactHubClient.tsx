@@ -1,0 +1,144 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { contactLinks, profile } from "@/data/profile";
+import { PillButton } from "@/components/ui/PillButton";
+import { playSound } from "@/lib/sound";
+
+export function ContactHubClient() {
+  const [copied, setCopied] = useState(false);
+  const [dhakaTime, setDhakaTime] = useState("--:--:--");
+
+  useEffect(() => {
+    const update = () => {
+      setDhakaTime(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dhaka",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date())
+      );
+    };
+    update();
+    const id = window.setInterval(update, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      playSound("found");
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard error
+    }
+  };
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-12">
+      <div className="space-y-6 lg:col-span-7">
+        <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          {contactLinks.map((item) => (
+            <div
+              key={item.label}
+              className="flex flex-wrap items-center justify-between gap-4 py-5"
+            >
+              <span className="label text-[var(--steel)]">{item.label}</span>
+              <a
+                href={item.href}
+                target={
+                  item.href.startsWith("http") || item.href.endsWith(".pdf") ? "_blank" : undefined
+                }
+                rel={
+                  item.href.startsWith("http") || item.href.endsWith(".pdf")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                className="nav-item pressable font-display text-xl font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+              >
+                {item.value} ↗
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="pressable inline-flex min-h-[52px] items-center rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-5 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45"
+          >
+            <span role="status" className="sr-only">
+              {copied ? "Email address copied" : ""}
+            </span>
+            <span className="inline-grid" aria-hidden="true">
+              <span
+                className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  copied ? "opacity-0" : "opacity-100"
+                }`}
+              >
+                Copy email address
+              </span>
+              <span
+                className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  copied ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                Copied muttakinislamhasib@gmail.com ✓
+              </span>
+            </span>
+          </button>
+
+          <PillButton href="/start-project" variant="primary">
+            Open 3-step Brief
+          </PillButton>
+        </div>
+      </div>
+
+      {/* Metic-style "A project in mind?" sketch + Dhaka telemetry card */}
+      <aside className="flex flex-col justify-between gap-6 rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/70 p-6 lg:col-span-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+            <span>{profile.availability}</span>
+          </div>
+          <span className="measure text-[var(--steel)]">{dhakaTime}</span>
+        </div>
+
+        {/* Architectural wireframe brief sketch */}
+        <svg
+          viewBox="0 0 360 120"
+          className="w-full rounded-[8px] border border-[var(--line)] bg-[var(--paper)] p-2"
+          aria-hidden="true"
+        >
+          <rect
+            x="14"
+            y="14"
+            width="332"
+            height="92"
+            rx="6"
+            fill="none"
+            stroke="var(--line)"
+            strokeDasharray="4 4"
+          />
+          <line x1="30" y1="40" x2="170" y2="40" stroke="var(--ink)" strokeWidth="2" />
+          <line x1="30" y1="58" x2="260" y2="58" stroke="var(--steel)" strokeOpacity="0.45" />
+          <line x1="30" y1="74" x2="220" y2="74" stroke="var(--steel)" strokeOpacity="0.45" />
+          <circle cx="310" cy="60" r="18" fill="var(--accent)" fillOpacity="0.16" stroke="var(--accent)" />
+          <path d="M 304 66 L 316 54 M 316 54 H 307 M 316 54 V 63" stroke="var(--accent)" strokeWidth="1.6" />
+        </svg>
+
+        <div className="space-y-2 border-t border-[var(--line)] pt-4">
+          <div className="display-4 text-[var(--ink)]">A project or role in mind?</div>
+          <p className="text-sm leading-relaxed text-[var(--ink-2)]">
+            Experienced collaborating async and overlapping hours with teams across San Francisco,
+            Singapore, Paris, and Hanoi from {profile.location} ({profile.timezone}).
+          </p>
+        </div>
+      </aside>
+    </div>
+  );
+}
