@@ -343,7 +343,17 @@ function DbTableNode({ data }: NodeProps<Node<DbNodeData, "dbTable">>) {
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={role === "selected"}
+      aria-label={`Inspect ${table.id} table`}
       onClick={() => onToggle(table.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onToggle(table.id);
+        }
+      }}
       style={{
         backgroundColor: DB_TOKENS.bgSurface,
         borderColor,
@@ -598,7 +608,8 @@ function DatabaseStudioInner() {
       prev.map((n) => ({ ...n, position: TABLES[n.id as TableId].pos }))
     );
     window.setTimeout(() => {
-      rf.fitView({ ...FIT_OPTIONS, duration: 220 });
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      rf.fitView({ ...FIT_OPTIONS, duration: reduced ? 0 : 220 });
     }, 30);
   }, [rf, setNodes]);
 
@@ -645,6 +656,18 @@ function DatabaseStudioInner() {
           <div
             role="tablist"
             aria-label="Database Explorer view"
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                playSound("tick");
+                const next = tab === "schema" ? "data" : "schema";
+                setTab(next);
+                const nextEl = e.currentTarget.querySelector<HTMLButtonElement>(
+                  `button[data-tab="${next}"]`
+                );
+                nextEl?.focus();
+              }
+            }}
             style={{
               backgroundColor: DB_TOKENS.bgInput,
               borderColor: DB_TOKENS.borderSubtle,
@@ -661,7 +684,9 @@ function DatabaseStudioInner() {
                 key={id}
                 type="button"
                 role="tab"
+                data-tab={id}
                 aria-selected={tab === id}
+                tabIndex={tab === id ? 0 : -1}
                 onClick={() => {
                   playSound("tick");
                   setTab(id);
@@ -689,10 +714,12 @@ function DatabaseStudioInner() {
             <span className="sr-only">Filter tables or columns</span>
             <input
               type="search"
+              inputMode="search"
+              enterKeyHint="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={tab === "schema" ? "Search schema..." : "Filter rows..."}
-              className="w-[140px] bg-transparent text-base text-[#f4f4f5] placeholder-[#71717a] outline-none focus-visible:outline-none sm:w-[175px] sm:text-[11.5px]"
+              placeholder={tab === "schema" ? "Search schema…" : "Filter rows…"}
+              className="w-[140px] bg-transparent text-base text-[#f4f4f5] placeholder-[#94949c] outline-none focus-visible:outline-none sm:w-[175px] [@media(pointer:fine)]:sm:text-[11.5px]"
             />
           </label>
         </div>
@@ -704,6 +731,7 @@ function DatabaseStudioInner() {
           >
             <span className="flex items-center gap-1">
               <span
+                aria-hidden="true"
                 className="size-1.5 rounded-full"
                 style={{ backgroundColor: DB_TOKENS.fkOut }}
               />
@@ -711,6 +739,7 @@ function DatabaseStudioInner() {
             </span>
             <span className="flex items-center gap-1">
               <span
+                aria-hidden="true"
                 className="size-1.5 rounded-full"
                 style={{ backgroundColor: DB_TOKENS.fkIn }}
               />
@@ -726,7 +755,7 @@ function DatabaseStudioInner() {
                 borderColor: DB_TOKENS.borderSubtle,
                 color: DB_TOKENS.textPrimary,
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.11] active:scale-[0.97]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.11] active:scale-[0.97] motion-reduce:active:scale-100"
             >
               <SmallIcon kind="layout" />
               Organize
@@ -772,34 +801,35 @@ function DatabaseStudioInner() {
         </div>
       ) : (
         <div
+          role="tabpanel"
           style={{
             backgroundColor: DB_TOKENS.bgCanvas,
             color: DB_TOKENS.textPrimary,
           }}
-          className="min-h-[260px] overflow-x-auto p-4"
+          className="min-h-[260px] overflow-x-auto overscroll-contain p-4"
         >
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[12px] font-medium">
               public.{dataTable.id}
             </span>
-            <span className="font-mono text-[10.5px] tabular-nums text-[#71717a]">
+            <span className="font-mono text-[10.5px] tabular-nums text-[#94949c]">
               {filteredRows.length} of {dataTable.rows.length} rows
             </span>
           </div>
           <table className="w-full border-collapse font-mono text-[11px]">
             <thead>
-              <tr className="border-b border-white/10 text-left text-[#8e8e93]">
+              <tr className="border-b border-white/10 text-left text-[#a1a1aa]">
                 {dataTable.columns.map((c) => (
                   <th key={c.name} className="px-2.5 py-1.5 font-medium">
                     {c.name}{" "}
-                    <span className="text-[9.5px] text-[#52525b]">{c.type}</span>
+                    <span className="text-[9.5px] text-[#94949c]">{c.type}</span>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
               {filteredRows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-white/[0.025]">
+                <tr key={rIdx} className="[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.025]">
                   {dataTable.columns.map((c) => {
                     const val = String(row[c.name] ?? "");
                     return (
@@ -811,7 +841,7 @@ function DatabaseStudioInner() {
                               playSound("tick");
                               setSelectedId(c.fkTarget!);
                             }}
-                            className="cursor-pointer text-[#93c5fd] underline decoration-[#93c5fd]/40 underline-offset-2 hover:decoration-[#93c5fd]"
+                            className="cursor-pointer text-[#93c5fd] underline decoration-[#93c5fd]/40 underline-offset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-[#93c5fd]"
                           >
                             {val}
                           </button>
@@ -841,8 +871,9 @@ function DatabaseStudioInner() {
               <button
                 key={tid}
                 type="button"
+                aria-pressed={isSel}
                 onClick={() => toggleTable(tid)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
                   isSel
                     ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                     : isRef
@@ -874,7 +905,7 @@ function DatabaseStudioInner() {
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-1.5">
                   <dt className="flex items-center gap-1.5 text-[var(--steel)]">
-                    <span className="size-1.5 rounded-full bg-[#3b82f6]" />
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#3b82f6]" />
                     References
                   </dt>
                   <dd className="font-mono text-[var(--ink)]">
@@ -885,7 +916,7 @@ function DatabaseStudioInner() {
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-1.5">
                   <dt className="flex items-center gap-1.5 text-[var(--steel)]">
-                    <span className="size-1.5 rounded-full bg-[#f59e0b]" />
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#f59e0b]" />
                     Referenced by
                   </dt>
                   <dd className="font-mono text-[var(--ink)]">
@@ -933,20 +964,27 @@ function DatabaseStudioInner() {
                   Generated JOIN query
                 </span>
                 {activeTable && (
-                  <button
-                    type="button"
-                    onClick={handleCopySql}
-                    style={{ color: DB_TOKENS.textSecondary }}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
-                  >
-                    <SmallIcon kind={copied ? "check" : "copy"} />
-                    {copied ? "Copied" : "Copy"}
-                  </button>
+                  <>
+                    <span role="status" aria-live="polite" className="sr-only">
+                      {copied ? "SQL query copied" : ""}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopySql}
+                      style={{ color: DB_TOKENS.textSecondary }}
+                      className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                    >
+                      <SmallIcon kind={copied ? "check" : "copy"} />
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                  </>
                 )}
               </div>
               <pre
+                tabIndex={0}
+                aria-label="Generated JOIN SQL query"
                 style={{ color: DB_TOKENS.textPrimary }}
-                className="overflow-x-auto p-3 font-mono text-[11px] leading-[1.6]"
+                className="overflow-x-auto overscroll-contain p-3 font-mono text-[11px] leading-[1.6]"
               >
                 <code>
                   {activeTable

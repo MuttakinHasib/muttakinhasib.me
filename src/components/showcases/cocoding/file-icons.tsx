@@ -51,7 +51,7 @@ export const FOLDER_TWOTONE = {
 export function FileTypeIcon({ x, y, name, size = 14 }: FileTypeIconProps) {
   const glyph = fileTypeFor(name);
   return (
-    <svg x={x} y={y} width={size} height={size} viewBox={`0 0 ${glyph.box} ${glyph.box}`}>
+    <svg x={x} y={y} width={size} height={size} viewBox={`0 0 ${glyph.box} ${glyph.box}`} aria-hidden="true">
       <path d={glyph.d} fill={glyph.fill} fillRule={glyph.evenOdd ? 'evenodd' : undefined} />
     </svg>
   );

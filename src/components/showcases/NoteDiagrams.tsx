@@ -28,15 +28,18 @@ export function NoteDiagram({
             <span>FRAME BUDGET</span>
             <div className="inline-flex rounded-full border border-[var(--line)] bg-[var(--paper)] p-0.5">
               {([60, 120] as const).map((val) => (
-                <button
+                  <button
                   key={val}
                   type="button"
+                  aria-pressed={hz === val}
                   onClick={(e) => {
                     e.preventDefault();
                     setHz(val);
                   }}
-                  className={`pressable rounded-full px-2 py-0.5 ${
-                    hz === val ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--steel)]"
+                  className={`pressable cursor-pointer rounded-full px-2 py-0.5 transition-colors ${
+                    hz === val
+                      ? "bg-[var(--ink)] text-[var(--paper)]"
+                      : "text-[var(--steel)] hover:text-[var(--ink)]"
                   }`}
                 >
                   {val}Hz
@@ -47,16 +50,16 @@ export function NoteDiagram({
 
           <div className="my-auto space-y-2.5 py-3">
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-2xl font-semibold">
+              <span className="font-display text-2xl font-semibold tabular-nums">
                 {hz === 120 ? "8.3 ms" : "16.6 ms"}
               </span>
-              <span className="font-mono text-[10px] text-[var(--accent)]">6 LOD buckets</span>
+              <span className="font-mono text-[10px] text-[var(--accent-deep)]">6 LOD buckets</span>
             </div>
             <div className="grid grid-cols-6 gap-1">
               {[1, 2, 3, 4, 5, 6].map((tier) => (
                 <div
                   key={tier}
-                  className={`rounded-[4px] border p-1.5 text-center font-mono text-[9px] ${
+                  className={`rounded-[4px] border p-1.5 text-center font-mono text-[9px] transition-[opacity,border-color,background-color] duration-200 ${
                     tier <= (hz === 120 ? 6 : 4)
                       ? "border-[var(--ink)] bg-[var(--paper)]"
                       : "border-[var(--line)] opacity-50"
@@ -78,13 +81,14 @@ export function NoteDiagram({
         <>
           <div className="flex items-center justify-between font-mono text-[10px] text-[var(--steel)]">
             <span>POSTGRES WATERFALL</span>
-            <button
+              <button
               type="button"
+              aria-pressed={batched}
               onClick={(e) => {
                 e.preventDefault();
                 setBatched((v) => !v);
               }}
-              className="pressable rounded-full border border-[var(--line)] bg-[var(--paper)] px-2.5 py-0.5 text-[var(--ink)]"
+              className="pressable cursor-pointer rounded-full border border-[var(--line)] bg-[var(--paper)] px-2.5 py-0.5 text-[var(--ink)] hover:border-[var(--ink)]/45"
             >
               {batched ? "Batched (1)" : "N+1 (24)"}
             </button>
@@ -119,13 +123,14 @@ export function NoteDiagram({
         <>
           <div className="flex items-center justify-between font-mono text-[10px] text-[var(--steel)]">
             <span>AGENT PROGRESS UX</span>
-            <button
+              <button
               type="button"
+              aria-pressed={timelineMode === "timeline"}
               onClick={(e) => {
                 e.preventDefault();
                 setTimelineMode((m) => (m === "timeline" ? "spinner" : "timeline"));
               }}
-              className="pressable rounded-full border border-[var(--line)] bg-[var(--paper)] px-2.5 py-0.5 text-[var(--ink)]"
+              className="pressable cursor-pointer rounded-full border border-[var(--line)] bg-[var(--paper)] px-2.5 py-0.5 text-[var(--ink)] hover:border-[var(--ink)]/45"
             >
               {timelineMode === "timeline" ? "SSE Timeline" : "Blank Spinner"}
             </button>
@@ -147,8 +152,12 @@ export function NoteDiagram({
                 )}
               </div>
             ) : (
-              <div className="flex h-[74px] items-center justify-center rounded border border-[var(--line)] bg-[var(--paper)] font-mono text-[11px] text-[var(--steel)]">
-                Loading… (opaque wait)
+              <div className="flex h-[74px] items-center justify-center gap-2 rounded border border-[var(--line)] bg-[var(--paper)] font-mono text-[11px] text-[var(--steel)]">
+                <span
+                  aria-hidden="true"
+                  className="size-3.5 animate-spin motion-reduce:animate-none rounded-full border-2 border-[var(--line)] border-t-[var(--accent)]"
+                />
+                <span>Loading… (opaque wait)</span>
               </div>
             )}
           </div>

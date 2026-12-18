@@ -420,7 +420,20 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
                   setComparingOriginal(false);
                 }}
                 onPointerLeave={() => setComparingOriginal(false)}
-                className="absolute top-2.5 right-2.5 cursor-pointer rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-sm"
+                onKeyDown={(e) => {
+                  if (e.key === " " || e.key === "Enter") {
+                    e.preventDefault();
+                    setComparingOriginal(true);
+                  }
+                }}
+                onKeyUp={(e) => {
+                  if (e.key === " " || e.key === "Enter") {
+                    e.preventDefault();
+                    setComparingOriginal(false);
+                  }
+                }}
+                onBlur={() => setComparingOriginal(false)}
+                className="absolute top-2.5 right-2.5 inline-flex min-h-[24px] cursor-pointer items-center rounded-full border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-sm"
               >
                 {comparingOriginal ? "Original" : "Hold to compare"}
               </button>
@@ -446,24 +459,25 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
       >
         <input
           type="text"
+          enterKeyHint="send"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder={
             mode === "inpaint"
-              ? "Add woven hem tag and eucalyptus sprig..."
-              : "Drag any of the 8 handles or pick 16:9 / 4:5..."
+              ? "Add woven hem tag and eucalyptus sprig…"
+              : "Drag any of the 8 handles or pick 16:9 / 4:5…"
           }
           aria-label="Generative fill prompt"
-          className="min-w-0 flex-1 bg-transparent text-base text-[#f4f4f5] placeholder-[#71717a] outline-none focus-visible:outline-none sm:text-[13px]"
+          className="min-w-0 flex-1 bg-transparent text-base text-[#f4f4f5] placeholder-[#a1a1aa] outline-none focus-visible:outline-none [@media(pointer:fine)]:sm:text-[13px]"
         />
         <button
           type="submit"
           disabled={processing}
           aria-label="Generate fill"
-          className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f5] text-[#111111] transition-[background-color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-95 disabled:opacity-50`}
+          className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f5] text-[#111111] transition-[background-color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-95 motion-reduce:active:scale-100 disabled:opacity-50`}
         >
           {processing ? (
-            <span className="size-3 animate-spin rounded-full border-2 border-[#111111]/30 border-t-[#111111]" />
+            <span className="size-3 animate-spin motion-reduce:animate-none rounded-full border-2 border-[#111111]/30 border-t-[#111111]" />
           ) : (
             <ToolbarSvg>
               <path d="M8 12.5V3.5M4.5 7L8 3.5 11.5 7" />

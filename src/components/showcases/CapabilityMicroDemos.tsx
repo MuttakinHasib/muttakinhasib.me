@@ -10,10 +10,23 @@ export function CapabilityMicroDemo({ slug }: { slug: CapabilitySlug }) {
     "pressable shrink-0 cursor-pointer rounded-full border border-[var(--line)] px-3 py-1 text-[var(--ink)] transition-colors hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
 
   switch (slug) {
-    case "01-node-canvas":
+    case "01-node-canvas": {
+      const tier = (step % 6) + 1;
       return (
-        <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--line)] bg-[var(--paper)] px-3 py-2 font-mono text-[11px]">
-          <span>LOD Tier: {(step % 6) + 1}/6</span>
+        <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--line)] bg-[var(--paper)] px-3 py-2 font-mono text-[11px] tabular-nums">
+          <div className="flex items-center gap-2.5" aria-live="polite">
+            <span>LOD Tier: {tier}/6</span>
+            <span aria-hidden="true" className="inline-flex items-center gap-0.5">
+              {Array.from({ length: 6 }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-2.5 w-1 rounded-[1px] transition-colors duration-150 ${
+                    i < tier ? "bg-[var(--accent)]" : "bg-[var(--line)]"
+                  }`}
+                />
+              ))}
+            </span>
+          </div>
           <button
             type="button"
             onClick={(e) => {
@@ -26,6 +39,7 @@ export function CapabilityMicroDemo({ slug }: { slug: CapabilitySlug }) {
           </button>
         </div>
       );
+    }
     case "02-ai-products": {
       const stages = ["Retrieve", "Plan", "Draft", "Audit"];
       return (

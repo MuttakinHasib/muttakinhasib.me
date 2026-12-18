@@ -299,7 +299,6 @@ export function CapabilitySketch({
             <g key={y}>
               <rect className="sk-line" data-a="draw" data-t={(0.18 + i * 0.08).toFixed(2)} data-d="0.22" x="28.5" y={y} width="80" height="26" rx="5" />
               <path className="sk-line sk-thin" data-a="draw" data-t={(0.36 + i * 0.06).toFixed(2)} data-d="0.1" d={`M54 ${y + 13}H96`} />
-              <circle className="sk-soft" data-a="pop" data-t={(0.48 + i * 0.04).toFixed(2)} cx="41" cy={y + 13} r="3" />
               <circle className="sk-dot" data-a="pop" data-t={(0.62 + i * 0.06).toFixed(2)} cx="41" cy={y + 13} r="3" />
             </g>
           ))}

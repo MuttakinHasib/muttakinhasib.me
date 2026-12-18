@@ -219,7 +219,7 @@ export function HashmatoRequestTracer() {
             </p>
             <p className="max-w-[62ch] text-[13px] leading-relaxed text-[var(--ink-2)]">
               Pick an example tenant and a request type. The highlighted path shows which interface,
-              provider, and database that tenant&apos;s request uses.
+              provider, and database that tenant’s request uses.
             </p>
           </div>
 
@@ -234,7 +234,7 @@ export function HashmatoRequestTracer() {
                   return (
                     <label
                       key={t.id}
-                      className={`cursor-pointer select-none rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+                      className={`inline-flex min-h-[36px] cursor-pointer select-none items-center rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
                         checked
                           ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                           : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
@@ -268,7 +268,7 @@ export function HashmatoRequestTracer() {
                   return (
                     <label
                       key={r.id}
-                      className={`cursor-pointer select-none rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+                      className={`inline-flex min-h-[36px] cursor-pointer select-none items-center rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
                         checked
                           ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                           : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"

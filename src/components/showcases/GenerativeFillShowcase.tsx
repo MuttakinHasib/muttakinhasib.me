@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useId, useRef, useState } from "react";
 import { playSound } from "@/lib/sound";
 import { GenFillPlate } from "./imagineart/GenFillPlate";
 import { CompositorPlate } from "./imagineart/CompositorPlate";
@@ -74,10 +74,15 @@ export function GenerativeFillShowcase({
 }) {
   const [activeId, setActiveId] = useState<PlateId>("genfill");
   const active = PLATES.find((p) => p.id === activeId) ?? PLATES[0];
+  const uid = useId();
+  const tabRefs = useRef<Partial<Record<PlateId, HTMLButtonElement | null>>>({});
 
-  const selectPlate = useCallback((id: PlateId) => {
+  const selectPlate = useCallback((id: PlateId, focusTab = false) => {
     playSound("tick");
     setActiveId(id);
+    if (focusTab) {
+      requestAnimationFrame(() => tabRefs.current[id]?.focus());
+    }
   }, []);
 
   return (
@@ -92,7 +97,13 @@ export function GenerativeFillShowcase({
           <BrowserBar label="imagine.art" href="https://www.imagine.art" />
         )}
 
-        <PlateView id={activeId} compact={mode === "compact"} />
+        <div
+          role="tabpanel"
+          id={`${uid}-panel-${activeId}`}
+          aria-labelledby={`${uid}-tab-${activeId}`}
+        >
+          <PlateView id={activeId} compact={mode === "compact"} />
+        </div>
       </div>
 
       {mode === "compact" && (
@@ -129,15 +140,21 @@ export function GenerativeFillShowcase({
               const idx = PLATES.findIndex((p) => p.id === activeId);
               if (e.key === "ArrowRight") {
                 e.preventDefault();
-                selectPlate(PLATES[(idx + 1) % PLATES.length].id);
+                selectPlate(PLATES[(idx + 1) % PLATES.length].id, true);
               } else if (e.key === "ArrowLeft") {
                 e.preventDefault();
-                selectPlate(PLATES[(idx - 1 + PLATES.length) % PLATES.length].id);
+                selectPlate(PLATES[(idx - 1 + PLATES.length) % PLATES.length].id, true);
+              } else if (e.key === "Home") {
+                e.preventDefault();
+                selectPlate(PLATES[0].id, true);
+              } else if (e.key === "End") {
+                e.preventDefault();
+                selectPlate(PLATES[PLATES.length - 1].id, true);
               }
             }}
             className={`flex items-center gap-1.5 ${
               mode === "compact"
-                ? "min-w-0 flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                ? "min-w-0 flex-nowrap touch-pan-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 : "flex-wrap"
             }`}
           >
@@ -146,11 +163,17 @@ export function GenerativeFillShowcase({
               return (
                 <button
                   key={plate.id}
+                  ref={(el) => {
+                    tabRefs.current[plate.id] = el;
+                  }}
+                  id={`${uid}-tab-${plate.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls={`${uid}-panel-${plate.id}`}
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => selectPlate(plate.id)}
-                  className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:outline-none ${
+                  className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
                     isActive
                       ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                       : "border-[var(--line)] bg-transparent text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"

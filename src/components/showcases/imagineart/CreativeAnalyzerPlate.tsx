@@ -271,9 +271,11 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                     <div style={{ backgroundColor: BAND_HEX.green }} />
                   </div>
                   <span
-                    className="absolute -top-1 -bottom-1 w-[3px] -translate-x-1/2 rounded-full bg-white shadow transition-[left] duration-250 ease-out motion-reduce:transition-none"
-                    style={{ left: `${preset.ace}%` }}
-                  />
+                    className="absolute inset-y-[-4px] left-0 w-full pointer-events-none transition-transform duration-250 ease-out motion-reduce:transition-none"
+                    style={{ transform: `translateX(${preset.ace}%)` }}
+                  >
+                    <span className="block h-full w-[3px] -translate-x-1/2 rounded-full bg-white shadow" />
+                  </span>
                 </div>
                 <div className="grid grid-cols-3 text-center font-mono text-[9.5px]">
                   <span style={{ color: BAND_HEX.red }}>&lt; 33</span>
@@ -282,20 +284,26 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                 </div>
               </div>
 
-              {/* View Detailed Report Toggle */}
+              {/* View Detailed Report Toggle (width-locked via inline-grid) */}
               <button
                 type="button"
+                aria-pressed={showReport}
                 onClick={() => {
                   playSound("tick");
                   setShowReport((v) => !v);
                 }}
-                className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
+                className={`inline-grid cursor-pointer place-items-center rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
                   showReport
                     ? "border-white/30 bg-white/[0.15] text-white"
                     : "border-white/12 bg-white/[0.06] text-[#e4e4e7] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12]"
                 }`}
               >
-                {showReport ? "Show KPI Gauges" : "View Detailed Report"}
+                <span className={`col-start-1 row-start-1 ${showReport ? "opacity-0" : "opacity-100"}`}>
+                  View Detailed Report
+                </span>
+                <span className={`col-start-1 row-start-1 ${showReport ? "opacity-100" : "opacity-0"}`}>
+                  Show KPI Gauges
+                </span>
               </button>
 
               {/* Thumbnail + Switchable Asset Chips */}
@@ -310,11 +318,12 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                       <button
                         key={p.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => {
                           playSound("tick");
                           setPresetIdx(idx);
                         }}
-                        className={`cursor-pointer rounded-[7px] border px-1 py-1 font-mono text-[9px] font-medium transition-colors ${
+                        className={`min-h-[24px] cursor-pointer rounded-[7px] border px-1 py-1 font-mono text-[9px] font-medium transition-colors ${
                           active
                             ? "border-white/30 bg-white/[0.14] text-white"
                             : "border-white/[0.08] bg-white/[0.03] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
@@ -339,7 +348,7 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                   playSound("found");
                   setPresetIdx((i) => (i + 1) % PRESETS.length);
                 }}
-                className="cursor-pointer rounded-[8px] bg-[#f4f4f5] px-2.5 py-1 text-[11px] font-medium text-[#111111] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-95"
+                className="cursor-pointer rounded-[8px] bg-[#f4f4f5] px-2.5 py-1 text-[11px] font-medium text-[#111111] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-95 motion-reduce:active:scale-100"
               >
                 Rerun Test
               </button>

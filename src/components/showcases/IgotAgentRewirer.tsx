@@ -426,10 +426,18 @@ function RewirerCanvas() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
   const nodesRef = useRef(nodes);
+  const pendingTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     nodesRef.current = nodes;
   }, [nodes]);
+
+  useEffect(() => {
+    return () => {
+      pendingTimersRef.current.forEach((id) => window.clearTimeout(id));
+      pendingTimersRef.current = [];
+    };
+  }, []);
 
   const layers = useMemo(() => computeLayers(nodes, edges), [nodes, edges]);
   const canAddMore = extraIndex < EXTRA_TASKS.length;
@@ -462,7 +470,8 @@ function RewirerCanvas() {
       const y = PAD_TOP + (availH - graphH * zoom) / 2 - minY * zoom;
 
       window.requestAnimationFrame(() => {
-        void setViewport({ x, y, zoom }, { duration: animate ? 240 : 0 });
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        void setViewport({ x, y, zoom }, { duration: animate && !reduced ? 240 : 0 });
       });
     },
     [setViewport]
@@ -512,13 +521,15 @@ function RewirerCanvas() {
       playSound("tick");
       fitToNodes(nextNodes, true);
 
-      window.setTimeout(() => {
+      const timerId = window.setTimeout(() => {
+        pendingTimersRef.current = pendingTimersRef.current.filter((id) => id !== timerId);
         setNodes((curr) =>
           curr.map((n) => (n.id === newId ? { ...n, data: { ...n.data, saving: false } } : n))
         );
         setFeedback(`${template.title} synced.`);
         playSound("found");
       }, 550);
+      pendingTimersRef.current.push(timerId);
     },
     [edges, extraIndex, fitToNodes, nodes, setEdges, setNodes]
   );
@@ -603,6 +614,22 @@ function RewirerCanvas() {
     [edges, fitToNodes, nodes, setEdges, setNodes]
   );
 
+  const handleEdgesDelete = useCallback(
+    (deleted: Edge[]) => {
+      if (deleted.length === 0) return;
+      const deletedIds = new Set(deleted.map((e) => e.id));
+      const nextEdges = edges.filter((e) => !deletedIds.has(e.id));
+      const nextNodes = layoutAndNumberNodes(nodes, nextEdges);
+      setEdges(nextEdges);
+      setNodes(nextNodes);
+      setHoveredEdgeId(null);
+      setFeedback("Removed connection. Run order updated.");
+      playSound("tick");
+      fitToNodes(nextNodes, true);
+    },
+    [edges, fitToNodes, nodes, setEdges, setNodes]
+  );
+
   const handleAutoLayout = useCallback(() => {
     const nextNodes = layoutAndNumberNodes(nodes, edges);
     setNodes(nextNodes);
@@ -612,6 +639,8 @@ function RewirerCanvas() {
   }, [edges, fitToNodes, nodes, setNodes]);
 
   const handleReset = useCallback(() => {
+    pendingTimersRef.current.forEach((id) => window.clearTimeout(id));
+    pendingTimersRef.current = [];
     setNodes(INITIAL_NODES);
     setEdges(INITIAL_EDGES);
     setExtraIndex(0);
@@ -658,6 +687,8 @@ function RewirerCanvas() {
             onEdgesChange={onEdgesChange}
             onConnect={handleConnect}
             onEdgeClick={handleEdgeClick}
+            onEdgesDelete={handleEdgesDelete}
+            deleteKeyCode={["Backspace", "Delete"]}
             onEdgeMouseEnter={(_e, edge) => setHoveredEdgeId(edge.id)}
             onEdgeMouseLeave={() => setHoveredEdgeId(null)}
             onNodeMouseEnter={(_e, node) => setHoveredId(node.id)}
@@ -715,7 +746,8 @@ function RewirerCanvas() {
             <span aria-live="polite" className="truncate font-mono text-[11px] text-[var(--steel)]">
               {hoveredEdgeId
                 ? "Click edge to remove"
-                : (feedback ?? `${layers.length} layers · ${nodes.length} tasks`)}
+                : (feedback ??
+                    `${layers.length} ${layers.length === 1 ? "layer" : "layers"} · ${nodes.length} ${nodes.length === 1 ? "task" : "tasks"}`)}
             </span>
           </div>
 
@@ -742,8 +774,12 @@ function RewirerCanvas() {
                       <li key={node.id} className="min-w-0">
                         <button
                           type="button"
-                          onMouseEnter={() => setHoveredId(node.id)}
-                          onMouseLeave={() => setHoveredId(null)}
+                          onPointerEnter={(e) => {
+                            if (e.pointerType === "mouse") setHoveredId(node.id);
+                          }}
+                          onPointerLeave={(e) => {
+                            if (e.pointerType === "mouse") setHoveredId(null);
+                          }}
                           onFocus={() => setHoveredId(node.id)}
                           onBlur={() => setHoveredId(null)}
                           className={`flex min-h-[1.75rem] w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-[6px] px-1 text-left text-[0.875rem] leading-[1.2] transition-colors duration-150 ${

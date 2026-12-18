@@ -145,8 +145,8 @@ export function HtmlIcon({ glyph, size, className }: HtmlIconProps) {
       viewBox={`0 0 ${glyph.box} ${glyph.box}`}
       width={size}
       height={size}
-      fill="none"
-      stroke="currentColor"
+      fill={glyph.filled ? "currentColor" : "none"}
+      stroke={glyph.filled ? "none" : "currentColor"}
       strokeWidth={glyph.strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"

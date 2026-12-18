@@ -1,6 +1,7 @@
 
   /* cocoding.ai: the live workspace in the case study's hero, in the product's own theme */
   .cw-ide {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --c-bg: #0c0224;
     --c-panel: #150a30;
     --c-line: rgb(255 255 255 / 0.1);
@@ -115,21 +116,26 @@
     color: var(--c-text);
   }
 
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
   .cw-shimmer {
-    color: transparent;
-    background: linear-gradient(90deg, var(--c-text) 35%, var(--c-purple) 50%, var(--c-text) 65%) 0 0 / 250% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    animation: cw-shimmer 1.6s linear infinite;
+    color: var(--c-text);
+    animation: cw-shimmer 1.6s ease-in-out infinite;
   }
 
   @keyframes cw-shimmer {
-    from {
-      background-position: 100% 0;
+    0%,
+    100% {
+      opacity: 0.55;
     }
 
-    to {
-      background-position: -150% 0;
+    50% {
+      opacity: 1;
     }
   }
 
@@ -169,6 +175,7 @@
     height: 20rem;
     padding-right: 0.35rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 0.15) transparent;
   }
@@ -279,15 +286,22 @@
     min-width: 0;
     padding: 0.15rem 0.25rem;
     margin: 0 -0.25rem;
+    cursor: pointer;
     white-space: nowrap;
     text-align: left;
     border-radius: 4px;
     animation: cw-slide 220ms var(--ease-out) both;
-    transition: background-color 160ms ease;
+    transition: background-color 160ms ease, transform 140ms var(--ease-out);
   }
 
-  .cw-file:hover {
-    background: rgb(255 255 255 / 0.05);
+  .cw-file:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cw-file:hover {
+      background: rgb(255 255 255 / 0.05);
+    }
   }
 
   .cw-path {
@@ -419,6 +433,7 @@
     display: grid;
     gap: 0.05rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     color: var(--c-gray);
   }
 
@@ -441,13 +456,20 @@
     width: 100%;
     min-height: 1.5rem;
     padding: 0 0.3rem;
+    cursor: pointer;
     text-align: left;
     border-radius: 4px;
-    transition: background-color 160ms ease;
+    transition: background-color 160ms ease, transform 140ms var(--ease-out);
   }
 
-  .cw-tree-file:hover {
-    background: rgb(255 255 255 / 0.05);
+  .cw-tree-file:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cw-tree-file:hover {
+      background: rgb(255 255 255 / 0.05);
+    }
   }
 
   .cw-tree-file[aria-current] {
@@ -501,10 +523,15 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.2rem 0.65rem;
+    cursor: pointer;
     color: #9ca3af;
     border: 1px solid transparent;
     border-radius: 999px;
-    transition: color 160ms ease, border-color 160ms ease;
+    transition: color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
+  }
+
+  .cw-toggle button:active {
+    transform: scale(0.96);
   }
 
   .cw-toggle button[aria-pressed="true"] {
@@ -638,7 +665,7 @@
   .cw-window-title {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: rgb(255 255 255 / 0.4);
+    color: rgb(255 255 255 / 0.65);
   }
 
   .cw-window-url {
@@ -747,8 +774,13 @@
   }
 
   @keyframes cw-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+
     50% {
-      border-color: rgb(167 139 250 / 0.5);
+      opacity: 0.95;
     }
   }
 
@@ -981,6 +1013,7 @@
     margin: 0;
     padding: 0.35rem 0;
     overflow: auto;
+    overscroll-behavior: contain;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-stretch: 87.5%;
@@ -1000,7 +1033,8 @@
     width: 2.5ch;
     margin-right: 1.25rem;
     text-align: right;
-    color: #858585;
+    font-variant-numeric: tabular-nums;
+    color: #9ca3af;
     user-select: none;
   }
 
@@ -1045,6 +1079,7 @@
     max-height: 6.5rem;
     padding-right: 0.35rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-stretch: 87.5%;
@@ -1069,6 +1104,7 @@
     flex-direction: column;
     min-height: 20rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .cw-browser-bar {
@@ -1118,7 +1154,8 @@
   .cw-app-sub {
     margin-top: -0.6rem;
     font-size: 0.75rem;
-    color: #71717a;
+    font-variant-numeric: tabular-nums;
+    color: #52525b;
   }
 
   .cw-app-form {
@@ -1130,7 +1167,7 @@
     flex: 1;
     min-width: 0;
     padding: 0.45rem 0.7rem;
-    border: 1px solid #e4e4e7;
+    border: 1px solid #d4d4d8;
     border-radius: 6px;
   }
 
@@ -1141,10 +1178,16 @@
 
   .cw-app-form button {
     padding: 0 1rem;
+    cursor: pointer;
     font-weight: 500;
     color: #fff;
     border-radius: 6px;
     background: #18181b;
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .cw-app-form button:active {
+    transform: scale(0.96);
   }
 
   .cw-app-filters {
@@ -1158,10 +1201,16 @@
 
   .cw-app-filters button {
     padding: 0.2rem 0.75rem;
+    cursor: pointer;
     font-size: 0.75rem;
     font-weight: 500;
-    color: #71717a;
+    color: #52525b;
     border-radius: 4px;
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .cw-app-filters button:active {
+    transform: scale(0.96);
   }
 
   .cw-app-filters button[aria-pressed="true"] {
@@ -1176,21 +1225,45 @@
 
   .cw-app-list label {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.65rem;
     padding: 0.55rem 0;
     cursor: pointer;
   }
 
+  .cw-app-list label span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .cw-app-list input {
+    flex-shrink: 0;
     width: 1rem;
     height: 1rem;
+    margin-top: 0.15rem;
     accent-color: #18181b;
   }
 
   .cw-app-list [data-done] {
-    color: #a1a1aa;
+    color: #71717a;
     text-decoration: line-through;
+  }
+
+  .cw-app-empty {
+    padding: 0.75rem 0;
+    font-size: 0.8rem;
+    color: #52525b;
+    border-bottom: 0 !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cw-file:active,
+    .cw-tree-file:active,
+    .cw-toggle button:active,
+    .cw-app-form button:active,
+    .cw-app-filters button:active {
+      transform: none;
+    }
   }
 
   .cw-watermark {

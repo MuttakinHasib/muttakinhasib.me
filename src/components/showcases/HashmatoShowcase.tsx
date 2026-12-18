@@ -219,9 +219,19 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
 
         {/* Serrated POS Order Ticket Receipt */}
         <g
+          role="button"
+          tabIndex={0}
+          aria-label={`Increment POS order ticket queue number (currently ${queueNo})`}
           onClick={() => {
             setQueueNo((q) => q + 1);
             playSound("tick");
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setQueueNo((q) => q + 1);
+              playSound("tick");
+            }
           }}
           style={{ cursor: "pointer" }}
         >
@@ -310,9 +320,20 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
           return (
             <g
               key={p}
+              role="button"
+              tabIndex={0}
+              aria-pressed={active}
+              aria-label={`Select ${p} payment adapter`}
               onClick={() => {
                 setPayment(p);
                 playSound("tick");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setPayment(p);
+                  playSound("tick");
+                }
               }}
               style={{ cursor: "pointer" }}
             >
@@ -341,9 +362,20 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
           return (
             <g
               key={d}
+              role="button"
+              tabIndex={0}
+              aria-pressed={active}
+              aria-label={`Select ${d} delivery partner`}
               onClick={() => {
                 setDelivery(d);
                 playSound("tick");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setDelivery(d);
+                  playSound("tick");
+                }
               }}
               style={{ cursor: "pointer" }}
             >

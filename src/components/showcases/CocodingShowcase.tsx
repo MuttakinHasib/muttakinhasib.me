@@ -31,6 +31,7 @@ export function CocodingShowcase({
   }, [mode]);
 
   if (mode === "compact") {
+    const isTiny = scale < 0.55;
     return (
       <div
         ref={wrapRef}
@@ -39,6 +40,8 @@ export function CocodingShowcase({
         style={{ height: Math.round(IDE_DESIGN_H * scale) }}
       >
         <div
+          inert={isTiny}
+          aria-hidden={isTiny}
           style={{
             width: IDE_DESIGN_W,
             height: IDE_DESIGN_H,
@@ -48,6 +51,13 @@ export function CocodingShowcase({
         >
           <CocodingWorkspace />
         </div>
+        {isTiny && (
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-end">
+            <span className="rounded-full border border-white/15 bg-[#0c0224]/90 px-2.5 py-1 font-mono text-[10px] text-white/85 backdrop-blur-sm">
+              Open case study to interact
+            </span>
+          </div>
+        )}
       </div>
     );
   }

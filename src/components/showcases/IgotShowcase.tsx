@@ -124,9 +124,20 @@ export function IgotShowcase({ mode = "compact" }: { mode?: "compact" | "expande
         </g>
 
         <g
+          role="button"
+          tabIndex={0}
+          aria-pressed={compactLayout}
+          aria-label="Toggle compact auto layout"
           onClick={() => {
             setCompactLayout((v) => !v);
             playSound("tick");
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setCompactLayout((v) => !v);
+              playSound("tick");
+            }
           }}
           style={{ cursor: "pointer" }}
         >

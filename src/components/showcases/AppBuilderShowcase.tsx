@@ -1633,16 +1633,28 @@ function StandaloneWorkflowCanvas({
     activePreset,
   ]);
 
+  const testRunTimerRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (testRunTimerRef.current) window.clearTimeout(testRunTimerRef.current);
+    };
+  }, []);
+
   const handleSetZoom = (z: number) => {
     setLiveZoom(z);
-    rf.setCenter(504, 178, { zoom: z, duration: 220 });
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    rf.setCenter(504, 178, { zoom: z, duration: reduced ? 0 : 220 });
     playSound("tick");
   };
 
   const handleTestRun = () => {
+    if (testRunState === "running") return;
     setTestRunState("running");
     playSound("burst");
-    window.setTimeout(() => {
+    if (testRunTimerRef.current) window.clearTimeout(testRunTimerRef.current);
+    testRunTimerRef.current = window.setTimeout(() => {
+      testRunTimerRef.current = 0;
       setTestRunState("done");
       playSound("found");
     }, 450);
@@ -1667,11 +1679,15 @@ function StandaloneWorkflowCanvas({
           <div className="relative inline-flex items-center">
             <button
               type="button"
-              onMouseEnter={() => {
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
                 setHoverBuild(true);
                 playSound("tick");
               }}
-              onMouseLeave={() => setHoverBuild(false)}
+              onPointerLeave={(e) => {
+                if (e.pointerType !== "mouse") return;
+                setHoverBuild(false);
+              }}
               onClick={() => {
                 setBuilderOpen((v) => !v);
                 setHasClickedBuild(true);
@@ -1836,12 +1852,12 @@ function StandaloneWorkflowCanvas({
                           setWiredGroupSources(ordered);
                           setGroupSelectedIds([]);
                           setGroupFeedback(
-                            `Wired ${ordered.length} Image nodes -> auto-spawned empty Image ${ordered.length + 1} slot`
+                            `Wired ${ordered.length} Image nodes → auto-spawned empty Image ${ordered.length + 1} slot`
                           );
                           playSound("found");
                         }
                       }}
-                      className="nodrag nopan pointer-events-auto relative flex size-12 cursor-crosshair items-center justify-center focus-visible:outline-2 focus-visible:outline-[#fcb84a]"
+                      className="nodrag nopan pointer-events-auto relative flex size-12 touch-none cursor-crosshair items-center justify-center focus-visible:outline-2 focus-visible:outline-[#fcb84a]"
                     >
                       <span
                         style={{
@@ -1999,8 +2015,9 @@ function StandaloneWorkflowCanvas({
             <div className="space-y-2">
               <button
                 type="button"
+                disabled={testRunState === "running"}
                 onClick={handleTestRun}
-                className="w-full cursor-pointer rounded-full border border-white/12 bg-[#1c1c20] py-2 text-[11.5px] font-medium text-[#f4f4f5] transition-colors hover:border-white/25"
+                className="w-full cursor-pointer rounded-full border border-white/12 bg-[#1c1c20] py-2 text-[11.5px] font-medium text-[#f4f4f5] transition-colors hover:border-white/25 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {testRunState === "running"
                   ? "Running test…"

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 
 /** Crisp Kindred woven-heart brand mark (infinite Retina vector). */
 export function KindredMark({
@@ -340,6 +340,10 @@ export function RetroTunerArt({
         ? { bg: "#dde6ea", accent: "#3b82f6", body: "#26333d", label: "AIRWAVE" }
         : { bg: "#2b2144", accent: "#f59e0b", body: "#1d1730", label: "RETRO" };
 
+  const uid = useId();
+  const heatPrimaryId = `${uid}-heat-primary`;
+  const heatTitleId = `${uid}-heat-title`;
+
   return (
     <svg
       viewBox="0 0 240 160"
@@ -348,12 +352,12 @@ export function RetroTunerArt({
       aria-label={`${palette.label} campaign creative`}
     >
       <defs>
-        <radialGradient id="heat-primary" cx="50%" cy="54%" r="36%">
+        <radialGradient id={heatPrimaryId} cx="50%" cy="54%" r="36%">
           <stop offset="0%" stopColor="#ff3b30" stopOpacity="0.78" />
           <stop offset="45%" stopColor="#fbbf24" stopOpacity="0.45" />
           <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id="heat-title" cx="50%" cy="22%" r="28%">
+        <radialGradient id={heatTitleId} cx="50%" cy="22%" r="28%">
           <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.65" />
           <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
         </radialGradient>
@@ -395,8 +399,8 @@ export function RetroTunerArt({
       {showHeatmap && (
         <g>
           <rect width="240" height="160" fill="#09090b" opacity="0.28" />
-          <circle cx="120" cy="92" r="68" fill="url(#heat-primary)" />
-          <ellipse cx="120" cy="34" rx="64" ry="26" fill="url(#heat-title)" />
+          <circle cx="120" cy="92" r="68" fill={`url(#${heatPrimaryId})`} />
+          <ellipse cx="120" cy="34" rx="64" ry="26" fill={`url(#${heatTitleId})`} />
           {/* AOI bounding box */}
           <rect
             x="44"

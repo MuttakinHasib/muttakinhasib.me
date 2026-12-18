@@ -294,13 +294,13 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
           <span className="text-[12px] font-semibold tracking-[-0.01em]">
             Layers
           </span>
-          <span className="font-mono text-[9.5px] tabular-nums text-[#71717a]">
+          <span className="font-mono text-[9.5px] tabular-nums text-[#a1a1aa]">
             2048×2048
           </span>
         </div>
 
         <div className="mb-1.5 flex items-center gap-1.5 rounded-[7px] px-2 py-1 text-[11px] text-[#a1a1aa]">
-          <span className="font-mono text-[10px] text-[#71717a]">#</span>
+          <span aria-hidden="true" className="font-mono text-[10px] text-[#a1a1aa]">#</span>
           <span>Artboard</span>
         </div>
 
@@ -310,35 +310,41 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
             return (
               <div
                 key={layer.id}
-                onClick={() => {
-                  playSound("tick");
-                  setSelectedId(layer.id);
-                }}
-                className={`flex cursor-pointer items-center justify-between gap-1.5 rounded-[7px] px-2 py-1.5 text-[11px] transition-colors ${
+                className={`flex items-center justify-between gap-1 rounded-[7px] px-1.5 py-1 text-[11px] transition-colors ${
                   active
                     ? "bg-white/[0.11] text-[#f4f4f5]"
                     : "text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.05] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#e4e4e7]"
                 }`}
               >
-                <span className="truncate font-medium">{layer.name}</span>
                 <button
                   type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    playSound("tick");
+                    setSelectedId(layer.id);
+                  }}
+                  className="min-w-0 flex-1 cursor-pointer truncate px-0.5 py-0.5 text-left font-medium"
+                >
+                  {layer.name}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={layer.visible}
                   aria-label={`Toggle ${layer.name} visibility`}
-                  onClick={(e) => {
-                    e.stopPropagation();
+                  onClick={() => {
                     playSound("tick");
                     updateLayer(layer.id, { visible: !layer.visible });
                   }}
-                  className="cursor-pointer font-mono text-[10px] text-[#71717a] hover:text-white"
+                  className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded font-mono text-[10px] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                 >
-                  {layer.visible ? "●" : "○"}
+                  <span aria-hidden="true">{layer.visible ? "●" : "○"}</span>
                 </button>
               </div>
             );
           })}
         </div>
 
-        <div className="mt-auto border-t border-white/[0.07] pt-2 font-mono text-[9.5px] text-[#71717a]">
+        <div className="mt-auto border-t border-white/[0.07] pt-2 font-mono text-[9.5px] text-[#a1a1aa]">
           5px snap guides
         </div>
       </aside>
@@ -426,13 +432,13 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
             type="button"
             disabled={history.length === 0}
             onClick={handleUndo}
-            className="cursor-pointer text-[#a1a1aa] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex min-h-[24px] cursor-pointer items-center px-1 text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
           >
             Undo
           </button>
-          <span className="text-white/20">·</span>
+          <span aria-hidden="true" className="text-white/20">·</span>
           <span>62%</span>
-          <span className="text-white/20">·</span>
+          <span aria-hidden="true" className="text-white/20">·</span>
           <button
             type="button"
             onClick={() => {
@@ -441,7 +447,7 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
               setHistory([]);
               setTransparentBg(false);
             }}
-            className="cursor-pointer text-[#a1a1aa] transition-colors hover:text-white"
+            className="inline-flex min-h-[24px] cursor-pointer items-center px-1 text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
           >
             Reset
           </button>
@@ -459,20 +465,28 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
             <span className="truncate font-semibold text-[#f4f4f5]">
               {selected.name}
             </span>
-            <span className="font-mono text-[9.5px] text-[#71717a]">Layer</span>
+            <span className="font-mono text-[9.5px] text-[#a1a1aa]">Layer</span>
           </div>
 
           {/* Crisp SVG Alignment Row */}
           <div>
             <p className="mb-1 text-[10px] text-[#a1a1aa]">Alignment</p>
             <div className="grid grid-cols-6 gap-1">
-              {(["left", "cx", "right", "top", "cy", "bottom"] as const).map(
-                (axis) => (
+              {(
+                [
+                  ["left", "Align left"],
+                  ["cx", "Align horizontal center"],
+                  ["right", "Align right"],
+                  ["top", "Align top"],
+                  ["cy", "Align vertical center"],
+                  ["bottom", "Align bottom"],
+                ] as const
+              ).map(([axis, label]) => (
                   <button
                     key={axis}
                     type="button"
                     onClick={() => alignSelected(axis)}
-                    aria-label={`Align ${axis}`}
+                    aria-label={label}
                     className={`flex cursor-pointer items-center justify-center rounded-[5px] border border-white/[0.08] bg-white/[0.04] text-[#d4d4d8] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white ${
                       compact ? "h-6" : "h-7"
                     }`}
@@ -487,19 +501,19 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
           {/* Position & Dimension */}
           <div className={`grid grid-cols-2 gap-1 font-mono tabular-nums ${compact ? "text-[10px]" : "gap-1.5 text-[11px]"}`}>
             <div className={`flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#101013] ${compact ? "px-2 py-1" : "px-2.5 py-1.5"}`}>
-              <span className="text-[#71717a]">X</span>
+              <span className="text-[#a1a1aa]">X</span>
               <span>{Math.round(selected.x * 20.48)}</span>
             </div>
             <div className={`flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#101013] ${compact ? "px-2 py-1" : "px-2.5 py-1.5"}`}>
-              <span className="text-[#71717a]">Y</span>
+              <span className="text-[#a1a1aa]">Y</span>
               <span>{Math.round(selected.y * 20.48)}</span>
             </div>
             <div className={`flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#101013] ${compact ? "px-2 py-1" : "px-2.5 py-1.5"}`}>
-              <span className="text-[#71717a]">W</span>
+              <span className="text-[#a1a1aa]">W</span>
               <span>{Math.round(selected.w * 20.48)}</span>
             </div>
             <div className={`flex items-center justify-between rounded-[6px] border border-white/[0.08] bg-[#101013] ${compact ? "px-2 py-1" : "px-2.5 py-1.5"}`}>
-              <span className="text-[#71717a]">H</span>
+              <span className="text-[#a1a1aa]">H</span>
               <span>{Math.round(selected.h * 20.48)}</span>
             </div>
           </div>

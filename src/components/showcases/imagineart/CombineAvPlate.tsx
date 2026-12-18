@@ -281,7 +281,7 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
                 setPlaying((p) => !p);
               }}
               aria-label={playing ? "Pause timeline" : "Play timeline"}
-              className="absolute bottom-3 left-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/75 text-white backdrop-blur-sm transition-transform [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black active:scale-95"
+              className="absolute bottom-3 left-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/75 text-white backdrop-blur-sm transition-transform [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black active:scale-95 motion-reduce:active:scale-100"
             >
               <TransportIcon kind={playing ? "pause" : "play"} />
             </button>
@@ -292,13 +292,34 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
             <div className="flex gap-2">
               <div className="relative min-w-0 flex-1">
                 <div
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Timeline playhead position in seconds"
+                  aria-valuemin={0}
+                  aria-valuemax={TOTAL_SEC}
+                  aria-valuenow={Number(playhead.toFixed(1))}
                   onPointerDown={scrubRuler}
-                  className="relative mb-2 flex h-4 cursor-ew-resize touch-none items-end justify-between border-b border-white/[0.08] pb-0.5"
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowRight") {
+                      e.preventDefault();
+                      setPlayhead((p) => Math.min(TOTAL_SEC, +(p + 0.5).toFixed(1)));
+                    } else if (e.key === "ArrowLeft") {
+                      e.preventDefault();
+                      setPlayhead((p) => Math.max(0, +(p - 0.5).toFixed(1)));
+                    } else if (e.key === "Home") {
+                      e.preventDefault();
+                      setPlayhead(0);
+                    } else if (e.key === "End") {
+                      e.preventDefault();
+                      setPlayhead(TOTAL_SEC);
+                    }
+                  }}
+                  className="relative mb-2 flex h-5 cursor-ew-resize touch-none items-end justify-between border-b border-white/[0.08] pb-0.5"
                 >
                   {TICKS.map((t) => (
                     <span
                       key={t}
-                      className="font-mono text-[9.5px] tabular-nums text-[#71717a]"
+                      className="font-mono text-[9.5px] tabular-nums text-[#a1a1aa]"
                     >
                       {t}s
                     </span>
@@ -328,14 +349,14 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
                     >
                       <span
                         onPointerDown={(e) => startClipDrag(e, "video", "left")}
-                        className="absolute inset-y-0 left-0 w-2 cursor-ew-resize touch-none bg-[#94CC7A]/60 opacity-0 transition-opacity group-hover:opacity-100"
+                        className="absolute inset-y-0 left-0 w-2 cursor-ew-resize touch-none bg-[#94CC7A]/60 opacity-0 transition-opacity group-hover:opacity-100 [@media(hover:none)]:opacity-70"
                       />
                       <span className="truncate font-mono text-[10.5px] font-medium text-[#d9f99d]">
                         Kindred_Launch_1080p.mp4
                       </span>
                       <span
                         onPointerDown={(e) => startClipDrag(e, "video", "right")}
-                        className="absolute inset-y-0 right-0 w-2 cursor-ew-resize touch-none bg-[#94CC7A]/60 opacity-0 transition-opacity group-hover:opacity-100"
+                        className="absolute inset-y-0 right-0 w-2 cursor-ew-resize touch-none bg-[#94CC7A]/60 opacity-0 transition-opacity group-hover:opacity-100 [@media(hover:none)]:opacity-70"
                       />
                     </div>
                   </div>
@@ -354,7 +375,7 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
                     >
                       <span
                         onPointerDown={(e) => startClipDrag(e, "audio", "left")}
-                        className="absolute inset-y-0 left-0 w-2 cursor-ew-resize touch-none bg-[#E9499F]/60 opacity-0 transition-opacity group-hover:opacity-100"
+                        className="absolute inset-y-0 left-0 w-2 cursor-ew-resize touch-none bg-[#E9499F]/60 opacity-0 transition-opacity group-hover:opacity-100 [@media(hover:none)]:opacity-70"
                       />
                       <div className="pointer-events-none flex h-4 w-full items-center gap-[2px] opacity-80">
                         {WAVE.map((w, i) => (
@@ -367,7 +388,7 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
                       </div>
                       <span
                         onPointerDown={(e) => startClipDrag(e, "audio", "right")}
-                        className="absolute inset-y-0 right-0 w-2 cursor-ew-resize touch-none bg-[#E9499F]/60 opacity-0 transition-opacity group-hover:opacity-100"
+                        className="absolute inset-y-0 right-0 w-2 cursor-ew-resize touch-none bg-[#E9499F]/60 opacity-0 transition-opacity group-hover:opacity-100 [@media(hover:none)]:opacity-70"
                       />
                     </div>
                   </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, type CSSProperties, type FormEvent, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { memo, type CSSProperties, type FormEvent, useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import './cocoding-workspace.css';
 import { HtmlIcon as Icon } from './editor-icons';
 import { HtmlFileIcon as FileIcon, HtmlFolderIcon as FolderIcon } from './file-icons';
@@ -463,7 +463,9 @@ const Output = memo(function Output({ terminal }: { terminal: readonly TerminalL
   // Keep the latest line in view, as a terminal does.
   useEffect(() => {
     const output = outputRef.current;
-    if (output) output.scrollTo({ top: output.scrollHeight, behavior: 'smooth' });
+    if (!output) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    output.scrollTo({ top: output.scrollHeight, behavior: reduced ? "auto" : "smooth" });
   }, [terminal]);
 
   return (
@@ -474,7 +476,7 @@ const Output = memo(function Output({ terminal }: { terminal: readonly TerminalL
         <span className="cw-connected">{chrome.connected}</span>
       </div>
       <div className="cw-output-lines" ref={outputRef} aria-live="polite">
-        {terminal.length === 0 ? <p className="cw-dim">Waiting for the first command...</p> : null}
+        {terminal.length === 0 ? <p className="cw-dim">Waiting for the first command…</p> : null}
         {terminal.map((line) => (
           <p key={line.id} data-tone={line.tone}>
             {line.text}
@@ -509,28 +511,38 @@ function CodeView({ path, terminal }: CodeViewProps) {
 
 /** The generated app in the preview: add, tick off, and filter todos. */
 function TodoPreview() {
+  const inputId = useId();
+  const nextIdRef = useRef(starterTodos.length + 1);
   const [todos, setTodos] = useState<Todo[]>(starterTodos.map((todo, index) => ({ ...todo, id: index + 1 })));
   const [show, setShow] = useState<Filter>(Filter.ALL);
   const [draft, setDraft] = useState('');
   const visible = todos.filter((todo) => show === Filter.ALL || todo.done === (show === Filter.DONE));
   const add = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const label = draft.trim();
+    const label = draft.trim().slice(0, 120);
     if (!label) return;
-    setTodos((current) => [...current, { id: Date.now(), label, done: false }]);
+    const id = nextIdRef.current++;
+    setTodos((current) => [...current, { id, label, done: false }]);
     setDraft('');
   };
   return (
     <div className="cw-app">
       <p className="cw-app-title">{app.title}</p>
       <p className="cw-app-sub">
-        {todos.length} tasks, {todos.filter((todo) => todo.done).length} done
+        {todos.length} {todos.length === 1 ? "task" : "tasks"}, {todos.filter((todo) => todo.done).length} done
       </p>
       <form className="cw-app-form" onSubmit={add}>
-        <label className="sr-only" htmlFor="cw-todo">
+        <label className="sr-only" htmlFor={inputId}>
           Add a todo
         </label>
-        <input id="cw-todo" value={draft} placeholder={app.placeholder} onChange={(event) => setDraft(event.target.value)} />
+        <input
+          id={inputId}
+          value={draft}
+          maxLength={120}
+          enterKeyHint="done"
+          placeholder={app.placeholder}
+          onChange={(event) => setDraft(event.target.value)}
+        />
         <button type="submit">{app.add}</button>
       </form>
       <div className="cw-app-filters" role="group" aria-label="Show">
@@ -541,20 +553,24 @@ function TodoPreview() {
         ))}
       </div>
       <ul className="cw-app-list">
-        {visible.map((todo) => (
-          <li key={todo.id}>
-            <label>
-              <input
-                type="checkbox"
-                checked={todo.done}
-                onChange={() =>
-                  setTodos((current) => current.map((item) => (item.id === todo.id ? { ...item, done: !item.done } : item)))
-                }
-              />
-              <span data-done={todo.done || undefined}>{todo.label}</span>
-            </label>
-          </li>
-        ))}
+        {visible.length === 0 ? (
+          <li className="cw-app-empty">No matching tasks.</li>
+        ) : (
+          visible.map((todo) => (
+            <li key={todo.id}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={todo.done}
+                  onChange={() =>
+                    setTodos((current) => current.map((item) => (item.id === todo.id ? { ...item, done: !item.done } : item)))
+                  }
+                />
+                <span data-done={todo.done || undefined}>{todo.label}</span>
+              </label>
+            </li>
+          ))
+        )}
       </ul>
     </div>
   );
