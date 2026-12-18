@@ -13,7 +13,7 @@ One of the seven resume-backed projects listed in the typographic ledger on the 
 _Avoid_: Side projects, archive items
 
 **Capability**:
-One of the seven engineering disciplines shared identically between the homepage horizontal fan and the Capabilities page.
+One of the eight engineering disciplines shared identically between the homepage horizontal fan and the Capabilities page.
 _Avoid_: Service, offering
 
 **Note**:
@@ -41,5 +41,5 @@ A named vertical section tracked by the header progress indicator and the dragga
 _Avoid_: Section anchor, nav stop
 
 **Discovery**:
-One of the fifteen unlockable exploration finds tracked in `hasib-found` and surfaced in the bottom-right `0/15 found` pill.
+One of the nine unlockable exploration finds tracked in `hasib-found` and surfaced in the bottom-right `0/9 found` pill.
 _Avoid_: Easter egg, achievement

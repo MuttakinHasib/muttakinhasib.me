@@ -18,7 +18,7 @@ export function launchFireworks() {
   canvas.width = window.innerWidth * dpr;
   canvas.height = window.innerHeight * dpr;
   canvas.style.cssText =
-    "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:260;";
+    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:260;";
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext("2d");
@@ -28,7 +28,14 @@ export function launchFireworks() {
   }
   ctx.scale(dpr, dpr);
 
-  const colors = ["#ff3e3e", "#121214", "#f4f4f2", "#ff7b7b", "#87878f"];
+  const cs = getComputedStyle(document.documentElement);
+  const colors = [
+    cs.getPropertyValue("--accent").trim() || "#ff3e3e",
+    cs.getPropertyValue("--ink").trim() || "#121214",
+    cs.getPropertyValue("--paper").trim() || "#f4f4f2",
+    cs.getPropertyValue("--accent-deep").trim() || "#c62828",
+    cs.getPropertyValue("--steel").trim() || "#62626a",
+  ];
   const particles: Particle[] = [];
   const centers = [
     { x: window.innerWidth * 0.3, y: window.innerHeight * 0.35 },
