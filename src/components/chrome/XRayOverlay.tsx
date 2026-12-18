@@ -443,7 +443,7 @@ export function XRayOverlay() {
             aria-label="X-Ray CAD telemetry"
             className="pointer-events-none fixed start-[max(1rem,env(safe-area-inset-left))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[95] hidden items-center gap-4 rounded-full border border-[var(--line)] bg-[var(--paper)]/95 px-3.5 py-1.5 font-mono text-[11px] text-[var(--ink)] backdrop-blur-md sm:inline-flex"
           >
-            <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
+            <span className="inline-flex items-center gap-1.5 text-[var(--accent-deep)]">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               CAD
             </span>

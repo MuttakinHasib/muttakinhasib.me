@@ -83,7 +83,7 @@ export interface FinalStep {
 export type BuildStep = ThinkingStep | AgentStep | FileGroupStep | FileStep | CommandStep | FinalStep;
 
 /** The stage's idle message before, between, and after builds. */
-export const IDLE_MESSAGE = 'Our agents are working on your project...';
+export const IDLE_MESSAGE = 'Our agents are working on your project…';
 
 /** The streamed build, one step per tick: the narrative source of truth. */
 export const buildScript: readonly BuildStep[] = [
@@ -92,7 +92,7 @@ export const buildScript: readonly BuildStep[] = [
     kind: 'agent',
     agent: 'Backend Developer',
     instructions: 'Add a todos table and a typed data layer for it.',
-    activity: { scene: Scene.ORBITAL, message: 'Planning: Delegating to Backend Developer...' },
+    activity: { scene: Scene.ORBITAL, message: 'Planning: Delegating to Backend Developer…' },
   },
   {
     kind: 'file-group',
@@ -118,7 +118,7 @@ export const buildScript: readonly BuildStep[] = [
     kind: 'agent',
     agent: 'Frontend Developer',
     instructions: 'Build the todo UI: a list, an add form, and done and active filters.',
-    activity: { scene: Scene.ORBITAL, message: 'Planning: Delegating to Frontend Developer...' },
+    activity: { scene: Scene.ORBITAL, message: 'Planning: Delegating to Frontend Developer…' },
   },
   {
     kind: 'file-group',
@@ -141,7 +141,7 @@ export const buildScript: readonly BuildStep[] = [
     kind: 'command',
     entry: { description: 'Install UI components', command: 'npx shadcn add checkbox' },
     output: '✓ added checkbox',
-    activity: { scene: Scene.TERMINAL, message: 'Crafting interface: Installing UI components...', subject: 'npx shadcn add checkbox' },
+    activity: { scene: Scene.TERMINAL, message: 'Crafting interface: Installing UI components…', subject: 'npx shadcn add checkbox' },
   },
   {
     kind: 'file-group',
@@ -350,7 +350,7 @@ export const chrome = {
   send: 'Send',
   code: 'Code',
   preview: 'Preview',
-  chatPlaceholder: 'Your message here...',
+  chatPlaceholder: 'Your message here…',
   connected: 'Connected',
   rail: {
     chip: 'To…',

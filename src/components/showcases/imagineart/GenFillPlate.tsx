@@ -262,7 +262,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
                 playSound("tick");
                 setBrushSize((s) => (s === 20 ? 30 : s === 30 ? 44 : 20));
               }}
-              aria-label={`Brush size ${brushSize} pixels`}
+              aria-label={`${brushSize}px brush size`}
               className={`cursor-pointer rounded-full px-2 py-1 font-mono text-[11px] tabular-nums text-[#a1a1aa] transition-[background-color,color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white active:scale-[0.96] motion-reduce:active:scale-100`}
             >
               {brushSize}px
@@ -318,7 +318,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
                 {preset.label}
               </button>
             ))}
-            <span className="hidden px-1.5 font-mono text-[10.5px] tabular-nums text-[#71717a] sm:inline">
+            <span className="hidden px-1.5 font-mono text-[10.5px] tabular-nums text-[#a1a1aa] sm:inline">
               {outW}×{outH}
             </span>
           </>

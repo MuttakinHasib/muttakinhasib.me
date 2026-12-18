@@ -121,7 +121,7 @@ export function GenerativeFillShowcase({
         {mode === "expanded" && (
           <div className="min-w-0">
             <p className="text-[14px] font-medium tracking-[-0.015em] text-[var(--ink)]">
-              <span className="mr-2 font-mono text-[11px] text-[var(--accent)]">
+              <span className="mr-2 font-mono text-[11px] text-[var(--accent-deep)]">
                 {active.num}
               </span>
               {active.title}

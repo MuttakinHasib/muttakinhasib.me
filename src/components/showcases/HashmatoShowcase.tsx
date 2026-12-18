@@ -196,7 +196,6 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
               role="button"
               tabIndex={0}
               aria-pressed={active}
-              aria-label={`Select tenant ${t.id}, ${t.name}`}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
@@ -235,7 +234,6 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
         <g
           role="button"
           tabIndex={0}
-          aria-label={`Increment POS order ticket queue number (currently ${queueNo})`}
           onClick={() => {
             setQueueNo((q) => q + 1);
             playSound("tick");
@@ -261,8 +259,8 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
           <text x="188" y="436" textAnchor="end" fontSize="11.5" fill="var(--ink)">8.40</text>
           <text x="68" y="460" fontSize="11.5" fill="var(--ink)">Bagel combo</text>
           <text x="188" y="460" textAnchor="end" fontSize="11.5" fill="var(--ink)">6.90</text>
-          <text x="68" y="484" fontSize="11.5" fill="var(--accent)">Refund, 1 item</text>
-          <text x="188" y="484" textAnchor="end" fontSize="11.5" fill="var(--accent)">−3.20</text>
+          <text x="68" y="484" fontSize="11.5" fill="var(--accent-deep)">Refund, 1 item</text>
+          <text x="188" y="484" textAnchor="end" fontSize="11.5" fill="var(--accent-deep)">−3.20</text>
           <line x1="68" y1="502" x2="188" y2="502" stroke="var(--ink)" strokeDasharray="2 3" />
           <text x="68" y="526" fontSize="11.5" fill="var(--ink)">Paid from wallet</text>
           <text x="68" y="548" fontSize="11" fill="var(--steel)">Auto-recharge on</text>

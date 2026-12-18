@@ -65,7 +65,7 @@ export function CodeSnippetBlock({ slug }: { slug: NoteSlug }) {
   return (
     <div className="overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)] text-[var(--ink)]">
       <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5 font-mono text-xs">
-        <span className="text-[var(--accent)]">{filename}</span>
+        <span className="text-[var(--accent-deep)]">{filename}</span>
         <button
           type="button"
           onClick={copyCode}

@@ -87,7 +87,7 @@ export function StanceSection() {
                 delayIndex={idx}
                 className="rule pt-5 transition-colors duration-200 group-hover:border-[var(--accent)]"
               >
-                <div className="measure text-[var(--accent)]">{item.index}</div>
+                <div className="measure text-[var(--accent-deep)]">{item.index}</div>
                 <h3
                   data-x="Heading"
                   data-x-font="true"

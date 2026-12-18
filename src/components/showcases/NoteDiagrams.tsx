@@ -98,7 +98,7 @@ export function NoteDiagram({
           <div className="my-auto space-y-1.5 py-3">
             {batched ? (
               <div className="rounded-[6px] border border-[var(--accent)] bg-[var(--paper)] p-2.5 font-mono text-[10px]">
-                <div className="text-[var(--accent)]">1 QUERY / PAGE</div>
+                <div className="text-[var(--accent-deep)]">1 QUERY / PAGE</div>
                 <div className="mt-1 h-2 w-full rounded bg-[var(--accent)]" />
               </div>
             ) : (
@@ -147,7 +147,7 @@ export function NoteDiagram({
                       className="flex items-center justify-between rounded border border-[var(--line)] bg-[var(--paper)] px-2 py-1"
                     >
                       <span>{row}</span>
-                      <span className="inline-flex items-center text-[var(--accent)]">
+                      <span className="inline-flex items-center text-[var(--accent-deep)]">
                         {i < 2 ? <CheckIcon size={11} /> : "LIVE"}
                       </span>
                     </div>

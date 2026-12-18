@@ -612,7 +612,7 @@ export function HashmatoRequestTracer() {
                 <span className="text-xs font-semibold text-[var(--ink)]">{hop.label}</span>
               </li>
               {idx < trace.hops.length - 1 && (
-                <ArrowRightIcon size={11} className="text-[var(--accent)]" />
+                <ArrowRightIcon size={11} className="text-[var(--accent-deep)]" />
               )}
             </React.Fragment>
           ))}
@@ -625,7 +625,7 @@ export function HashmatoRequestTracer() {
               key={step}
               className="flex items-baseline gap-3 text-[13.5px] leading-relaxed text-[var(--ink-2)]"
             >
-              <span className="font-mono text-[11px] tabular-nums text-[var(--accent)]">
+              <span className="font-mono text-[11px] tabular-nums text-[var(--accent-deep)]">
                 0{idx + 1}
               </span>
               <span>{step}</span>

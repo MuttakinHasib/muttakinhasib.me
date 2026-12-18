@@ -318,7 +318,6 @@ export function WordRoll({
     <button
       type="button"
       onClick={handleManualRoll}
-      aria-label={`${currentWord} — show next capability`}
       title="Select to cycle capability"
       className={`group pressable inline-flex max-w-full cursor-pointer items-center rounded-[6px] text-left decoration-[var(--accent)]/60 decoration-dotted underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)] ${className}`}
     >
@@ -330,7 +329,7 @@ export function WordRoll({
       >
         {initialWord}
       </span>
-      <span className="sr-only">{currentWord}</span>
+      <span className="sr-only">{currentWord} — show next capability</span>
     </button>
   );
 }

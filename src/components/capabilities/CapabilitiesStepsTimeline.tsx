@@ -449,7 +449,7 @@ export function CapabilitiesStepsTimeline() {
               data-x="Process"
               className="rule grid gap-4 pt-6 sm:grid-cols-[3rem_1fr]"
             >
-              <span className="measure font-medium text-[var(--accent)] tabular-nums">
+              <span className="measure font-medium text-[var(--accent-deep)] tabular-nums">
                 {item.step}
               </span>
               <div className="min-w-0 space-y-5">

@@ -199,7 +199,7 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
       <div className="relative w-full max-w-[560px]">
         <div className="mb-1.5 flex items-center justify-between px-1 text-[12px] text-[#e4e4e7]">
           <span className="font-medium">Combine Audio &amp; Video</span>
-          <span className="font-mono text-[10px] tabular-nums text-[#71717a]">
+          <span className="font-mono text-[10px] tabular-nums text-[#a1a1aa]">
             {dragReadout ?? "0.1s snap grid · synced playhead"}
           </span>
         </div>
@@ -240,7 +240,7 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
               {inVideo ? (
                 <KindredTeeArt inpainted className="h-full w-full" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center font-mono text-[10.5px] text-[#71717a]">
+                <div className="flex h-full w-full items-center justify-center font-mono text-[10.5px] text-[#a1a1aa]">
                   GAP · NO VIDEO FRAME
                 </div>
               )}
@@ -437,7 +437,7 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
 
           {/* Footer */}
           <div className="flex items-center justify-between border-t border-white/[0.08] bg-[#16161a] px-3.5 py-2.5">
-            <span className="font-mono text-[10.5px] text-[#71717a]">
+            <span className="font-mono text-[10.5px] text-[#a1a1aa]">
               Drag clips or edges to trim · click ruler to scrub
             </span>
             <button

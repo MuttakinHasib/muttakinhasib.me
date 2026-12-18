@@ -170,7 +170,7 @@ export function EngineeringRoomSection() {
         {/* Top architectural HUD */}
         <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-4 pt-[calc(var(--nav-h)-1.75rem)]">
           <div>
-            <div className="label text-[var(--accent)]">The room</div>
+            <div className="label text-[var(--accent-deep)]">The room</div>
             <h2 className="display-3 mt-1 text-[var(--ink)]">Both sides, one desk.</h2>
           </div>
 
@@ -560,7 +560,7 @@ export function EngineeringRoomSection() {
         {/* Bottom beat caption & live CTA (padded away from floating DiscoveryDock pill) */}
         <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 border-t border-[var(--line)] pt-4 md:pe-36">
           <div className="min-w-0 max-w-[54ch]">
-            <div className="measure tabular-nums text-[var(--accent)]">
+            <div className="measure tabular-nums text-[var(--accent-deep)]">
               {activeBeat.index}
             </div>
             <h3 className="display-4 mt-0.5 text-[var(--ink)]">{activeBeat.title}</h3>

@@ -193,7 +193,7 @@ export function AboutPrinciplesSection() {
               data-x="Value"
               className="rule grid gap-4 pt-6 sm:grid-cols-[3rem_1fr]"
             >
-              <span className="measure font-medium text-[var(--accent)]">{p.index}</span>
+              <span className="measure font-medium text-[var(--accent-deep)]">{p.index}</span>
               <div className="min-w-0 space-y-4">
                 <PrincipleSketch index={p.index} />
                 <div className="space-y-2">

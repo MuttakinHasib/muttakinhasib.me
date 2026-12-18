@@ -210,7 +210,7 @@ export function AboutStoriesSection() {
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.11em]">
-                  <span className="text-[var(--accent)]">{story.index}</span>
+                  <span className="text-[var(--accent-deep)]">{story.index}</span>
                   <span className="text-[var(--steel)]">{story.tag}</span>
                 </div>
 

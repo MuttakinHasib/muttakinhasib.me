@@ -80,7 +80,7 @@ export function CapabilitiesFanSection() {
                 >
                   {/* Top row: index + proof metric */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="measure font-medium text-[var(--accent)]">{cap.index}</span>
+                    <span className="measure font-medium text-[var(--accent-deep)]">{cap.index}</span>
                     <span className="measure text-[var(--steel)]">{cap.proofMetric}</span>
                   </div>
 
@@ -152,7 +152,7 @@ export function CapabilitiesFanSection() {
                   className="pressable flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 text-left transition-colors hover:text-[var(--accent-deep)]"
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="measure text-[var(--accent)]">{cap.index}</span>
+                    <span className="measure text-[var(--accent-deep)]">{cap.index}</span>
                     <span className="font-display text-lg font-medium text-[var(--ink)]">
                       {cap.title}
                     </span>

@@ -216,7 +216,13 @@ function NodeRunPill({ label = "Run" }: { label?: string }) {
   );
 }
 
-function RealNodeInterior({ data }: { data: RealNodeData }) {
+function RealNodeInterior({
+  data,
+  zoomedOut = false,
+}: {
+  data: RealNodeData;
+  zoomedOut?: boolean;
+}) {
   // Interactive in-node micro-states so every node responds to real clicks
   const [adMode, setAdMode] = useState<"UGC" | "Hook" | "Scene">("UGC");
   const [sfxPlaying, setSfxPlaying] = useState(false);
@@ -232,7 +238,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
           <div className="rounded-[12px] border border-white/[0.06] bg-[#111114] p-2.5 text-[11px] leading-[1.45] text-[#e4e4e7]">
             Warm studio daylight on matte ceramic bottle, slow push-in, soft rim reflections.
           </div>
-          <div className="flex items-center justify-between px-0.5 text-[10px] text-[#71717a]">
+          <div className="flex items-center justify-between px-0.5 text-[10px] text-[#a1a1aa]">
             <span>Prompt box</span>
             <span className="tabular-nums">78 chars</span>
           </div>
@@ -263,7 +269,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               <span className="h-4 w-4 rounded-full bg-[#e5dfd3] ring-1 ring-white/15" />
               <span className="h-4 w-4 rounded-full bg-[#18181b] ring-1 ring-white/15" />
               <span className="h-4 w-4 rounded-full bg-[#ef4444] ring-1 ring-white/15" />
-              <span className="ml-auto font-mono text-[9px] text-[#71717a]">Wireless</span>
+              <span className="ml-auto font-mono text-[9px] text-[#a1a1aa]">Wireless</span>
             </div>
             <p className="text-[10.5px] leading-[1.4] text-[#a1a1aa]">
               Bound wirelessly as a style dependency in the selection planner.
@@ -315,6 +321,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
                 <button
                   key={m}
                   type="button"
+                  disabled={zoomedOut}
                   aria-pressed={adMode === m}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -353,9 +360,10 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
                 />
               ))}
             </div>
-            <div className="nodrag flex items-center justify-between font-mono text-[9.5px] tabular-nums text-[#71717a]">
+            <div className="nodrag flex items-center justify-between font-mono text-[9.5px] tabular-nums text-[#a1a1aa]">
               <button
                 type="button"
+                disabled={zoomedOut}
                 aria-pressed={sfxPlaying}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -394,7 +402,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
 
           {/* Embedded dual-track timeline with interactive V/A mute */}
           <div className="nodrag relative space-y-1.5 rounded-[10px] border border-white/[0.06] bg-[#101013] p-2">
-            <div className="flex justify-between font-mono text-[8px] tabular-nums text-[#52525b]">
+            <div className="flex justify-between font-mono text-[8px] tabular-nums text-[#a1a1aa]">
               <span>0:00</span>
               <span>0:10</span>
               <span>0:20</span>
@@ -404,7 +412,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               <div
                 className={`h-3.5 flex-1 rounded-[4px] border px-1.5 font-mono text-[8px] leading-[13px] transition-opacity ${
                   muteV
-                    ? "border-white/10 bg-white/5 text-[#52525b]"
+                    ? "border-white/10 bg-white/5 text-[#a1a1aa]"
                     : "border-[#34d399]/35 bg-[#34d399]/18 text-[#a7f3d0]"
                 }`}
               >
@@ -412,6 +420,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               </div>
               <button
                 type="button"
+                disabled={zoomedOut}
                 aria-pressed={muteV}
                 aria-label={muteV ? "Unmute video track" : "Mute video track"}
                 onClick={(e) => {
@@ -420,7 +429,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
                   playSound("tick");
                 }}
                 className={`pressable inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded font-mono text-[8px] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] ${
-                  muteV ? "text-[#52525b] line-through" : "text-[#d4d4d8]"
+                  muteV ? "text-[#a1a1aa] line-through" : "text-[#d4d4d8]"
                 }`}
               >
                 V
@@ -430,7 +439,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               <div
                 className={`ml-3 h-3.5 flex-1 rounded-[4px] border px-1.5 font-mono text-[8px] leading-[13px] transition-opacity ${
                   muteA
-                    ? "border-white/10 bg-white/5 text-[#52525b]"
+                    ? "border-white/10 bg-white/5 text-[#a1a1aa]"
                     : "border-[#f472b6]/35 bg-[#f472b6]/18 text-[#fbcfe8]"
                 }`}
               >
@@ -438,6 +447,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               </div>
               <button
                 type="button"
+                disabled={zoomedOut}
                 aria-pressed={muteA}
                 aria-label={muteA ? "Unmute audio track" : "Mute audio track"}
                 onClick={(e) => {
@@ -446,7 +456,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
                   playSound("tick");
                 }}
                 className={`pressable inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded font-mono text-[8px] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] ${
-                  muteA ? "text-[#52525b] line-through" : "text-[#d4d4d8]"
+                  muteA ? "text-[#a1a1aa] line-through" : "text-[#d4d4d8]"
                 }`}
               >
                 A
@@ -481,7 +491,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
                   gridSize === "3×3" ? "h-8" : "h-12"
                 }`}
               >
-                <span className="font-mono text-[8.5px] tabular-nums text-[#71717a]">
+                <span className="font-mono text-[8.5px] tabular-nums text-[#a1a1aa]">
                   0{n}
                 </span>
               </div>
@@ -600,7 +610,7 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               <span className="w-[33%] bg-[#FDDE37]" />
               <span className="w-[34%] bg-[#91D292]" />
             </div>
-            <div className="flex justify-between font-mono text-[8.5px] text-[#71717a]">
+            <div className="flex justify-between font-mono text-[8.5px] text-[#a1a1aa]">
               <span>Attention 84</span>
               <span>Branding 71</span>
               <span>Clarity 62</span>
@@ -650,6 +660,7 @@ function RealImagineNode({ id, data, selected }: NodeProps<Node<RealNodeData, "r
 
   return (
     <div
+      inert={zoom < 0.78}
       style={{
         opacity,
         filter: data.inertDimmed ? "blur(2px)" : undefined,
@@ -677,12 +688,18 @@ function RealImagineNode({ id, data, selected }: NodeProps<Node<RealNodeData, "r
 
       {/* BaseNodeInfo ABOVE the card */}
       <div className="flex items-center justify-between gap-2 px-1">
-        <div className="flex min-w-0 items-center gap-1.5">
+        <button
+          type="button"
+          disabled={zoom < 0.78}
+          onClick={() => data.onSelect?.(id)}
+          aria-pressed={isSelected}
+          className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f5]"
+        >
           <NodeIcon variant={data.variant} />
           <span className="truncate text-[11.5px] font-medium text-[#d4d4d8]">
             {data.label}
           </span>
-        </div>
+        </button>
         {role === "input" || role === "output" ? (
           <span
             style={{
@@ -697,30 +714,20 @@ function RealImagineNode({ id, data, selected }: NodeProps<Node<RealNodeData, "r
             {role === "input" ? "Input" : "Output"}
           </span>
         ) : data.modelTag ? (
-          <span className="shrink-0 text-[10px] text-[#71717a]">{data.modelTag}</span>
+          <span className="shrink-0 text-[10px] text-[#a1a1aa]">{data.modelTag}</span>
         ) : null}
       </div>
 
       {/* BaseNodeContent card */}
       <div
-        role="button"
-        tabIndex={0}
         onClick={() => data.onSelect?.(id)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            data.onSelect?.(id);
-          }
-        }}
-        aria-pressed={isSelected}
-        aria-label={`${data.label} node${role !== "idle" ? `, ${role}` : ""}`}
         style={{
           borderColor,
           boxShadow: promoted
             ? "0 0 0 1px rgba(255,255,255,0.14), 0 14px 36px rgba(0,0,0,0.6)"
             : "0 6px 22px rgba(0,0,0,0.42)",
         }}
-        className="relative w-full cursor-pointer rounded-[18px] border-2 bg-[#17171a] p-2.5 text-left transition-[border-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4f4f5]"
+        className="relative w-full cursor-pointer rounded-[18px] border-2 bg-[#17171a] p-2.5 text-left transition-[border-color,box-shadow] duration-150"
       >
         {/* Outside-left Input Handles + Port Labels */}
         {data.inputs.map((inp, idx) => {
@@ -809,7 +816,7 @@ function RealImagineNode({ id, data, selected }: NodeProps<Node<RealNodeData, "r
         {tier === "MINIMAL" ? (
           <div className="flex h-[76px] flex-col justify-between rounded-[12px] bg-[#111114] p-3">
             <div className="h-2.5 w-20 rounded-full bg-white/12" />
-            <div className="flex items-center justify-between font-mono text-[9.5px] text-[#71717a]">
+            <div className="flex items-center justify-between font-mono text-[9.5px] text-[#a1a1aa]">
               <span>Minimal LOD</span>
               <span>128px</span>
             </div>
@@ -817,13 +824,13 @@ function RealImagineNode({ id, data, selected }: NodeProps<Node<RealNodeData, "r
         ) : tier === "SIMPLE" ? (
           <div className="flex h-[96px] flex-col justify-between rounded-[12px] bg-[#111114] p-3">
             <div className="text-[11.5px] font-medium text-[#d4d4d8]">{data.label}</div>
-            <div className="flex items-center justify-between font-mono text-[9.5px] text-[#71717a]">
+            <div className="flex items-center justify-between font-mono text-[9.5px] text-[#a1a1aa]">
               <span>Simple LOD</span>
               <span>512px</span>
             </div>
           </div>
         ) : (
-          <RealNodeInterior data={data} />
+          <RealNodeInterior data={data} zoomedOut={zoom < 0.78} />
         )}
       </div>
     </div>
@@ -1945,7 +1952,7 @@ function StandaloneWorkflowCanvas({
               </div>
 
               <div className="space-y-1.5">
-                <div className="text-[11px] text-[#71717a]">Inferred inputs</div>
+                <div className="text-[11px] text-[#a1a1aa]">Inferred inputs</div>
                 <div className="flex flex-wrap gap-1.5">
                   {plan.inputs.map((id) => (
                     <span
@@ -1959,7 +1966,7 @@ function StandaloneWorkflowCanvas({
               </div>
 
               <div className="space-y-1.5">
-                <div className="text-[11px] text-[#71717a]">Inferred outputs</div>
+                <div className="text-[11px] text-[#a1a1aa]">Inferred outputs</div>
                 <div className="flex flex-wrap gap-1.5">
                   {plan.outputs.map((id) => (
                     <span
@@ -2024,7 +2031,7 @@ function StandaloneWorkflowCanvas({
                 {plan.outputs.length} {plan.outputs.length === 1 ? "output" : "outputs"}
               </span>
             </div>
-            <span className="text-[#71717a]">Wireless bindings included in dependency walk</span>
+            <span className="text-[#a1a1aa]">Wireless bindings included in dependency walk</span>
           </>
         )}
         {fixedMode === "group" && (
@@ -2039,7 +2046,7 @@ function StandaloneWorkflowCanvas({
                   ? `${groupEligibility.imageIds.length} Image nodes selected — drag the right-edge Image handle to Compositor 1`
                   : "Drag a selection box over Image 1–3 to reveal the group connection handle")}
             </span>
-            <span className="text-[#71717a]">
+            <span className="text-[#a1a1aa]">
               {groupDrag
                 ? "Unsupported Sound Effects 1 & Text handle dimmed"
                 : "Shift+click or marquee drag supported"}
@@ -2051,13 +2058,13 @@ function StandaloneWorkflowCanvas({
             <span className="font-mono tabular-nums text-[#f4f4f5]">
               Zoom {Math.round(liveZoom * 100)}% · Tier {lodInfo.tier} ({lodInfo.res})
             </span>
-            <span className="text-[#71717a]">Toolbar counter-scaled at 1/z</span>
+            <span className="text-[#a1a1aa]">Toolbar counter-scaled at 1/z</span>
           </>
         )}
         {fixedMode === "presets" && (
           <>
             <span className="text-[#f4f4f5]">{STARTER_PRESETS[activePreset].label}</span>
-            <span className="text-[#71717a]">Starter graph hydrated + fitted to viewport</span>
+            <span className="text-[#a1a1aa]">Starter graph hydrated + fitted to viewport</span>
           </>
         )}
       </div>
@@ -2139,7 +2146,7 @@ function AppBuilderSections({ sections }: { sections: typeof EXPANDED_SECTIONS }
       {sections.map((sec) => (
         <div key={sec.mode} className="space-y-5 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-[var(--line)] [&:not(:first-child)]:pt-12">
           <div className="max-w-[68ch] space-y-2">
-            <span className="measure block tabular-nums text-[var(--accent)]">{sec.index}</span>
+            <span className="measure block tabular-nums text-[var(--accent-deep)]">{sec.index}</span>
             <h3 className="font-display text-xl font-medium leading-[1.2] tracking-[-0.015em] text-[var(--ink)] md:text-2xl">
               {sec.title}
             </h3>

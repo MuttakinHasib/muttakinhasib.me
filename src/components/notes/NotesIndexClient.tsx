@@ -84,7 +84,7 @@ export function NotesIndexClient() {
                   }}
                   className="group pressable grid items-baseline gap-3 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)] md:grid-cols-12"
                 >
-                  <span className="measure text-[var(--accent)] md:col-span-2">{note.index}</span>
+                  <span className="measure text-[var(--accent-deep)] md:col-span-2">{note.index}</span>
                   <span className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent-deep)] md:col-span-6">
                     {note.title}
                   </span>
@@ -149,7 +149,7 @@ export function NotesIndexClient() {
                         className="cx-rise mt-4 block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
                       >
                         <div className="measure flex items-center gap-3 text-[var(--steel)]">
-                          <span className="text-[var(--accent)]">{note.category}</span>
+                          <span className="text-[var(--accent-deep)]">{note.category}</span>
                           <span>{note.dateLabel}</span>
                           <span>· {note.readTime}</span>
                         </div>

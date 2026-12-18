@@ -497,7 +497,7 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
         proOptions={{ hideAttribution: true }}
       >
         <Panel position="top-right" className="!m-0 flex items-center gap-2">
-          <span className="pointer-events-none hidden font-hand text-base font-semibold text-[var(--accent)] sm:inline">
+          <span className="pointer-events-none hidden font-hand text-base font-semibold text-[var(--accent-deep)] sm:inline">
             Drag any node or connect a port.
           </span>
           <button

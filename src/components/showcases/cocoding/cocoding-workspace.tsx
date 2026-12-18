@@ -251,7 +251,7 @@ function TerminalScene({ activity }: SceneProps) {
           <span className="cw-cyan">$</span> {activity.subject}
         </p>
         <p className="cw-dim">
-          <span className="cw-cyan">{SPINNER[frame]}</span> Running...
+          <span className="cw-cyan">{SPINNER[frame]}</span> Running…
         </p>
       </div>
     </Window>

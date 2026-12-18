@@ -184,7 +184,7 @@ export function ExperienceRailTimeline() {
 
                     <div className="space-y-2 md:col-span-4">
                       <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.11em] text-[var(--steel)]">
-                        <span className="text-[var(--accent)]">
+                        <span className="text-[var(--accent-deep)]">
                           <CategoryBadgeIcon kind={category.kind} />
                         </span>
                         <span>{category.label}</span>
@@ -224,7 +224,7 @@ export function ExperienceRailTimeline() {
                             <h4 className="font-display text-xl font-medium text-[var(--ink)]">
                               {role.title}
                             </h4>
-                            <span className="measure tabular-nums text-[var(--accent)]">
+                            <span className="measure tabular-nums text-[var(--accent-deep)]">
                               {role.period}
                             </span>
                           </div>
@@ -270,7 +270,7 @@ export function ExperienceRailTimeline() {
               className="pressable group flex items-end justify-between gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
             >
               <div className="min-w-0">
-                <p className="measure text-[var(--accent)]">Today</p>
+                <p className="measure text-[var(--accent-deep)]">Today</p>
                 <KineticHeading
                   as="span"
                   text="Next up: your team or product."

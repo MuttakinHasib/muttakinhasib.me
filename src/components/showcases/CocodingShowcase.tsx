@@ -31,7 +31,7 @@ export function CocodingShowcase({
   }, [mode]);
 
   if (mode === "compact") {
-    const isTiny = scale < 0.55;
+    const isTiny = scale < 0.85;
     return (
       <div
         ref={wrapRef}

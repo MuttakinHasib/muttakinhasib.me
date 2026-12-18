@@ -100,7 +100,7 @@ export function NotesPreviewSection() {
 
                     <div className="cx-rise mt-4 space-y-2">
                       <div className="measure flex items-center gap-3 text-[var(--steel)]">
-                        <span className="text-[var(--accent)]">{note.category}</span>
+                        <span className="text-[var(--accent-deep)]">{note.category}</span>
                         <span>{note.dateLabel}</span>
                       </div>
                       <h3 className="display-4 text-[var(--ink)] transition-colors duration-300 ease-[var(--ease-lens)] group-hover:text-[var(--accent-deep)]">

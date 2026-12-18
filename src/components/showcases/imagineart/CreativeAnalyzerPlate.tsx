@@ -186,7 +186,7 @@ function ScoreRing({
           </span>
         </>
       ) : (
-        <span className="font-mono text-[13px] font-medium text-[#71717a]">
+        <span className="font-mono text-[13px] font-medium text-[#a1a1aa]">
           N/A
         </span>
       )}
@@ -241,7 +241,7 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
               <span className="font-mono text-[11px] text-[#a1a1aa]">[·]</span>
               Creative Analyzer
             </span>
-            <span className="font-mono text-[10px] text-[#71717a]">
+            <span className="font-mono text-[10px] text-[#a1a1aa]">
               Brainsuite
             </span>
           </div>

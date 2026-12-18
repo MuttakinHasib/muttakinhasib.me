@@ -52,15 +52,24 @@ export function WorkReelList() {
                 "md:order-2": !reversed,
               })}
             >
-              <span
+              <svg
                 aria-hidden="true"
-                className="pointer-events-none block font-display text-[clamp(4.5rem,11vw,9.5rem)] leading-[0.82] font-semibold tracking-[-0.04em] text-[var(--ink)] opacity-[0.06] select-none"
+                viewBox="0 0 180 120"
+                className="pointer-events-none block h-[clamp(4.5rem,11vw,9.5rem)] w-auto select-none"
               >
-                {study.index}
-              </span>
+                <text
+                  x="0"
+                  y="102"
+                  fill="var(--ink)"
+                  fillOpacity="0.06"
+                  className="font-display text-[112px] font-semibold tracking-[-0.04em]"
+                >
+                  {study.index}
+                </text>
+              </svg>
 
               <div className="-mt-6 space-y-3">
-                <div className="measure text-[var(--accent)]">
+                <div className="measure text-[var(--accent-deep)]">
                   {study.company} · {study.period}
                 </div>
                 <KineticHeading

@@ -138,7 +138,7 @@ export function Footer() {
           className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6 font-mono text-xs text-[var(--steel)]"
         >
           <span>© {year} {profile.name}</span>
-          <span className="text-[var(--steel)]/55">Design inspired by Manuel.</span>
+          <span className="text-[var(--steel)]">Design inspired by Manuel.</span>
           <span>Built with Next.js, React &amp; TypeScript</span>
         </div>
       </div>

@@ -207,7 +207,7 @@ export function ArchitectureStackSection() {
                         </span>
                         <span
                           className={`measure tabular-nums ${
-                            selected ? "text-[var(--accent)]" : "text-[var(--steel)]"
+                            selected ? "text-[var(--accent-deep)]" : "text-[var(--steel)]"
                           }`}
                         >
                           {layer.index}
