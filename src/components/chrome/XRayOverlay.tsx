@@ -44,14 +44,17 @@ function readTypographySpec(el: HTMLElement): { spec: string; hex: string } {
 }
 
 export function XRayOverlay() {
-  const { xray, menuOpen } = usePortfolio();
+  const { xray, setXray, menuOpen } = usePortfolio();
   const [boxes, setBoxes] = useState<BoxMeasurement[]>([]);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [viewport, setViewport] = useState({ w: 0, h: 0, scrollPct: 0 });
-  const [dhakaTime, setDhakaTime] = useState("");
   const rafRef = useRef(0);
 
-  // Refs for 60fps zero-re-render hover inspector box in normal mode
+  // Refs for zero-re-render CAD telemetry bar in X-Ray Mode
+  const pointerTextRef = useRef<HTMLSpanElement | null>(null);
+  const viewportTextRef = useRef<HTMLSpanElement | null>(null);
+  const scrollPctTextRef = useRef<HTMLSpanElement | null>(null);
+  const dhakaTimeRef = useRef<HTMLSpanElement | null>(null);
+
+  // Refs for zero-re-render hover inspector box in normal mode
   const hoverBoxRef = useRef<HTMLDivElement | null>(null);
   const hoverTagWrapRef = useRef<HTMLDivElement | null>(null);
   const hoverNameRef = useRef<HTMLSpanElement | null>(null);
@@ -60,6 +63,18 @@ export function XRayOverlay() {
   const hoverFontTextRef = useRef<HTMLSpanElement | null>(null);
   const hoverHexRef = useRef<HTMLSpanElement | null>(null);
   const hoverSwatchRef = useRef<HTMLSpanElement | null>(null);
+
+  // Escape key exits X-Ray Mode (when menu drawer is closed)
+  useEffect(() => {
+    if (!xray || menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setXray(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [xray, menuOpen, setXray]);
 
   // Live hover bounding box + tooltip in normal (non-X-ray) mode on fine pointers
   useEffect(() => {
@@ -74,9 +89,13 @@ export function XRayOverlay() {
 
     let activeEl: HTMLElement | null = null;
     let trackRaf = 0;
+    let lastW = -1;
+    let lastH = -1;
 
     const hide = () => {
       activeEl = null;
+      lastW = -1;
+      lastH = -1;
       if (trackRaf) {
         cancelAnimationFrame(trackRaf);
         trackRaf = 0;
@@ -102,8 +121,14 @@ export function XRayOverlay() {
 
       box.style.opacity = "1";
       box.style.transform = `translate3d(${rect.left.toFixed(1)}px, ${rect.top.toFixed(1)}px, 0)`;
-      box.style.width = `${rect.width.toFixed(1)}px`;
-      box.style.height = `${rect.height.toFixed(1)}px`;
+      if (Math.abs(rect.width - lastW) > 0.25) {
+        lastW = rect.width;
+        box.style.width = `${rect.width.toFixed(1)}px`;
+      }
+      if (Math.abs(rect.height - lastH) > 0.25) {
+        lastH = rect.height;
+        box.style.height = `${rect.height.toFixed(1)}px`;
+      }
 
       if (hoverDimsRef.current) {
         hoverDimsRef.current.textContent = `${Math.round(rect.width)}×${Math.round(rect.height)}`;
@@ -121,14 +146,22 @@ export function XRayOverlay() {
           hoverTagWrapRef.current.style.bottom = "calc(100% + 6px)";
         }
       }
+    };
 
-      // Keep tracking smoothly while hovered (follows Magnetic springs & scroll)
-      trackRaf = requestAnimationFrame(syncBox);
+    const scheduleSync = () => {
+      if (activeEl && !trackRaf) {
+        trackRaf = requestAnimationFrame(syncBox);
+      }
     };
 
     const activate = (el: HTMLElement) => {
-      if (el === activeEl) return;
+      if (el === activeEl) {
+        scheduleSync();
+        return;
+      }
       activeEl = el;
+      lastW = -1;
+      lastH = -1;
 
       if (hoverNameRef.current) {
         hoverNameRef.current.textContent = el.dataset.x || "";
@@ -148,9 +181,7 @@ export function XRayOverlay() {
         }
       }
 
-      if (!trackRaf) {
-        trackRaf = requestAnimationFrame(syncBox);
-      }
+      scheduleSync();
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -166,11 +197,15 @@ export function XRayOverlay() {
     const onWindowLeave = () => hide();
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
     document.addEventListener("mouseleave", onWindowLeave);
     window.addEventListener("blur", onWindowLeave);
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
       document.removeEventListener("mouseleave", onWindowLeave);
       window.removeEventListener("blur", onWindowLeave);
       if (trackRaf) cancelAnimationFrame(trackRaf);
@@ -215,12 +250,13 @@ export function XRayOverlay() {
       setBoxes(next);
 
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollPct = Math.round((window.scrollY / maxScroll) * 100);
-      setViewport({
-        w: window.innerWidth,
-        h: window.innerHeight,
-        scrollPct: Math.min(100, Math.max(0, scrollPct)),
-      });
+      const scrollPct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+      if (viewportTextRef.current) {
+        viewportTextRef.current.textContent = `${window.innerWidth}×${window.innerHeight}`;
+      }
+      if (scrollPctTextRef.current) {
+        scrollPctTextRef.current.textContent = `${String(scrollPct).padStart(3, " ")}%`;
+      }
     };
 
     const schedule = () => {
@@ -233,18 +269,22 @@ export function XRayOverlay() {
     document.querySelectorAll<HTMLElement>("[data-x]").forEach((el) => observer.observe(el));
 
     const onPointerMove = (e: PointerEvent) => {
-      setPointer({ x: Math.round(e.clientX), y: Math.round(e.clientY + window.scrollY) });
+      if (pointerTextRef.current) {
+        const px = String(Math.round(e.clientX)).padStart(4, " ");
+        const py = String(Math.round(e.clientY + window.scrollY)).padStart(5, " ");
+        pointerTextRef.current.textContent = `X${px}  Y${py}`;
+      }
     };
 
     const updateClock = () => {
-      const formatted = new Intl.DateTimeFormat("en-GB", {
+      if (!dhakaTimeRef.current) return;
+      dhakaTimeRef.current.textContent = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Dhaka",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
         hour12: false,
       }).format(new Date());
-      setDhakaTime(formatted);
     };
 
     measure();
@@ -266,6 +306,11 @@ export function XRayOverlay() {
 
   return (
     <>
+      {/* Stable polite live region announcing X-Ray Mode toggles once */}
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {xray ? "X-Ray Mode enabled. Press Escape to exit." : ""}
+      </div>
+
       {/* Normal-mode live hover bounding box + tooltip on [data-x] elements */}
       {!xray && (
         <div
@@ -275,7 +320,7 @@ export function XRayOverlay() {
           <div
             ref={hoverBoxRef}
             style={{ opacity: 0 }}
-            className="absolute top-0 left-0 border border-[var(--accent)]/85 transition-opacity duration-150 ease-[var(--ease-lens)] will-change-transform"
+            className="absolute top-0 left-0 border border-[var(--accent)]/85 transition-opacity duration-150 ease-[var(--ease-lens)]"
           >
             {/* 4 solid red corner registration squares */}
             <span className="absolute -top-[3px] -left-[3px] h-[5px] w-[5px] bg-[var(--accent)]" />
@@ -328,7 +373,7 @@ export function XRayOverlay() {
                   width: `${box.rect.width.toFixed(1)}px`,
                   height: `${box.rect.height.toFixed(1)}px`,
                 }}
-                className="absolute top-0 left-0 border border-[var(--accent)]/75 will-change-transform"
+                className="absolute top-0 left-0 border border-[var(--accent)]/75"
               >
                 {/* 4 red corner registration squares */}
                 <span className="absolute -top-[3px] -left-[3px] h-[5px] w-[5px] bg-[var(--accent)]" />
@@ -370,22 +415,26 @@ export function XRayOverlay() {
 
           {/* Bottom CAD Telemetry Bar */}
           <div
-            role="status"
-            aria-label="X-ray CAD telemetry"
-            className="pointer-events-none fixed bottom-4 left-4 z-[95] hidden items-center gap-4 rounded-full border border-[var(--line)] bg-[var(--paper)]/95 px-3.5 py-1.5 font-mono text-[11px] text-[var(--ink)] backdrop-blur-md sm:inline-flex"
+            role="region"
+            aria-label="X-Ray CAD telemetry"
+            className="pointer-events-none fixed start-[max(1rem,env(safe-area-inset-left))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[95] hidden items-center gap-4 rounded-full border border-[var(--line)] bg-[var(--paper)]/95 px-3.5 py-1.5 font-mono text-[11px] text-[var(--ink)] backdrop-blur-md sm:inline-flex"
           >
             <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               CAD
             </span>
-            <span>
-              X {pointer.x} &nbsp;Y {pointer.y}
+            <span ref={pointerTextRef} className="whitespace-pre tabular-nums">
+              X   0  Y    0
+            </span>
+            <span ref={viewportTextRef} className="tabular-nums">
+              0×0
+            </span>
+            <span ref={scrollPctTextRef} className="whitespace-pre tabular-nums">
+                0%
             </span>
             <span>
-              {viewport.w}×{viewport.h}
+              Dhaka GMT+6 · <span ref={dhakaTimeRef}>--:--:--</span>
             </span>
-            <span>{viewport.scrollPct}%</span>
-            <span>Dhaka GMT+6 · {dhakaTime}</span>
           </div>
         </>
       )}

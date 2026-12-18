@@ -4,13 +4,13 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { KineticHeading } from "@/components/motion/KineticHeading";
+import { MenuChapterSketch, type MenuRouteKey } from "@/components/chrome/MenuChapterSketch";
 import { profile } from "@/data/profile";
 import { discoveries } from "@/data/discoveries";
 
-type NavKey = "work" | "capabilities" | "about" | "notes" | "contact";
-
 const NAV_ITEMS: {
-  key: NavKey;
+  key: MenuRouteKey;
+  index: string;
   href: string;
   label: string;
   meta: string;
@@ -18,6 +18,7 @@ const NAV_ITEMS: {
 }[] = [
   {
     key: "work",
+    index: "01",
     href: "/work",
     label: "Work",
     meta: "5 case studies · 7 shipped",
@@ -25,13 +26,15 @@ const NAV_ITEMS: {
   },
   {
     key: "capabilities",
+    index: "02",
     href: "/capabilities",
     label: "Capabilities",
-    meta: "7 disciplines",
+    meta: "8 disciplines",
     previewCaption: "Engineering scope & stack",
   },
   {
     key: "about",
+    index: "03",
     href: "/about",
     label: "About",
     meta: "The engineer behind it",
@@ -39,6 +42,7 @@ const NAV_ITEMS: {
   },
   {
     key: "notes",
+    index: "04",
     href: "/notes",
     label: "Notes",
     meta: "3 technical notes",
@@ -46,6 +50,7 @@ const NAV_ITEMS: {
   },
   {
     key: "contact",
+    index: "05",
     href: "/contact",
     label: "Contact",
     meta: "Say hello",
@@ -53,134 +58,45 @@ const NAV_ITEMS: {
   },
 ];
 
-function PreviewLayerContent({ routeKey }: { routeKey: NavKey }) {
-  if (routeKey === "work") {
-    return (
-      <div className="grid w-full grid-cols-3 gap-2.5">
-        {["01 App Builder", "02 Gen Fill", "03 cocoding", "04 Hashmato", "05 iGOT.ai", "+7 Ledger"].map(
-          (item, idx) => (
-            <div
-              key={item}
-              className={`rounded-[8px] border p-3 font-mono text-[11px] ${
-                idx === 0
-                  ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--paper)]"
-                  : "border-[var(--paper)]/15 bg-[var(--paper)]/5 text-[var(--paper)]/75"
-              }`}
-            >
-              <div className="mb-2 h-1.5 w-8 rounded-full bg-[var(--accent)]/70" />
-              {item}
-            </div>
-          )
-        )}
-      </div>
-    );
-  }
-
-  if (routeKey === "capabilities") {
-    return (
-      <div className="flex h-36 w-full items-stretch gap-1.5">
-        {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-          <div
-            key={n}
-            className={`flex flex-col justify-between rounded-[6px] border p-2 font-mono text-[10px] ${
-              n === 1
-                ? "flex-[2.8] border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--paper)]"
-                : "flex-1 border-[var(--paper)]/15 bg-[var(--paper)]/5 text-[var(--paper)]/60"
-            }`}
-          >
-            <span>0{n}</span>
-            {n === 1 && <span className="text-[11px] font-medium">Canvas &amp; AI</span>}
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (routeKey === "about") {
-    return (
-      <div className="w-full space-y-2.5 font-mono text-[11px] text-[var(--paper)]/80">
-        {[
-          ["ImagineArt", "US · Senior FE"],
-          ["Hashmato", "SG · SWE II"],
-          ["cocoding.ai", "FR · Founding FE"],
-          ["iGOT.ai", "VN · EM (7 eng)"],
-        ].map(([co, role]) => (
-          <div
-            key={co}
-            className="flex items-center justify-between rounded-[6px] border border-[var(--paper)]/15 px-3 py-2"
-          >
-            <span>{co}</span>
-            <span className="text-[var(--accent)]">{role}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (routeKey === "notes") {
-    return (
-      <div className="grid w-full grid-cols-3 gap-3">
-        {["8.3 ms", "1 query", "SSE live"].map((metric, i) => (
-          <div
-            key={metric}
-            className="relative aspect-[4/3] rounded-[8px] border border-[var(--paper)]/20 p-2.5"
-          >
-            <span className="absolute -top-1 -left-1 h-2 w-2 border-t border-l border-[var(--accent)]" />
-            <span className="absolute -right-1 -bottom-1 h-2 w-2 border-r border-b border-[var(--accent)]" />
-            <div className="font-mono text-[10px] text-[var(--paper)]/50">0{i + 1} · 4:3</div>
-            <div className="mt-3 font-display text-lg font-semibold text-[var(--paper)]">{metric}</div>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-full rounded-[10px] border border-[var(--paper)]/20 p-4 font-mono text-[12px] text-[var(--paper)]/80">
-      <div className="flex items-center gap-2 text-[var(--accent)]">
-        <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-        <span>AVAILABLE · REMOTE / DHAKA GMT+6</span>
-      </div>
-      <div className="mt-3 text-sm text-[var(--paper)]">{profile.email}</div>
-      <div className="mt-1 text-[11px] text-[var(--paper)]/55">
-        GitHub · LinkedIn · Resume PDF
-      </div>
-    </div>
-  );
-}
-
-function MenuPreviewCard({ activeKey, open }: { activeKey: NavKey; open: boolean }) {
+function MenuPreviewCard({ activeKey, open }: { activeKey: MenuRouteKey; open: boolean }) {
   const activeItem = NAV_ITEMS.find((i) => i.key === activeKey) ?? NAV_ITEMS[0];
 
   return (
     <div
-      style={{ transitionDelay: open ? "260ms" : "0ms" }}
-      className={`menu-stagger relative aspect-[4/3] overflow-hidden rounded-[var(--radius-media)] border border-[var(--paper)]/10 bg-[var(--paper)]/5 transition-[opacity,transform] duration-700 ease-[var(--ease-lens)] ${
-        open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      style={{ transitionDelay: open ? "180ms" : "0ms" }}
+      className={`menu-stagger menu-sheet relative aspect-[4/3] overflow-hidden transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:transition-opacity ${
+        open ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-[0.985] opacity-0"
       }`}
     >
-      {/* Stacked absolute rack-focus layers (outgoing scales to 1.04 & fades, incoming settles to 1.0) */}
+      {/* Stacked architectural DrawSVG chapter sketches */}
       {NAV_ITEMS.map((item) => {
         const isCurrent = item.key === activeKey;
         return (
           <div
             key={item.key}
-            className={`absolute inset-0 flex flex-col justify-between p-6 transition-[opacity,transform] duration-700 ease-[var(--ease-lens)] ${
+            className={`absolute inset-0 flex flex-col justify-between px-8 py-6 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:scale-100 motion-reduce:transition-opacity ${
               isCurrent
                 ? "scale-100 opacity-100"
-                : "pointer-events-none scale-[1.04] opacity-0"
+                : "pointer-events-none scale-[0.985] opacity-0"
             }`}
           >
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper)]/55">
-              <span>Preview // {item.key}</span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper)]/60">
+              <span className="min-w-0 truncate">
+                Sketch {item.index} {"//"} {item.key}
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-[var(--paper)]/70">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                 {item.meta}
               </span>
             </div>
 
-            <div className="my-auto py-4">
-              <PreviewLayerContent routeKey={item.key} />
+            <div className="my-auto flex items-center justify-center py-2">
+              <MenuChapterSketch
+                routeKey={item.key}
+                active={isCurrent}
+                open={open}
+                className="max-w-[320px]"
+              />
             </div>
 
             <div className="h-6" />
@@ -188,10 +104,13 @@ function MenuPreviewCard({ activeKey, open }: { activeKey: NavKey; open: boolean
         );
       })}
 
-      {/* Bottom-left frosted caption pill */}
-      <span className="absolute start-4 bottom-4 z-10 rounded-full bg-[var(--ink)]/75 px-3 py-1 font-mono text-[11px] text-[var(--paper)] backdrop-blur-sm">
-        {activeItem.previewCaption}
-      </span>
+      {/* Bottom bar aligned to sheet drafting brackets */}
+      <div className="pointer-events-none absolute inset-x-8 bottom-4 z-10 flex items-center justify-between gap-3">
+        <span className="rounded-full border border-[var(--paper)]/12 bg-[var(--ink)]/80 px-3 py-1 font-mono text-[11px] text-[var(--paper)] backdrop-blur-sm">
+          {activeItem.previewCaption}
+        </span>
+        <span className="measure text-[var(--paper)]/55">1 : 1</span>
+      </div>
     </div>
   );
 }
@@ -206,16 +125,22 @@ export function MenuDrawer() {
     setSoundEnabled,
     foundIds,
   } = usePortfolio();
-  const [hovered, setHovered] = useState<NavKey>("work");
+  const [hovered, setHovered] = useState<MenuRouteKey>("work");
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
+    const backgroundLandmarks = Array.from(
+      document.querySelectorAll<HTMLElement>("main, footer, aside")
+    );
 
     if (!menuOpen) {
       root.classList.remove("menu-open");
       root.style.removeProperty("--menu-sbw");
+      backgroundLandmarks.forEach((el) => {
+        el.inert = false;
+      });
       if (previousFocusRef.current && document.contains(previousFocusRef.current)) {
         previousFocusRef.current.focus();
       }
@@ -230,6 +155,9 @@ export function MenuDrawer() {
     const sbw = Math.max(0, window.innerWidth - root.clientWidth);
     root.style.setProperty("--menu-sbw", `${sbw}px`);
     root.classList.add("menu-open");
+    backgroundLandmarks.forEach((el) => {
+      el.inert = true;
+    });
 
     // Move focus into the dialog container on open
     requestAnimationFrame(() => {
@@ -242,13 +170,22 @@ export function MenuDrawer() {
         return;
       }
       if (e.key !== "Tab" || !dialogRef.current) return;
-      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      const headerClose = document.querySelector<HTMLElement>(
+        'header button[aria-controls="main-menu-drawer"]'
       );
+      const innerFocusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      const focusables = headerClose ? [headerClose, ...innerFocusables] : innerFocusables;
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+      if (
+        e.shiftKey &&
+        (document.activeElement === first || document.activeElement === dialogRef.current)
+      ) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -261,6 +198,9 @@ export function MenuDrawer() {
     return () => {
       root.classList.remove("menu-open");
       root.style.removeProperty("--menu-sbw");
+      backgroundLandmarks.forEach((el) => {
+        el.inert = false;
+      });
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen, setMenuOpen]);
@@ -279,7 +219,7 @@ export function MenuDrawer() {
         menuOpen ? "is-open" : ""
       }`}
     >
-      <div className="shell flex min-h-[100dvh] flex-col justify-between pt-[calc(var(--nav-h)+1.5rem)] pb-8">
+      <div className="shell flex min-h-[100dvh] flex-col justify-between pt-[calc(var(--nav-h)+env(safe-area-inset-top)+1.5rem)] pb-[max(2rem,env(safe-area-inset-bottom))]">
         <div className="my-auto grid gap-10 md:grid-cols-12 md:items-center">
           {/* Left 7 cols: 5 staggered kinetic .display-1 chapter links */}
           <nav aria-label="Chapters" className="md:col-span-7">
@@ -289,17 +229,19 @@ export function MenuDrawer() {
                   <Link
                     href={item.href}
                     tabIndex={menuOpen ? 0 : -1}
-                    onMouseEnter={() => setHovered(item.key)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setHovered(item.key);
+                    }}
                     onFocus={() => setHovered(item.key)}
                     onClick={() => setMenuOpen(false)}
-                    style={{ transitionDelay: menuOpen ? `${120 + idx * 60}ms` : "0ms" }}
-                    className={`menu-stagger group flex items-baseline gap-4 py-1 transition-transform duration-700 ease-[var(--ease-lens)] md:gap-6 ${
+                    style={{ transitionDelay: menuOpen ? `${100 + idx * 50}ms` : "0ms" }}
+                    className={`menu-stagger pressable group flex items-baseline gap-4 py-1 transition-transform duration-500 ease-[var(--ease-lens)] md:gap-6 ${
                       menuOpen ? "translate-y-0" : "translate-y-[105%]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className="mb-[0.18em] h-2.5 w-2.5 shrink-0 self-end rounded-full bg-[var(--accent)] scale-0 transition-transform duration-500 ease-[var(--ease-lens)] group-hover:scale-100 group-focus-visible:scale-100"
+                      className="mb-[0.18em] h-2.5 w-2.5 shrink-0 self-end rounded-full bg-[var(--accent)] scale-75 opacity-0 transition-[transform,opacity] duration-200 ease-[var(--ease-lens)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
                     />
                     <KineticHeading
                       as="span"
@@ -346,7 +288,7 @@ export function MenuDrawer() {
                   height="16"
                   viewBox="0 0 14 14"
                   fill="none"
-                  className="transition-transform duration-500 ease-[var(--ease-lens)] group-hover:rotate-45"
+                  className="transition-transform duration-250 ease-[var(--ease-lens)] group-hover:rotate-45"
                 >
                   <path
                     d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5"
@@ -366,7 +308,7 @@ export function MenuDrawer() {
               <a
                 href={`mailto:${profile.email}`}
                 tabIndex={menuOpen ? 0 : -1}
-                className="link py-1 text-[var(--paper)]"
+                className="link pressable py-1 text-[var(--paper)]"
               >
                 {profile.email}
               </a>
@@ -384,13 +326,13 @@ export function MenuDrawer() {
             <div className="flex flex-wrap items-center gap-3">
               {/* Colour scheme radio fieldset */}
               <fieldset className="flex items-center gap-1 rounded-full border border-[var(--paper)]/20 p-1">
-                <legend className="sr-only">Colour scheme</legend>
+                <legend className="sr-only">Color scheme</legend>
                 {(["light", "dark"] as const).map((mode) => {
                   const active = theme === mode;
                   return (
                     <label
                       key={mode}
-                      className={`pressable cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs capitalize transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs capitalize transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
                         active
                           ? "bg-[var(--paper)] text-[var(--ink)]"
                           : "text-[var(--paper)]/70 hover:text-[var(--paper)]"
@@ -422,7 +364,7 @@ export function MenuDrawer() {
                   return (
                     <label
                       key={opt.label}
-                      className={`pressable cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
                         active
                           ? "bg-[var(--paper)] text-[var(--ink)]"
                           : "text-[var(--paper)]/70 hover:text-[var(--paper)]"
@@ -450,27 +392,30 @@ export function MenuDrawer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={menuOpen ? 0 : -1}
-                className="link py-1 hover:text-[var(--paper)]"
+                className="link pressable py-1 hover:text-[var(--paper)]"
               >
-                Resume (PDF) ↗
+                Resume (PDF) <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={menuOpen ? 0 : -1}
-                className="link py-1 hover:text-[var(--paper)]"
+                className="link pressable py-1 hover:text-[var(--paper)]"
               >
-                GitHub ↗
+                GitHub <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={menuOpen ? 0 : -1}
-                className="link py-1 hover:text-[var(--paper)]"
+                className="link pressable py-1 hover:text-[var(--paper)]"
               >
-                LinkedIn ↗
+                LinkedIn <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             </div>
           </div>

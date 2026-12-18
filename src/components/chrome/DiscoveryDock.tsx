@@ -8,16 +8,28 @@ export function DiscoveryDock() {
   const { foundIds, lastDiscovery } = usePortfolio();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const closeAndRestore = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
 
   useEffect(() => {
     if (!open) return;
+    closeBtnRef.current?.focus();
     const onPointerDown = (e: PointerEvent) => {
       if (wrapRef.current && e.target instanceof Node && !wrapRef.current.contains(e.target)) {
         setOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
@@ -30,7 +42,10 @@ export function DiscoveryDock() {
   const recentMeta = lastDiscovery ? discoveries.find((d) => d.id === lastDiscovery) : null;
 
   return (
-    <div ref={wrapRef} className="menu-chrome-fade pointer-events-none fixed right-4 bottom-4 z-[98] flex flex-col items-end gap-2">
+    <div
+      ref={wrapRef}
+      className="menu-chrome-fade pointer-events-none fixed end-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[98] flex flex-col items-end gap-2"
+    >
       {/* Stable polite live region for newly-found discoveries */}
       <div role="status" aria-live="polite" aria-atomic="true">
         {recentMeta && !open && (
@@ -42,13 +57,16 @@ export function DiscoveryDock() {
 
       {/* Origin-aware checklist popover */}
       <div
+        id="discovery-popover"
         role="region"
         aria-label="Site discoveries checklist"
+        aria-hidden={!open}
+        inert={!open}
         style={{ transformOrigin: "bottom right" }}
-        className={`w-[min(92vw,340px)] rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper)] p-4 text-[var(--ink)] transition-[opacity,transform] duration-200 ease-[var(--ease-lens)] ${
+        className={`w-[min(92vw,340px)] rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper)] p-4 text-[var(--ink)] transition-[opacity,transform,visibility] ease-[var(--ease-lens)] motion-reduce:transition-opacity ${
           open
-            ? "pointer-events-auto scale-100 opacity-100"
-            : "pointer-events-none hidden scale-95 opacity-0"
+            ? "pointer-events-auto visible scale-100 opacity-100 duration-200"
+            : "pointer-events-none invisible scale-95 opacity-0 duration-150"
         }`}
       >
         <div className="mb-3 flex items-center justify-between border-b border-[var(--line)] pb-2.5">
@@ -57,20 +75,21 @@ export function DiscoveryDock() {
               {foundIds.length}/{discoveries.length} found
             </div>
             <div className="font-mono text-[10px] text-[var(--steel)]">
-              Press &amp; hold anywhere or carry the loupe
+              Explore interactions across chapters
             </div>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={closeAndRestore}
             aria-label="Close discoveries checklist"
-            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] font-mono text-xs hover:border-[var(--ink)]/40"
+            className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--line)] font-mono text-xs hover:border-[var(--ink)]/40"
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </div>
 
-        <ul className="max-h-[300px] space-y-2 overflow-y-auto overscroll-contain pe-1">
+        <ul className="max-h-[min(300px,45dvh)] space-y-2 overflow-y-auto overscroll-contain pe-1">
           {discoveries.map((item) => {
             const done = foundIds.includes(item.id);
             return (
@@ -104,14 +123,16 @@ export function DiscoveryDock() {
 
       {/* Trigger pill */}
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="hud-pill pointer-events-auto pressable inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper)]/92 px-3.5 py-2 font-mono text-[12px] text-[var(--ink)] backdrop-blur-md"
+        aria-controls="discovery-popover"
+        className="hud-pill pointer-events-auto pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper)]/92 px-3.5 py-2 font-mono text-[12px] text-[var(--ink)] backdrop-blur-md"
       >
         <span
           aria-hidden="true"
-          className={`h-2.5 w-2.5 rounded-full border-2 border-[var(--accent)] ${
+          className={`h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[var(--accent)] ${
             foundIds.length === discoveries.length ? "bg-[var(--accent)]" : ""
           }`}
         />

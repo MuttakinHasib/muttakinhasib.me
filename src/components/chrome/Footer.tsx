@@ -17,7 +17,7 @@ export function Footer() {
               data-x-font="true"
               className="display-1 inline-flex items-center font-sans font-semibold tracking-[-0.03em] text-[var(--ink)]"
             >
-              <span>muttakin</span>
+              <span>hasib</span>
               <span className="text-[var(--accent)]">.</span>
             </Link>
             <p className="max-w-[38ch] text-sm leading-relaxed text-[var(--ink-2)]">
@@ -41,9 +41,10 @@ export function Footer() {
                     <span className="font-mono text-[9px] leading-none font-medium text-[var(--ink)]">
                       {stamp.value}
                     </span>
-                    <span className="mt-0.5 font-mono text-[7px] leading-none uppercase text-[var(--steel)]">
+                    <span className="mt-0.5 font-mono text-[8px] leading-none uppercase text-[var(--steel)]">
                       {stamp.label}
                     </span>
+                    <span className="sr-only"> — {stamp.context}</span>
                   </div>
                 ))}
               </div>
@@ -67,7 +68,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="link pressable py-0.5 text-[var(--ink)] hover:text-[var(--accent-deep)]"
+                    className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                   >
                     <span>{item.label}</span>
                   </Link>
@@ -85,7 +86,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="link pressable py-0.5 break-all text-[var(--ink)] hover:text-[var(--accent-deep)]"
+                  className="link pressable py-1 break-all text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
                   {profile.email}
                 </a>
@@ -95,9 +96,10 @@ export function Footer() {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link pressable py-0.5 text-[var(--ink)] hover:text-[var(--accent-deep)]"
+                  className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
-                  GitHub ↗
+                  GitHub <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
               <li>
@@ -105,9 +107,10 @@ export function Footer() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link pressable py-0.5 text-[var(--ink)] hover:text-[var(--accent-deep)]"
+                  className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
-                  LinkedIn ↗
+                  LinkedIn <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
               <li>
@@ -115,9 +118,10 @@ export function Footer() {
                   href={profile.resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link pressable py-0.5 text-[var(--ink)] hover:text-[var(--accent-deep)]"
+                  className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
-                  Resume (PDF) ↗
+                  Resume (PDF) <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
               <li className="pt-1 font-mono text-xs text-[var(--steel)]">
@@ -133,18 +137,7 @@ export function Footer() {
           className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6 font-mono text-xs text-[var(--steel)]"
         >
           <span>© {year} {profile.name}</span>
-          <span>
-            Design inspired by{" "}
-            <a
-              href="https://metic.studio/en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent-deep)]"
-            >
-              metic. (metic.studio)
-            </a>{" "}
-            by Manuel Mayrhofer.
-          </span>
+          <span className="text-[var(--steel)]/55">Design inspired by Manuel.</span>
           <span>Built with Next.js, React &amp; TypeScript</span>
         </div>
       </div>

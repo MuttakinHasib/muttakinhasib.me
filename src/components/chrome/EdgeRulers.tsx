@@ -15,6 +15,7 @@ export function EdgeRulers() {
     activeChapter,
     setActiveChapter,
     unlockDiscovery,
+    prefersReducedMotion,
   } = usePortfolio();
 
   const dotRef = useRef<HTMLDivElement | null>(null);
@@ -169,29 +170,39 @@ export function EdgeRulers() {
       {/* Right-edge draggable scroll scale (desktop & mobile) */}
       <aside
         aria-label="Scroll chapter scale"
-        className="menu-chrome-fade fixed top-[calc(var(--nav-h)+8px)] right-1.5 bottom-4 z-40 w-[22px] select-none"
+        className="menu-chrome-fade fixed top-[calc(var(--nav-h)+env(safe-area-inset-top)+8px)] end-[max(0.25rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 w-7 select-none"
       >
         <div
           ref={scaleRef}
           role="slider"
           aria-label="Page scroll position"
+          aria-orientation="vertical"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={0}
           aria-valuetext={activeChapter}
           tabIndex={0}
           onKeyDown={(e) => {
+            const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
             if (e.key === "ArrowDown" || e.key === "PageDown") {
               e.preventDefault();
-              window.scrollBy({ top: window.innerHeight * 0.45, behavior: "smooth" });
+              window.scrollBy({ top: window.innerHeight * 0.45, behavior });
               unlockDiscovery("scale");
             } else if (e.key === "ArrowUp" || e.key === "PageUp") {
               e.preventDefault();
-              window.scrollBy({ top: -window.innerHeight * 0.45, behavior: "smooth" });
+              window.scrollBy({ top: -window.innerHeight * 0.45, behavior });
+              unlockDiscovery("scale");
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior });
+              unlockDiscovery("scale");
+            } else if (e.key === "End") {
+              e.preventDefault();
+              window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
               unlockDiscovery("scale");
             }
           }}
-          className="has-scale relative flex h-full w-full cursor-ns-resize flex-col items-end justify-between py-3 pr-1.5"
+          className="has-scale relative flex h-full w-full touch-none cursor-ns-resize flex-col items-end justify-between py-3 pe-1.5"
         >
           {RIGHT_TICKS.map((tick) => {
             const isMajor = tick % 8 === 0;
@@ -209,14 +220,14 @@ export function EdgeRulers() {
           {/* Active red tracking dot */}
           <div
             ref={dotRef}
-            className="pointer-events-none absolute top-0 right-1 h-2 w-2 rounded-full bg-[var(--accent)] will-change-transform"
+            className="pointer-events-none absolute top-0 end-1 h-2 w-2 rounded-full bg-[var(--accent)]"
             style={{ transform: "translate3d(0, 12px, 0)" }}
           />
 
           {/* Floating mono chapter pill (reveals on scale hover/focus/drag) */}
           <div
             ref={labelRef}
-            className="scale-label pointer-events-none absolute top-0 right-6 hidden rounded-[4px] border border-[var(--line)] bg-[var(--paper)]/92 px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap text-[var(--ink)] backdrop-blur-sm will-change-transform md:block"
+            className="scale-label pointer-events-none absolute top-0 end-7 hidden rounded-[4px] border border-[var(--line)] bg-[var(--paper)]/92 px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap text-[var(--ink)] backdrop-blur-sm md:block"
             style={{ transform: "translate3d(0, 2px, 0)" }}
           >
             {activeChapter}

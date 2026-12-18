@@ -65,7 +65,7 @@ export function Header() {
   }, [menuOpen, pathname]);
 
   const headerStateClasses = [
-    "nav fixed inset-x-0 top-0 z-[120]",
+    "nav fixed inset-x-0 top-0 z-[120] pt-[env(safe-area-inset-top)]",
     scrolled ? "is-scrolled" : "",
     hidden && !menuOpen ? "is-hidden" : "",
     menuOpen ? "is-open" : "",
@@ -75,7 +75,7 @@ export function Header() {
 
   return (
     <header className={headerStateClasses}>
-      <div className="shell relative flex h-[var(--nav-h)] items-center justify-between gap-4">
+      <div className="shell relative flex h-[var(--nav-h)] items-center justify-between gap-2 sm:gap-4">
         {/* Left .nav-pill island: Wordmark + 4-bar Equalizer */}
         <div className="nav-pill relative z-[121]">
           <Link
@@ -83,14 +83,14 @@ export function Header() {
             onClick={() => {
               if (menuOpen) setMenuOpen(false);
             }}
-            aria-label="muttakin. Home"
+            aria-label="hasib. Home"
             data-x="Wordmark"
-            data-note="muttakin. — Space Grotesk with signal-red period."
-            className={`pressable inline-flex h-11 items-center px-3 font-sans text-[1.375rem] leading-none font-semibold tracking-[-0.03em] transition-colors duration-300 ease-[var(--ease-lens)] ${
+            data-note="hasib. — Space Grotesk with signal-red period."
+            className={`pressable inline-flex h-11 items-center px-2.5 font-sans text-[1.2rem] leading-none font-semibold tracking-[-0.03em] transition-colors duration-300 ease-[var(--ease-lens)] sm:px-3 sm:text-[1.375rem] ${
               menuOpen ? "text-[var(--paper)]" : "text-[var(--ink)]"
             }`}
           >
-            <span>muttakin</span>
+            <span>hasib</span>
             <span className="text-[var(--accent)]">.</span>
           </Link>
 
@@ -138,9 +138,9 @@ export function Header() {
               type="button"
               onClick={toggleXray}
               aria-pressed={xray}
-              aria-label={xray ? "Turn X-ray mode off" : "Turn X-ray mode on"}
-              title="X-ray: inspect the layout geometry"
-              className={`nav-item pressable gap-2 ${
+              aria-label={xray ? "Turn X-Ray Mode off" : "Turn X-Ray Mode on"}
+              title="X-Ray Mode: inspect the layout geometry"
+              className={`nav-item pressable gap-2 max-sm:w-11 max-sm:justify-center max-sm:!px-0 ${
                 xray
                   ? "is-on"
                   : menuOpen
@@ -164,7 +164,7 @@ export function Header() {
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="max-sm:sr-only">X-ray</span>
+              <span className="max-sm:sr-only">X-Ray</span>
             </button>
           </Magnetic>
 
@@ -204,12 +204,12 @@ export function Header() {
                 }`}
               >
                 <span
-                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-500 ease-[var(--ease-lens)] ${
+                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-250 ease-[var(--ease-lens)] ${
                     menuOpen ? "translate-y-0 rotate-45" : "-translate-y-[2.5px] rotate-0"
                   }`}
                 />
                 <span
-                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-500 ease-[var(--ease-lens)] ${
+                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-250 ease-[var(--ease-lens)] ${
                     menuOpen ? "translate-y-0 -rotate-45" : "translate-y-[2.5px] rotate-0"
                   }`}
                 />
