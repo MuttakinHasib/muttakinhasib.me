@@ -26,7 +26,7 @@ export const experience: ExperienceEntry[] = [
         period: "Feb 2026 – Sep 2026",
         points: [
           "Architected and launched App Builder for ImagineArt Workflows, with one-click “Build App” from any canvas selection.",
-          "Improved canvas rendering by ~20% with zoom-aware image and video loading, and built canvas components adopted across 45, 30, and 29 node types.",
+          "Co-built a GPU-based canvas rendering layer (PixiJS) scaling workflows from hundreds to 10,000+ nodes at 120 fps, improved rendering ~20% with 6-tier zoom-aware media LOD, and built canvas components adopted across 45, 30, and 29 node types.",
           "Built group connections that wire a whole section or selection into a node in one drag, validated against supported input types.",
           "Built Generative Fill and Compositor, two AI image editors.",
           "Developed AI video and audio nodes, including Ad Maker, Storyboard, Sound Effects, and Combine Video, and rebuilt the audio/video merger as a multi-track timeline.",
