@@ -41,7 +41,7 @@ interface HeroProofItem {
 const HERO_PROOF: readonly HeroProofItem[] = [
   {
     label: "GPU Canvas Studio",
-    value: "120 fps · 10k nodes",
+    value: "120 fps · 10k+ nodes",
     detail: "PixiJS, React Flow & Konva · ImagineArt",
     href: "/work/app-builder",
   },
