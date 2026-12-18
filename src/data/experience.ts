@@ -165,7 +165,7 @@ export const education = [
 export const toolboxGroups = [
   {
     label: "Canvas & UI",
-    items: ["React", "Next.js", "TypeScript", "React Flow", "Konva", "HTML Canvas", "ELK.js", "Monaco", "xterm.js"],
+    items: ["React", "Next.js", "TypeScript", "PixiJS", "React Flow", "Konva", "HTML Canvas", "ELK.js", "Monaco", "xterm.js"],
   },
   {
     label: "AI & Streaming",

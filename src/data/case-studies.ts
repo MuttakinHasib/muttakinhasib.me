@@ -178,7 +178,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["PixiJS 8", "React", "TypeScript", "React Flow", "Zustand", "TanStack Query", "WebSockets", "Graph algorithms"],
     related: ["generative-fill", "igot"],
     seoDescription:
-      "Case study: App Builder for ImagineArt Workflows, turning node-based AI workflows into publishable apps, and ~20% faster canvas rendering.",
+      "Case study: App Builder and 120 fps GPU canvas (10k+ nodes, PixiJS, 6-tier LOD) for ImagineArt Workflows, turning node-based AI workflows into publishable apps.",
   },
   {
     slug: "generative-fill",
@@ -411,7 +411,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js", "React", "TypeScript", "Monaco Editor", "xterm.js", "ELK.js", "SSE", "WebSockets", "next-intl"],
     related: ["igot", "app-builder"],
     seoDescription:
-      "Case study: the cocoding.ai browser IDE, real-time agent timeline, and Database Explorer, built from first commit to production with an 80% performance gain.",
+      "Case study: owned and built the entire cocoding.ai frontend from scratch to production — Monaco browser IDE, real-time SSE agent timeline, and Database Explorer.",
   },
   {
     slug: "hashmato",

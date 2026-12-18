@@ -29,17 +29,17 @@ export const capabilities: Capability[] = [
     slug: "01-node-canvas",
     title: "Node & Canvas Editors",
     shortTitle: "Node & Canvas",
-    summary: "React Flow, Konva, and 120fps rendering.",
+    summary: "PixiJS GPU canvas, React Flow, Konva, and 120 fps rendering.",
     detail:
-      "Node-based workflow editors, layered Konva artboards, zoom-aware 6-tier media loading, smart alignment guides, and ELK.js graph layout that stay responsive when the canvas gets crowded.",
-    proofMetric: "120 fps · ~20% faster render",
+      "GPU-powered workflow editors (10k+ nodes at 120 fps), layered Konva artboards, 6-tier zoom-aware media LOD, smart alignment guides, and ELK.js graph layout that stay responsive at scale.",
+    proofMetric: "120 fps GPU canvas · 10k+ nodes",
     deliverables: [
       "Custom React Flow / xyflow node types, group connections, and port validation",
-      "6-tier zoom-aware media LOD so crowded canvases stay at 120 fps",
+      "GPU-based canvas rendering (PixiJS) and 6-tier zoom-aware media LOD at 120 fps",
       "Konva layered image editors, brush masks, and multi-track video/audio timelines",
       "Deterministic ELK.js auto-layout and smart alignment guides",
     ],
-    stack: ["React Flow", "Konva", "HTML Canvas", "ELK.js", "Graph algorithms", "LOD media"],
+    stack: ["PixiJS", "React Flow", "Konva", "HTML Canvas", "ELK.js", "Graph algorithms", "LOD media"],
     caseStudySlugs: ["app-builder", "generative-fill", "igot"],
   },
   {

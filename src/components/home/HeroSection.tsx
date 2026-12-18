@@ -208,8 +208,8 @@ export function HeroSection() {
               data-note="Resume-backed stack, scale, and leadership summary constrained to 42ch."
               className="lead max-w-[42ch]"
             >
-              Over 7 years with TypeScript, React, Next.js, React Flow, Node.js, NestJS,
-              PostgreSQL, and Kubernetes. I shipped xyflow workflow editors and AI tools for
+              Over 7 years with TypeScript, React, Next.js, PixiJS, React Flow, Node.js, NestJS,
+              PostgreSQL, and Kubernetes. I shipped 120 fps GPU canvas editors and AI tools for
               ImagineArt, multi-tenant POS backends for Hashmato, and led 7 engineers at iGOT.ai.
             </p>
 
