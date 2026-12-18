@@ -36,9 +36,11 @@ export function HandNudge({ label, arrow = "up-right", className = "" }: HandNud
     const scope = el.parentElement;
     const dismiss = () => setDismissed(true);
     scope?.addEventListener("pointerdown", dismiss, { once: true });
+    scope?.addEventListener("keydown", dismiss, { once: true });
     return () => {
       io.disconnect();
       scope?.removeEventListener("pointerdown", dismiss);
+      scope?.removeEventListener("keydown", dismiss);
     };
   }, []);
 

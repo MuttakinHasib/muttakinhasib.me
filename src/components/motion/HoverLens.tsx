@@ -11,13 +11,15 @@ export function HoverLens({
   className?: string;
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const posRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const { prefersReducedMotion } = usePortfolio();
 
   useEffect(() => {
     const host = hostRef.current;
+    const pos = posRef.current;
     const ring = ringRef.current;
-    if (!host || !ring || prefersReducedMotion) return;
+    if (!host || !pos || !ring || prefersReducedMotion) return;
 
     const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
     if (!finePointer) return;
@@ -29,10 +31,9 @@ export function HoverLens({
 
     const paint = () => {
       raf = 0;
+      pos.style.transform = `translate3d(${(x - 64).toFixed(1)}px, ${(y - 64).toFixed(1)}px, 0)`;
       ring.style.opacity = inside ? "1" : "0";
-      ring.style.transform = `translate3d(${(x - 64).toFixed(1)}px, ${(y - 64).toFixed(
-        1
-      )}px, 0) scale(${inside ? 1 : 0.6})`;
+      ring.style.scale = inside ? "1" : "0.6";
     };
 
     const schedule = () => {
@@ -67,15 +68,18 @@ export function HoverLens({
     <div ref={hostRef} className={`relative ${className}`}>
       {children}
       <div
-        ref={ringRef}
+        ref={posRef}
         aria-hidden="true"
-        style={{
-          opacity: 0,
-          transform: "translate3d(-64px, -64px, 0) scale(0.6)",
-        }}
-        className="hover-lens-glass pointer-events-none absolute top-0 left-0 z-30 hidden items-center justify-center md:flex"
+        style={{ transform: "translate3d(-64px, -64px, 0)" }}
+        className="pointer-events-none absolute top-0 left-0 z-30 hidden md:block"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+        <div
+          ref={ringRef}
+          style={{ opacity: 0, scale: "0.6" }}
+          className="hover-lens-glass flex items-center justify-center"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+        </div>
       </div>
     </div>
   );

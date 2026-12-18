@@ -85,6 +85,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       veil.getAnimations().forEach((anim) => anim.cancel());
 
       veil.style.visibility = "visible";
+      veil.style.pointerEvents = "auto";
       veil.style.clipPath = `circle(0px at ${pt.x}px ${pt.y}px)`;
       const radius = computeCornerRadius(pt.x, pt.y);
 
@@ -94,7 +95,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
           { clipPath: `circle(${radius}px at ${pt.x}px ${pt.y}px)` },
         ],
         {
-          duration: 560,
+          duration: 320,
           easing: IRIS_EASING,
           fill: "forwards",
         },
@@ -137,7 +138,10 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         veil.getAnimations().forEach((anim) => anim.cancel());
         veil.style.clipPath = "circle(0px at 50% 50%)";
         veil.style.visibility = "hidden";
+        veil.style.pointerEvents = "none";
         inFlightRef.current = false;
+        const mainEl = document.getElementById("main-content");
+        mainEl?.focus({ preventScroll: true });
       };
 
       veil
@@ -147,13 +151,13 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
             { clipPath: `circle(0px at ${pt.x}px ${pt.y}px)` },
           ],
           {
-            duration: 640,
+            duration: 360,
             easing: IRIS_EASING,
             fill: "forwards",
           },
         )
         .finished.then(finishReveal, finishReveal);
-    }, 60);
+    }, 40);
 
     return () => window.clearTimeout(timer);
   }, [pathname]);
@@ -196,7 +200,10 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         const menuWasOpen = document.documentElement.classList.contains("menu-open");
         if (menuWasOpen) setMenuOpen(false);
         window.dispatchEvent(new CustomEvent(SAME_PAGE_EVENT));
-        window.setTimeout(() => scrollToTarget(0), menuWasOpen ? 560 : 0);
+        window.setTimeout(
+          () => scrollToTarget(0),
+          menuWasOpen ? (prefersReducedMotion ? 160 : 420) : 0,
+        );
         return;
       }
 
@@ -218,7 +225,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
     document.addEventListener("click", onDocumentClick, true);
     return () => document.removeEventListener("click", onDocumentClick, true);
-  }, [navigate, pathname, scrollToTarget, setMenuOpen]);
+  }, [navigate, pathname, prefersReducedMotion, scrollToTarget, setMenuOpen]);
 
   return (
     <TransitionContext.Provider value={{ navigate }}>

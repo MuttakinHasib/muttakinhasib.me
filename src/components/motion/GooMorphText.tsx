@@ -19,7 +19,7 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 function applyMorphLook(el: HTMLElement | null, f: number) {
   if (!el) return;
   if (f <= 0.001) {
-    el.style.filter = "blur(100px)";
+    el.style.filter = "blur(16px)";
     el.style.opacity = "0";
     return;
   }
@@ -28,7 +28,7 @@ function applyMorphLook(el: HTMLElement | null, f: number) {
     el.style.opacity = "1";
     return;
   }
-  const blurPx = Math.min(8 / f - 8, 100);
+  const blurPx = Math.min(6 / f - 6, 16);
   el.style.filter = `blur(${blurPx.toFixed(2)}px)`;
   el.style.opacity = Math.pow(f, 0.4).toFixed(3);
 }
@@ -85,6 +85,8 @@ export function GooMorphText({
 
     aEl.textContent = fromText;
     bEl.textContent = toText;
+    aEl.style.willChange = "filter, opacity";
+    bEl.style.willChange = "filter, opacity";
     stageEl.style.filter = `url(#${filterId})`;
 
     let startTime = 0;
@@ -107,6 +109,8 @@ export function GooMorphText({
         applyMorphLook(aEl, 1);
         bEl.style.opacity = "0";
         bEl.style.filter = "none";
+        aEl.style.willChange = "";
+        bEl.style.willChange = "";
         stageEl.style.filter = "none";
       }
     };
@@ -146,17 +150,17 @@ export function GooMorphText({
       <span
         ref={stageRef}
         aria-hidden="true"
-        className="relative block h-[1.2em] overflow-visible [transform:translateZ(0)]"
+        className="relative block min-h-[1.2em] overflow-visible [transform:translateZ(0)]"
       >
         <span
           ref={aRef}
-          className="absolute inset-0 flex items-center whitespace-nowrap will-change-[filter,opacity]"
+          className="flex min-h-[1.2em] items-center sm:whitespace-nowrap"
         >
           {initialText}
         </span>
         <span
           ref={bRef}
-          className="absolute inset-0 flex items-center whitespace-nowrap opacity-0 will-change-[filter,opacity]"
+          className="absolute inset-0 flex items-center opacity-0 sm:whitespace-nowrap"
         />
       </span>
     </Tag>

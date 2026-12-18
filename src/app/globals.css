@@ -10,6 +10,7 @@
   --line: #1212141f;
   --accent: #ff3e3e;
   --accent-deep: #c62828;
+  --accent-fill: #c62828;
 
   --xray-bg: #0b0c10;
   --xray-fg: #eeeeea;
@@ -51,6 +52,7 @@
   --line: #f1f1ee24;
   --accent: #ff4a4a;
   --accent-deep: #ff7b7b;
+  --accent-fill: #cf2e2e;
 
   --xray-bg: #f1f1ee;
   --xray-fg: #121214;
@@ -98,8 +100,45 @@ html {
   font-family: var(--font-sans);
   scroll-behavior: auto;
   scroll-padding-block-start: var(--nav-h);
+  overscroll-behavior-x: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  .btn,
+  .pressable,
+  .nav-item,
+  .tab-pill,
+  .hud-pill {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1rem);
+    }
+  }
 }
 
 html.theme-switching,
@@ -116,10 +155,11 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   overflow-x: clip;
-  min-height: 100dvh;
+  overscroll-behavior-x: none;
+  min-height: 100svh;
   transition:
-    background-color 0.35s var(--ease-lens),
-    color 0.35s var(--ease-lens);
+    background-color 0.25s var(--ease-lens),
+    color 0.25s var(--ease-lens);
 }
 
 ::selection {
@@ -132,7 +172,8 @@ body {
   .hero-display {
     font-family: var(--font-display);
     font-weight: 500;
-    font-variation-settings: "opsz" 96, "wdth" 100;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
     font-size: clamp(2.35rem, 4.35vw, 4.35rem);
     line-height: 0.98;
     letter-spacing: -0.04em;
@@ -141,7 +182,8 @@ body {
   .display-1 {
     font-family: var(--font-display);
     font-weight: 500;
-    font-variation-settings: "opsz" 96, "wdth" 100;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
     font-size: clamp(2.75rem, 7.2vw, 6.75rem);
     line-height: 0.96;
     letter-spacing: -0.035em;
@@ -150,7 +192,8 @@ body {
   .display-2 {
     font-family: var(--font-display);
     font-weight: 500;
-    font-variation-settings: "opsz" 96, "wdth" 100;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
     font-size: clamp(2.125rem, 4.6vw, 4rem);
     line-height: 1.02;
     letter-spacing: -0.03em;
@@ -159,7 +202,8 @@ body {
   .display-3 {
     font-family: var(--font-display);
     font-weight: 500;
-    font-variation-settings: "opsz" 48, "wdth" 100;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
     font-size: clamp(1.5rem, 2.4vw, 2.125rem);
     line-height: 1.12;
     letter-spacing: -0.02em;
@@ -168,7 +212,8 @@ body {
   .display-4 {
     font-family: var(--font-display);
     font-weight: 500;
-    font-variation-settings: "opsz" 24, "wdth" 100;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
     font-size: clamp(1.25rem, 1.6vw, 1.5rem);
     line-height: 1.2;
     letter-spacing: -0.015em;
@@ -282,7 +327,7 @@ html.menu-open .menu-chrome-fade {
   pointer-events: none !important;
 }
 .nav {
-  transition: transform 0.6s var(--ease-lens);
+  transition: transform 0.28s var(--ease-lens);
 }
 
 .nav.is-hidden {
@@ -297,10 +342,8 @@ html.menu-open .menu-chrome-fade {
   border-radius: 999px;
   border: 1px solid transparent;
   transition:
-    background-color 0.4s var(--ease-lens),
-    border-color 0.4s var(--ease-lens),
-    box-shadow 0.4s var(--ease-lens),
-    backdrop-filter 0.4s var(--ease-lens);
+    background-color 0.25s var(--ease-lens),
+    border-color 0.25s var(--ease-lens);
 }
 
 .nav.is-scrolled:not(.is-open) .nav-pill {
@@ -365,11 +408,12 @@ html.menu-open .menu-chrome-fade {
 .sound-bars i {
   display: block;
   width: 2px;
-  height: 3px;
+  height: 12px;
   border-radius: 1px;
   background-color: currentColor;
   transform-origin: 50% 100%;
-  transition: height 0.4s var(--ease-lens);
+  transform: scaleY(0.25);
+  transition: transform 0.24s var(--ease-lens);
 }
 
 .sound-bars.is-on i {
@@ -377,22 +421,18 @@ html.menu-open .menu-chrome-fade {
 }
 
 .sound-bars.is-on i:nth-child(1) {
-  height: 7px;
   animation-delay: -0.4s;
 }
 
 .sound-bars.is-on i:nth-child(2) {
-  height: 12px;
   animation-delay: -0.1s;
 }
 
 .sound-bars.is-on i:nth-child(3) {
-  height: 5px;
   animation-delay: -0.75s;
 }
 
 .sound-bars.is-on i:nth-child(4) {
-  height: 10px;
   animation-delay: -0.55s;
 }
 
@@ -429,7 +469,7 @@ html.menu-open .menu-chrome-fade {
 }
 
 .nav-item.is-on {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: #ffffff !important;
 }
 
@@ -594,6 +634,10 @@ html.menu-open .menu-chrome-fade {
     color 0.25s var(--ease-lens);
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+}
+
 .btn:not(:disabled):active {
   transform: scale(0.96);
 }
@@ -618,30 +662,36 @@ html.menu-open .menu-chrome-fade {
 
 .btn-glow {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  margin-left: -110px;
+  margin-top: -110px;
   pointer-events: none;
   opacity: 0;
+  border-radius: 999px;
   background: radial-gradient(
-    110px circle at var(--mx, 50%) var(--my, 50%),
-    #ffffff29,
-    transparent 60%
+    circle,
+    color-mix(in srgb, var(--paper) 18%, transparent),
+    transparent 62%
   );
-  transition: opacity 0.35s var(--ease-lens);
+  transition: opacity 0.24s var(--ease-lens);
 }
 
 .btn-secondary .btn-glow {
   background: radial-gradient(
-    110px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--ink) 7%, transparent),
-    transparent 60%
+    circle,
+    color-mix(in srgb, var(--ink) 8%, transparent),
+    transparent 62%
   );
 }
 
 .btn-dark-surface .btn-glow {
   background: radial-gradient(
-    110px circle at var(--mx, 50%) var(--my, 50%),
+    circle,
     color-mix(in srgb, var(--paper) 18%, transparent),
-    transparent 60%
+    transparent 62%
   );
 }
 
@@ -655,11 +705,11 @@ html.menu-open .menu-chrome-fade {
   height: 2.25rem;
   border-radius: 999px;
   flex-shrink: 0;
-  transition: transform 0.35s var(--ease-lens);
+  transition: transform 0.24s var(--ease-lens);
 }
 
 .btn-dot svg {
-  transition: transform 0.35s var(--ease-lens);
+  transition: transform 0.24s var(--ease-lens);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -764,20 +814,6 @@ html.menu-open .menu-chrome-fade {
 
 .loupe-float {
   animation: loupe-float 6s ease-in-out infinite;
-}
-
-@keyframes b-click-nudge {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(-3deg);
-  }
-  50% {
-    transform: translate3d(0, -4px, 0) rotate(-2deg);
-  }
-}
-
-.b-click-nudge {
-  animation: b-click-nudge 2.6s ease-in-out infinite;
 }
 
 @keyframes soon-breathe {
@@ -1014,8 +1050,8 @@ html.menu-open .menu-chrome-fade {
 .hud-pill {
   -webkit-tap-highlight-color: transparent;
   transition:
-    border-color 0.3s var(--ease-lens),
-    transform 0.4s var(--ease-lens);
+    border-color 0.25s var(--ease-lens),
+    transform 150ms ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1043,8 +1079,8 @@ html.menu-open .menu-chrome-fade {
   backdrop-filter: saturate(130%) contrast(1.04);
   -webkit-backdrop-filter: saturate(130%) contrast(1.04);
   transition:
-    opacity 0.25s var(--ease-lens),
-    transform 0.35s var(--ease-lens);
+    opacity 0.2s var(--ease-lens),
+    scale 0.24s var(--ease-lens);
 }
 
 /* Brief input/chip entrance animations */
@@ -1234,8 +1270,18 @@ html.menu-open .menu-chrome-fade {
     opacity: 1 !important;
   }
 
-  .b-click-text {
+  .b-click-text,
+  .is-built .cx-h,
+  .is-built .cx-v,
+  .is-built .cx-label,
+  .studio-shimmer::after {
     animation: none !important;
+  }
+
+  .b-click.is-on .b-click-line,
+  .b-click.is-on .b-click-head,
+  .b-click.is-on .b-click-text {
+    transition: none !important;
   }
 
   .b-step-desc {
@@ -1251,18 +1297,12 @@ html.menu-open .menu-chrome-fade {
   background-color: var(--paper);
 }
 
-.build-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+.build-stage-dots {
   background-image: radial-gradient(
     color-mix(in srgb, var(--ink) 6%, transparent) 1px,
     transparent 1.2px
   );
   background-size: 16px 16px;
-  opacity: var(--dots, 1);
 }
 
 .build-captions {
@@ -1294,17 +1334,15 @@ html.menu-open .menu-chrome-fade {
 }
 
 .b-board {
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 calc(var(--lift, 0) * 40px) calc(var(--lift, 0) * 80px)
-      calc(var(--lift, 0) * -24px) rgb(18 18 20 / calc(var(--lift, 0) * 0.28));
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-:root[data-theme="dark"] .b-board {
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 calc(var(--lift, 0) * 40px) calc(var(--lift, 0) * 80px)
-      calc(var(--lift, 0) * -24px) rgb(0 0 0 / calc(var(--lift, 0) * 0.65));
+.b-board-shadow {
+  box-shadow: 0 40px 80px -24px rgb(18 18 20 / 0.28);
+}
+
+:root[data-theme="dark"] .b-board-shadow {
+  box-shadow: 0 40px 80px -24px rgb(0 0 0 / 0.65);
 }
 
 .b-code {
@@ -1500,7 +1538,6 @@ html.menu-open .menu-chrome-fade {
   opacity: 0;
   filter: blur(4px);
   pointer-events: none;
-  will-change: transform, opacity, filter;
   /* Fast exit so outgoing text clears before incoming arrives */
   transition:
     opacity 160ms var(--ease-lens),
@@ -1717,6 +1754,68 @@ html.menu-open .menu-chrome-fade {
   fill: var(--paper);
   stroke: var(--ink);
   stroke-width: 1.2px;
+}
+
+/* Inverted architectural drafting sheet & sketch tokens for dark-surface MenuDrawer */
+.menu-sheet {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--paper) 12%, transparent);
+  border-radius: var(--radius-media);
+  background-color: color-mix(in srgb, var(--paper) 4%, var(--ink));
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--paper) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--paper) 6%, transparent) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: 24px 24px;
+}
+
+.menu-sheet::before,
+.menu-sheet::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-style: solid;
+  border-color: var(--accent);
+  pointer-events: none;
+}
+
+.menu-sheet::before {
+  top: 10px;
+  inset-inline-start: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.menu-sheet::after {
+  bottom: 10px;
+  inset-inline-end: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+.sketch-inverted .sk-line {
+  stroke: var(--paper);
+}
+
+.sketch-inverted .sk-thin {
+  stroke: color-mix(in srgb, var(--paper) 55%, transparent);
+}
+
+.sketch-inverted .sk-type {
+  stroke: var(--paper);
+}
+
+.sketch-inverted .sk-soft {
+  fill: color-mix(in srgb, var(--paper) 28%, transparent);
+}
+
+.sketch-inverted .sk-ink {
+  fill: var(--paper);
+}
+
+.sketch-inverted .sk-paper {
+  fill: color-mix(in srgb, var(--paper) 6%, var(--ink));
+  stroke: var(--paper);
 }
 
 /* Scoped React Flow studio instrument deck styles */

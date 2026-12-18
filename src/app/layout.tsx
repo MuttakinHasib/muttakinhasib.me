@@ -1,5 +1,5 @@
 import React from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { getRequestOrigin } from "@/lib/origin";
@@ -40,10 +40,21 @@ const caveat = Caveat({
   subsets: ["latin"],
   weight: "variable",
   variable: "--font-caveat",
-  display: "swap",
+  display: "optional",
 });
 
-const INIT_SCRIPT = `(function(){try{if(localStorage.getItem('hasib-theme')==='dark'){document.documentElement.dataset.theme='dark';}if(sessionStorage.getItem('hasib-intro-seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-done');}}catch(e){}})();`;
+const INIT_SCRIPT = `(function(){try{var d=document.documentElement;var dark=localStorage.getItem('hasib-theme')==='dark';if(dark){d.dataset.theme='dark';}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',dark?'#0f0f11':'#f4f4f2');}if(sessionStorage.getItem('hasib-intro-seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-done');}}catch(e){}})();`;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f4f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f11" },
+  ],
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const origin = await getRequestOrigin();
@@ -85,16 +96,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body
         suppressHydrationWarning
-        className="flex min-h-dvh flex-col bg-[var(--paper)] text-[var(--ink)]"
+        className="flex min-h-svh flex-col bg-[var(--paper)] text-[var(--ink)]"
       >
         <PortfolioProvider>
           <TransitionProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[250] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--paper)]"
+            >
+              Skip to main content
+            </a>
             <Preloader />
             <Header />
             <MenuDrawer />
             <EdgeRulers />
             <XRayOverlay />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+              {children}
+            </main>
             <Footer />
             <DiscoveryDock />
           </TransitionProvider>

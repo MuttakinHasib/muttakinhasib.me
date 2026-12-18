@@ -185,7 +185,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const prevPathnameRef = useRef<string | null>(null);
   const discoveryTimerRef = useRef<number | null>(null);
 
-  // Sync theme attribute to <html> without transition smear
+  const xrayRef = useRef(false);
+  const menuOpenRef = useRef(false);
+
+  // Sync theme attribute & <meta name="theme-color"> without transition smear
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("theme-switching");
@@ -195,16 +198,31 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     } else {
       delete root.dataset.theme;
     }
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) {
+      meta.content = xray
+        ? snap.theme === "dark"
+          ? "#f1f1ee"
+          : "#0b0c10"
+        : snap.theme === "dark"
+          ? "#0f0f11"
+          : "#f4f4f2";
+    }
     const raf = requestAnimationFrame(() => {
       root.classList.remove("theme-switching");
     });
     return () => cancelAnimationFrame(raf);
-  }, [snap.theme]);
+  }, [snap.theme, xray]);
 
   // Sync X-ray class to <html>
   useEffect(() => {
+    xrayRef.current = xray;
     document.documentElement.classList.toggle("xray", xray);
   }, [xray]);
+
+  useEffect(() => {
+    menuOpenRef.current = menuOpen;
+  }, [menuOpen]);
 
   // Track prefers-reduced-motion
   useEffect(() => {
@@ -388,11 +406,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
 
   const setXray = useCallback(
     (next: boolean) => {
-      setXrayState((prev) => {
-        if (prev === next) return prev;
-        playSound(next ? "xrayOn" : "xrayOff");
-        return next;
-      });
+      if (xrayRef.current === next) return;
+      xrayRef.current = next;
+      setXrayState(next);
+      playSound(next ? "xrayOn" : "xrayOff");
       if (next) {
         unlockDiscovery("xray");
       }
@@ -401,25 +418,17 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleXray = useCallback(() => {
-    setXrayState((prev) => {
-      const next = !prev;
-      playSound(next ? "xrayOn" : "xrayOff");
-      if (next) {
-        unlockDiscovery("xray");
-      }
-      return next;
-    });
-  }, [unlockDiscovery]);
+    setXray(!xrayRef.current);
+  }, [setXray]);
 
   const setMenuOpen = useCallback(
     (next: boolean, opts?: { silent?: boolean }) => {
-      setMenuOpenState((prev) => {
-        if (prev === next) return prev;
-        if (!opts?.silent) {
-          playSound(next ? "open" : "close");
-        }
-        return next;
-      });
+      if (menuOpenRef.current === next) return;
+      menuOpenRef.current = next;
+      setMenuOpenState(next);
+      if (!opts?.silent) {
+        playSound(next ? "open" : "close");
+      }
       if (next) {
         unlockDiscovery("menu");
       }

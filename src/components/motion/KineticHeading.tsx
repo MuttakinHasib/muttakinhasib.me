@@ -5,7 +5,7 @@ import { usePortfolio } from "@/components/providers/PortfolioProvider";
 
 interface KineticHeadingProps {
   text: string;
-  as?: "h1" | "h2" | "span";
+  as?: "h1" | "h2" | "h3" | "span";
   className?: string;
   entrance?: boolean;
   /** Pin each letter's advance width at rest so weight changes never reflow neighbouring letters. */
@@ -54,7 +54,7 @@ export function KineticHeading({
   as = "h1",
   className = "",
   entrance = false,
-  lockWidth = false,
+  lockWidth = true,
   "data-x": dataX,
   "data-x-font": dataXFont,
   "data-note": dataNote,
@@ -86,6 +86,16 @@ export function KineticHeading({
     let last = 0;
     let unlocked = false;
     let locked = false;
+    let cachedCentres: number[] = [];
+
+    const measureCentres = () => {
+      const rootRect = root.getBoundingClientRect();
+      const totalW = rootRect.width || 1;
+      cachedCentres = letters.map((l) => {
+        const r = l.el.getBoundingClientRect();
+        return (r.left + r.width / 2 - rootRect.left) / totalW;
+      });
+    };
 
     const lockLetters = () => {
       if (!lockWidth || locked) return;
@@ -110,19 +120,15 @@ export function KineticHeading({
       const dt = Math.min(last ? (now - last) / 1000 : 1 / 60, 1 / 30);
       last = now;
 
-      // Read layout centres once before writing styles
-      const rootRect = root.getBoundingClientRect();
-      const totalW = rootRect.width || 1;
-      const centres = letters.map((l) => {
-        const r = l.el.getBoundingClientRect();
-        return (r.left + r.width / 2 - rootRect.left) / totalW;
-      });
+      if (cachedCentres.length !== letters.length) {
+        measureCentres();
+      }
 
       // Set targets for this frame
       activeBlend.t = hover ? 1 : 0;
       for (let i = 0; i < letters.length; i++) {
         if (hover) {
-          const d = (centres[i] - focus.x) / SPREAD;
+          const d = (cachedCentres[i] - focus.x) / SPREAD;
           const g = Math.exp(-d * d);
           letters[i].w.t = LIGHT + (BOLD - LIGHT) * g;
         } else {
@@ -149,7 +155,6 @@ export function KineticHeading({
         const wClamped = clamp(l.w.x, 100, 900);
         const wStr = wClamped.toFixed(1);
         l.el.style.fontWeight = wStr;
-        l.el.style.fontVariationSettings = `"opsz" 96, "wdth" 100, "wght" ${wStr}`;
 
         // Luminous opacity modulation while hovered, smoothly blending back to 1 at rest
         const waveOpacity = 0.62 + 0.38 * clamp((wClamped - LIGHT) / (BOLD - LIGHT), 0, 1);
@@ -164,7 +169,6 @@ export function KineticHeading({
       if (settled) {
         for (let i = 0; i < letters.length; i++) {
           letters[i].el.style.fontWeight = "";
-          letters[i].el.style.fontVariationSettings = "";
           letters[i].el.style.opacity = "";
         }
         unlockLetters();
@@ -189,6 +193,7 @@ export function KineticHeading({
       const normX = (e.clientX - r.left) / Math.max(1, r.width);
       if (!hover) {
         lockLetters();
+        measureCentres();
         // Initialize focus near entry point so the swell blooms immediately under the cursor
         focus.x = normX;
         focus.v = 0;
@@ -207,17 +212,22 @@ export function KineticHeading({
       ensureLoop();
     };
 
+    const ro = new ResizeObserver(() => {
+      if (hover) measureCentres();
+    });
+    ro.observe(root);
+
     root.addEventListener("pointermove", onPointerMove, { passive: true });
     root.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
     return () => {
+      ro.disconnect();
       root.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerleave", onPointerLeave);
       if (raf) cancelAnimationFrame(raf);
       unlockLetters();
       spans.forEach((s) => {
         s.style.fontWeight = "";
-        s.style.fontVariationSettings = "";
         s.style.opacity = "";
       });
     };
@@ -229,13 +239,13 @@ export function KineticHeading({
   return (
     <Tag
       ref={containerRef}
-      aria-label={text}
       data-x={dataX}
       data-x-font={dataXFont}
       data-note={dataNote}
       data-spec={dataSpec}
       className={className}
     >
+      <span className="sr-only">{text}</span>
       {words.map((word, wIdx) => (
         <span
           key={`${word}-${wIdx}`}

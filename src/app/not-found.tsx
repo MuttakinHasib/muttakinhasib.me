@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <section
       data-chapter="404"
-      className="shell grid min-h-[78dvh] items-center gap-12 pt-[calc(var(--nav-h)+2.5rem)] pb-20 md:pt-[calc(var(--nav-h)+3.5rem)] md:pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10"
+      className="shell grid min-h-[78svh] items-center gap-12 pt-[calc(var(--nav-h)+2.5rem)] pb-20 md:pt-[calc(var(--nav-h)+3.5rem)] md:pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10"
     >
       <LostDiscoveryBeacon />
       <div className="min-w-0 space-y-6">

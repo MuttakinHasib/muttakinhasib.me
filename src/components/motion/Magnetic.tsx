@@ -52,6 +52,7 @@ export function Magnetic({ children, className = "", strength = 0.32 }: Magnetic
 
       if (settled && tx === 0 && ty === 0) {
         el.style.transform = "";
+        el.style.willChange = "";
         raf = 0;
         lastTime = 0;
         return;
@@ -62,6 +63,7 @@ export function Magnetic({ children, className = "", strength = 0.32 }: Magnetic
 
     const ensureLoop = () => {
       if (!raf) {
+        el.style.willChange = "transform";
         lastTime = 0;
         raf = requestAnimationFrame(step);
       }
@@ -91,11 +93,12 @@ export function Magnetic({ children, className = "", strength = 0.32 }: Magnetic
       el.removeEventListener("pointerleave", onPointerLeave);
       if (raf) cancelAnimationFrame(raf);
       el.style.transform = "";
+      el.style.willChange = "";
     };
   }, [prefersReducedMotion, strength]);
 
   return (
-    <div ref={ref} className={`inline-block will-change-transform ${className}`}>
+    <div ref={ref} className={`inline-block ${className}`}>
       {children}
     </div>
   );

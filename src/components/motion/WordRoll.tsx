@@ -87,9 +87,36 @@ export function WordRoll({
     let cycleTimer: SimTimer | null = null;
     let disposed = false;
 
+    let rafId = 0;
+    let last = performance.now();
+    let lastWrittenW = -1;
+    let cycleTimeoutId = 0;
+
+    const paintImmediate = () => {
+      const targetW = Math.max(1, widthSpring.x);
+      if (Math.abs(targetW - lastWrittenW) > 0.25) {
+        lastWrittenW = targetW;
+        slot.style.width = `${targetW}px`;
+      }
+      for (const w of live) {
+        for (const l of w.letters) {
+          const y = l.s.x;
+          l.el.style.transform = `translate3d(0, ${(y * 105).toFixed(2)}%, 0)`;
+          l.el.style.opacity = String(clamp(1 - Math.abs(y) * 0.9, 0, 1));
+        }
+      }
+    };
+
+    const ensureLoop = () => {
+      if (prefersReducedMotion || disposed || rafId) return;
+      last = performance.now();
+      rafId = requestAnimationFrame(loop);
+    };
+
     const after = (sec: number, fn: () => void): SimTimer => {
       const timer = { t: sec, fn };
       timers.push(timer);
+      ensureLoop();
       return timer;
     };
 
@@ -113,7 +140,6 @@ export function WordRoll({
         l.textContent = ch;
         l.style.display = "inline-block";
         l.style.whiteSpace = "pre";
-        l.style.willChange = "transform, opacity";
         if (accentPeriod && ch === "." && charIdx === chars.length - 1) {
           l.style.color = "var(--accent)";
         }
@@ -135,6 +161,7 @@ export function WordRoll({
           return;
         }
         w.letters.forEach((l, k) => {
+          l.el.style.willChange = "transform, opacity";
           after(k * 0.022, () => {
             l.s.t = -1;
           });
@@ -151,6 +178,7 @@ export function WordRoll({
           l.s.x = 0;
           l.s.t = 0;
         } else {
+          l.el.style.willChange = "transform, opacity";
           after(0.06 + k * 0.028, () => {
             l.s.t = 0;
           });
@@ -161,15 +189,20 @@ export function WordRoll({
       widthSpring.t = w.el.offsetWidth;
       if (first || prefersReducedMotion) {
         widthSpring.x = widthSpring.t;
+        paintImmediate();
+      } else {
+        ensureLoop();
       }
     };
 
     const schedule = () => {
       if (prefersReducedMotion || words.length <= 1) return;
+      window.clearTimeout(cycleTimeoutId);
       cancel(cycleTimer);
-      cycleTimer = after(intervalSec, () => {
-        next(false);
-      });
+      cycleTimer = null;
+      cycleTimeoutId = window.setTimeout(() => {
+        if (!disposed) next(false);
+      }, intervalSec * 1000);
     };
 
     const next = (fromUser: boolean) => {
@@ -192,6 +225,12 @@ export function WordRoll({
       const current = live[live.length - 1];
       if (current) {
         widthSpring.t = current.el.offsetWidth;
+        if (prefersReducedMotion) {
+          widthSpring.x = widthSpring.t;
+          paintImmediate();
+        } else {
+          ensureLoop();
+        }
       }
     };
 
@@ -200,10 +239,8 @@ export function WordRoll({
     }
     window.addEventListener("resize", remeasure, { passive: true });
 
-    let rafId = 0;
-    let last = performance.now();
-
     const loop = (now: number) => {
+      rafId = 0;
       if (disposed) return;
       const dt = document.hidden ? 0 : Math.min((now - last) / 1000, 1 / 30);
       last = now;
@@ -229,23 +266,41 @@ export function WordRoll({
         }
       }
 
-      slot.style.width = `${Math.max(1, widthSpring.x)}px`;
-      for (const w of live) {
-        for (const l of w.letters) {
-          const y = l.s.x;
-          l.el.style.transform = `translate3d(0, ${(y * 105).toFixed(2)}%, 0)`;
-          l.el.style.opacity = String(clamp(1 - Math.abs(y) * 0.9, 0, 1));
+      paintImmediate();
+
+      let settled =
+        timers.length === 0 &&
+        Math.abs(widthSpring.x - widthSpring.t) < 0.2 &&
+        Math.abs(widthSpring.v) < 0.5;
+
+      if (settled) {
+        for (const w of live) {
+          for (const l of w.letters) {
+            if (Math.abs(l.s.x - l.s.t) > 0.004 || Math.abs(l.s.v) > 0.02) {
+              settled = false;
+              break;
+            }
+          }
+          if (!settled) break;
         }
+      }
+
+      if (settled) {
+        for (const w of live) {
+          for (const l of w.letters) {
+            l.el.style.willChange = "";
+          }
+        }
+        return;
       }
 
       rafId = requestAnimationFrame(loop);
     };
 
-    rafId = requestAnimationFrame(loop);
-
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
+      window.clearTimeout(cycleTimeoutId);
       window.removeEventListener("resize", remeasure);
       triggerNextRef.current = null;
       slot.innerHTML = "";
@@ -257,29 +312,25 @@ export function WordRoll({
   }, []);
 
   const currentWord = words[activeIndex] ?? words[0] ?? "";
+  const initialWord = words[0] ?? "";
 
   return (
-    <span
-      role="button"
-      tabIndex={0}
+    <button
+      type="button"
       onClick={handleManualRoll}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          handleManualRoll();
-        }
-      }}
-      aria-label={`${currentWord} Click or press Enter to roll to the next discipline.`}
-      title="Click to roll"
-      className={`group inline-flex max-w-full cursor-pointer items-center rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)] ${className}`}
+      aria-label={`${currentWord} — show next capability`}
+      title="Select to cycle capability"
+      className={`group pressable inline-flex max-w-full cursor-pointer items-center rounded-[6px] text-left decoration-[var(--accent)]/60 decoration-dotted underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${className}`}
     >
       <span
         ref={slotRef}
         aria-hidden="true"
         className="relative inline-block h-[1.12em] align-baseline transition-colors duration-200 group-hover:text-[var(--ink)]"
         style={{ clipPath: "inset(-0.08em -0.5em)" }}
-      />
+      >
+        {initialWord}
+      </span>
       <span className="sr-only">{currentWord}</span>
-    </span>
+    </button>
   );
 }
