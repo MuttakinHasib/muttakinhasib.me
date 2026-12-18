@@ -101,7 +101,6 @@ export function Header() {
               aria-pressed={soundEnabled}
               aria-label={soundEnabled ? "Turn sound off" : "Turn sound on"}
               title={soundEnabled ? "Sound is on" : "Sound is off"}
-              data-x="Sound"
               data-note="Zero audio files: 16 procedural Web Audio presets synthesized on demand."
               className={`nav-item pressable w-11 justify-center !px-0 ${
                 menuOpen ? "text-[var(--paper)]" : "text-[var(--ink)]"
@@ -140,7 +139,6 @@ export function Header() {
               aria-pressed={xray}
               aria-label={xray ? "Turn X-Ray Mode off" : "Turn X-Ray Mode on"}
               title="X-Ray Mode: inspect the layout geometry"
-              data-x="X-Ray"
               className={`nav-item pressable gap-2 max-sm:w-11 max-sm:justify-center max-sm:!px-0 ${
                 xray
                   ? "is-on"
@@ -176,14 +174,8 @@ export function Header() {
                 onClick={() => {
                   if (menuOpen) setMenuOpen(false);
                 }}
-                aria-current={pathname === "/start-project" ? "page" : undefined}
-                data-x="Button"
                 className={`nav-item pressable ${
-                  pathname === "/start-project" && !menuOpen
-                    ? "is-on"
-                    : menuOpen
-                    ? "text-[var(--paper)]"
-                    : "text-[var(--ink)]"
+                  menuOpen ? "text-[var(--paper)]" : "text-[var(--ink)]"
                 }`}
               >
                 Start a project
@@ -198,7 +190,6 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="main-menu-drawer"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              data-x="Menu"
               className={`nav-item pressable w-11 justify-center !px-0 ${
                 menuOpen ? "text-[var(--paper)]" : "text-[var(--ink)]"
               }`}

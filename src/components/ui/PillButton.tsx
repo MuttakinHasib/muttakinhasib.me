@@ -56,7 +56,7 @@ export function PillButton(props: PillButtonProps) {
   const {
     children,
     variant = "primary",
-    magnetic = true,
+    magnetic = false,
     className = "",
     tabIndex,
     "aria-label": ariaLabel,
@@ -114,7 +114,7 @@ export function PillButton(props: PillButtonProps) {
         {opensNewTab && <span className="sr-only"> (opens in new tab)</span>}
       </span>
       <span className={`btn-dot ${DOT_CLASS[variant]}`} aria-hidden="true">
-        <ArrowUpRightIcon size={14} />
+        <ArrowUpRightIcon size={13} />
       </span>
     </>
   );

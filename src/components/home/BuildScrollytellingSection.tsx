@@ -1484,7 +1484,7 @@ export function BuildScrollytellingSection() {
           <PillButton
             variant="primary"
             href="/start-project"
-            magnetic={done}
+            magnetic={false}
             data-x="Button"
             data-note="At least 44 pixels tall. Anything less, no thumb will hit."
             onClick={() => {

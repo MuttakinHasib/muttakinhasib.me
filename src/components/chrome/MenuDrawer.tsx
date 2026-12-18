@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { MenuChapterSketch, type MenuRouteKey } from "@/components/chrome/MenuChapterSketch";
-import { PillButton } from "@/components/ui/PillButton";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { profile } from "@/data/profile";
 import { discoveries } from "@/data/discoveries";
@@ -287,15 +286,21 @@ export function MenuDrawer() {
         >
           {/* Col 1: Primary CTA with cursor-tracking glow, magnetic spring & 45deg arrow disc */}
           <div className="flex items-start">
-            <PillButton
+            <Link
               href="/start-project"
-              variant="dark-surface"
               tabIndex={menuOpen ? 0 : -1}
               onClick={() => setMenuOpen(false)}
               data-x="Button"
+              className="group inline-flex min-h-11 items-center gap-3 text-lg font-medium text-[var(--paper)]"
             >
               Start a project
-            </PillButton>
+              <span
+                aria-hidden="true"
+                className="grid size-9 place-items-center rounded-full bg-[var(--accent-fill)] text-white transition-transform duration-500 ease-[var(--ease-lens)] group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none"
+              >
+                <ArrowUpRightIcon size={16} />
+              </span>
+            </Link>
           </div>
 
           {/* Col 2: Direct contact, location & discovery readout */}
@@ -328,7 +333,7 @@ export function MenuDrawer() {
                   return (
                     <label
                       key={mode}
-                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs capitalize transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
+                      className={`pressable inline-flex min-h-8 cursor-pointer items-center rounded-full px-3 font-sans text-xs font-medium capitalize transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
                         active
                           ? "bg-[var(--paper)] text-[var(--ink)]"
                           : "text-[var(--paper)]/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)]/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--paper)]"
@@ -360,7 +365,7 @@ export function MenuDrawer() {
                   return (
                     <label
                       key={opt.label}
-                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
+                      className={`pressable inline-flex min-h-8 cursor-pointer items-center rounded-full px-3 font-sans text-xs font-medium transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
                         active
                           ? "bg-[var(--paper)] text-[var(--ink)]"
                           : "text-[var(--paper)]/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)]/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--paper)]"

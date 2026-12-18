@@ -15,7 +15,7 @@ export default function NotFound() {
       <LostDiscoveryBeacon />
       <div className="min-w-0 space-y-6">
         <div style={chunk(100)} className="hero-chunk space-y-3">
-          <div className="label text-[var(--accent)]">404 // Off the map</div>
+          <div className="label text-[var(--accent-deep)]">404 // Off the map</div>
 
           <KineticHeading
             as="h1"
@@ -43,7 +43,7 @@ export default function NotFound() {
             href="/"
             variant="primary"
             data-x="Button"
-            data-note="52px pill with 36px arrow disc, 0.96 press scale, and magnetic spring."
+            data-note="44px pill with 32px arrow disc and 0.97 press scale."
           >
             Return home
           </PillButton>

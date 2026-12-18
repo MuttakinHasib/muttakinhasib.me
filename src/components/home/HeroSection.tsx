@@ -1,13 +1,26 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { profile } from "@/data/profile";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { WordRoll } from "@/components/motion/WordRoll";
 import { PillButton } from "@/components/ui/PillButton";
 import { ArrowDownIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
-import { HeroFiveNodeCanvas } from "@/components/home/HeroFiveNodeCanvas";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
+
+const HeroFiveNodeCanvas = dynamic(
+  () => import("@/components/home/HeroFiveNodeCanvas").then((m) => m.HeroFiveNodeCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        aria-hidden="true"
+        className="h-[380px] w-full sm:h-[460px] lg:h-[600px]"
+      />
+    ),
+  }
+);
 
 const HERO_ROLL_WORDS = [
   "AI products.",
@@ -137,10 +150,7 @@ export function HeroSection() {
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-4">
           {/* Left Column: Editorial Headline, Positioning & Actions */}
           <div className="min-w-0 space-y-6 lg:col-span-5">
-            <div
-              style={{ "--d": "100ms" } as React.CSSProperties}
-              className="hero-chunk space-y-3"
-            >
+            <div className="space-y-3">
               <div className="label text-[var(--steel)]">
                 {profile.name}, {profile.title}
               </div>
@@ -165,11 +175,10 @@ export function HeroSection() {
             </div>
 
             <p
-              style={{ "--d": "200ms" } as React.CSSProperties}
               data-x="Intro"
               data-x-font="true"
               data-note="Resume-backed stack, scale, and leadership summary constrained to 42ch."
-              className="hero-chunk lead max-w-[42ch]"
+              className="lead max-w-[42ch]"
             >
               Over 7 years with TypeScript, React, Next.js, React Flow, Node.js, NestJS,
               PostgreSQL, and Kubernetes. I shipped xyflow workflow editors and AI tools for
@@ -185,7 +194,7 @@ export function HeroSection() {
                 href="/start-project"
                 variant="primary"
                 data-x="Button"
-                data-note="52px pill with 36px arrow disc, 0.96 press scale, and magnetic spring."
+                data-note="44px pill with 32px arrow disc and 0.97 press scale."
               >
                 Start a project
               </PillButton>

@@ -37,12 +37,30 @@ export function StartProjectClient() {
   const [selections, setSelections] = useState<string[]>([]);
   const [cadence, setCadence] = useState("");
   const [details, setDetails] = useState("");
+  const [website, setWebsite] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string }>({});
   const [result, setResult] = useState<BriefResult | null>(null);
   const [copied, setCopied] = useState(false);
   const [isPending, startTransition] = useTransition();
   const uid = useId();
   const copyTimerRef = useRef(0);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
   const modeBtnRefs = useRef<Partial<Record<"project" | "role", HTMLButtonElement | null>>>({});
+
+  const isDirty = Boolean(
+    (name.trim() || email.trim() || company.trim() || headline.trim() || details.trim() || selections.length > 0 || cadence) &&
+      (!result || result.status === "error")
+  );
+
+  useEffect(() => {
+    if (!isDirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [isDirty]);
 
   useEffect(() => {
     return () => {
@@ -78,6 +96,22 @@ export function StartProjectClient() {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const nextErrors: { name?: string; email?: string } = {};
+    if (!name.trim()) nextErrors.name = "Enter your name.";
+    if (!EMAIL_RE.test(email.trim())) {
+      nextErrors.email = "Enter a valid email address (for example, jane@company.com).";
+    }
+    if (nextErrors.name || nextErrors.email) {
+      setFieldErrors(nextErrors);
+      if (nextErrors.name) {
+        nameInputRef.current?.focus();
+      } else {
+        emailInputRef.current?.focus();
+      }
+      playSound("xrayOff");
+      return;
+    }
+    setFieldErrors({});
     startTransition(async () => {
       const res = await submitBriefAction({
         name,
@@ -88,6 +122,7 @@ export function StartProjectClient() {
         selections,
         cadence,
         details,
+        website,
       });
       setResult(res);
       playSound(res.status === "error" ? "xrayOff" : "found");
@@ -110,10 +145,24 @@ export function StartProjectClient() {
   return (
     <div className="grid items-start gap-12 lg:grid-cols-12">
       {/* Left 7 columns: 3-step Brief */}
-      <form onSubmit={onSubmit} className="space-y-12 lg:col-span-7">
+      <form onSubmit={onSubmit} noValidate className="space-y-12 lg:col-span-7">
+        {/* Honeypot field for automated spam filtering */}
+        <div aria-hidden="true" className="sr-only">
+          <label htmlFor={`${uid}-website`}>Website</label>
+          <input
+            id={`${uid}-website`}
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
+
         {/* 01 About you */}
         <fieldset className="space-y-5 border-t border-[var(--line)] pt-6">
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)]">
+          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-deep)]">
             01 About you
           </legend>
 
@@ -121,6 +170,7 @@ export function StartProjectClient() {
             <label className="block space-y-2">
               <span className="font-mono text-xs text-[var(--steel)]">Your name *</span>
               <input
+                ref={nameInputRef}
                 type="text"
                 name="name"
                 required
@@ -128,16 +178,31 @@ export function StartProjectClient() {
                 autoComplete="name"
                 autoCapitalize="words"
                 enterKeyHint="next"
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? `${uid}-name-error` : undefined}
                 value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Jane Doe"
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                }}
+                placeholder="Jane Doe…"
                 className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
               />
+              {fieldErrors.name && (
+                <span
+                  id={`${uid}-name-error`}
+                  role="alert"
+                  className="block font-mono text-xs text-[var(--accent-deep)]"
+                >
+                  {fieldErrors.name}
+                </span>
+              )}
             </label>
 
             <label className="block space-y-2">
               <span className="font-mono text-xs text-[var(--steel)]">Email *</span>
               <input
+                ref={emailInputRef}
                 type="email"
                 name="email"
                 inputMode="email"
@@ -147,11 +212,25 @@ export function StartProjectClient() {
                 autoCapitalize="none"
                 spellCheck={false}
                 enterKeyHint="next"
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? `${uid}-email-error` : undefined}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="jane@company.com"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                }}
+                placeholder="jane@company.com…"
                 className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
               />
+              {fieldErrors.email && (
+                <span
+                  id={`${uid}-email-error`}
+                  role="alert"
+                  className="block font-mono text-xs text-[var(--accent-deep)]"
+                >
+                  {fieldErrors.email}
+                </span>
+              )}
             </label>
           </div>
 
@@ -165,7 +244,7 @@ export function StartProjectClient() {
               enterKeyHint="next"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="Acme Labs (optional)"
+              placeholder="Acme Labs (optional)…"
               className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
             />
           </label>
@@ -173,7 +252,7 @@ export function StartProjectClient() {
 
         {/* 02 The project / role */}
         <fieldset className="space-y-5 border-t border-[var(--line)] pt-6">
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)]">
+          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-deep)]">
             02 The project / role
           </legend>
 
@@ -251,8 +330,8 @@ export function StartProjectClient() {
               onChange={(e) => setHeadline(e.target.value)}
               placeholder={
                 inquiryMode === "role"
-                  ? "e.g. Senior Full Stack Engineer — AI Workflow Platform"
-                  : "e.g. Node-based workflow studio with streaming AI backend"
+                  ? "e.g. Senior Full Stack Engineer — AI Workflow Platform…"
+                  : "e.g. Node-based workflow studio with streaming AI backend…"
               }
               className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
             />
@@ -261,7 +340,7 @@ export function StartProjectClient() {
 
         {/* 03 The frame */}
         <fieldset className="space-y-6 border-t border-[var(--line)] pt-6">
-          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)]">
+          <legend className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent-deep)]">
             03 The frame
           </legend>
 
@@ -279,12 +358,13 @@ export function StartProjectClient() {
                     aria-pressed={checked}
                     style={{ "--d": `${idx * 45}ms` } as React.CSSProperties}
                     onClick={() => toggleSelection(choice)}
-                    className={`tab-pill chip-draw pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
+                    className={`tab-pill chip-select chip-draw pressable min-h-[40px] cursor-pointer rounded-full border px-[1.625rem] py-1.5 font-mono text-xs ${
                       checked
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                         : "border-[var(--line)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
                     }`}
                   >
+                    <span aria-hidden="true" className="chip-dot" />
                     {choice}
                   </button>
                 );
@@ -303,12 +383,13 @@ export function StartProjectClient() {
                   type="button"
                   aria-pressed={cadence === frame}
                   onClick={() => setCadence((prev) => (prev === frame ? "" : frame))}
-                  className={`tab-pill pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
+                  className={`tab-pill chip-select pressable min-h-[40px] cursor-pointer rounded-full border px-[1.625rem] py-1.5 font-mono text-xs ${
                     cadence === frame
-                      ? "border-[var(--accent-fill)] bg-[var(--accent-fill)] text-white"
+                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                       : "border-[var(--line)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
                   }`}
                 >
+                  <span aria-hidden="true" className="chip-dot" />
                   {frame}
                 </button>
               ))}
@@ -323,7 +404,7 @@ export function StartProjectClient() {
               maxLength={2000}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              placeholder="Share the technical challenge, stack, or team context."
+              placeholder="Share the technical challenge, stack, or team context…"
               className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
             />
           </label>
@@ -454,7 +535,7 @@ export function StartProjectClient() {
             {result && result.status !== "error" && (
               <div
                 aria-hidden="true"
-                className="bd-stamp pointer-events-none absolute top-14 right-5 z-20 rounded-[6px] border-2 border-[var(--accent)] bg-[var(--paper)]/90 px-3 py-1 font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent)]"
+                className="bd-stamp pointer-events-none absolute top-14 right-5 z-20 rounded-[6px] border-2 border-[var(--accent)] bg-[var(--paper)]/90 px-3 py-1 font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent-deep)]"
               >
                 {result.status === "sent" ? "SENT" : "BRIEF READY"}
               </div>
