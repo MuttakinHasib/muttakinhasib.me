@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { NoteSlug } from "@/data/notes";
 import { playSound } from "@/lib/sound";
 
@@ -37,32 +37,52 @@ WHERE item_id = ANY($1::uuid[])
 
 export function CodeSnippetBlock({ slug }: { slug: NoteSlug }) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
   const { filename, code } = SNIPPETS[slug];
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
       playSound("found");
-      window.setTimeout(() => setCopied(false), 1800);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        timerRef.current = null;
+      }, 1800);
     } catch {
       // Ignore clipboard failure
     }
   };
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[#121214] text-[#f1f1ee]">
-      <div className="flex items-center justify-between border-b border-[#f1f1ee]/15 px-4 py-2.5 font-mono text-xs">
-        <span className="text-[#ff6b6b]">{filename}</span>
+    <div className="overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)] text-[var(--ink)]">
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5 font-mono text-xs">
+        <span className="text-[var(--accent)]">{filename}</span>
         <button
           type="button"
           onClick={copyCode}
-          className="pressable rounded-full border border-[#f1f1ee]/20 px-3 py-1 text-[11px] text-[#f1f1ee] hover:border-[#ff6b6b]"
+          className="pressable inline-grid cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-[11px] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
-          {copied ? "Copied ✓" : "Copy"}
+          <span className="col-start-1 row-start-1 invisible" aria-hidden="true">
+            Copied ✓
+          </span>
+          <span className="col-start-1 row-start-1">{copied ? "Copied ✓" : "Copy"}</span>
         </button>
+        <span className="sr-only" role="status" aria-live="polite">
+          {copied ? `${filename} copied to clipboard` : ""}
+        </span>
       </div>
-      <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-[#f1f1ee]/90">
+      <pre
+        tabIndex={0}
+        className="overflow-x-auto overscroll-contain p-5 font-mono text-xs leading-relaxed text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--accent)]"
+      >
         <code>{code}</code>
       </pre>
     </div>

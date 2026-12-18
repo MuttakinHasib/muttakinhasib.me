@@ -74,7 +74,7 @@ export default function CapabilitiesPage() {
                     as="h2"
                     text={cap.title}
                     lockWidth
-                    className="display-3 text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent-deep)] md:whitespace-nowrap"
+                    className="display-3 text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent-deep)] xl:whitespace-nowrap"
                   />
                   <p className="max-w-[48ch] text-base leading-relaxed text-[var(--ink-2)]">
                     {cap.detail}

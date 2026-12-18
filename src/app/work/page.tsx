@@ -25,6 +25,7 @@ export default function WorkPage() {
               text="Work."
               entrance
               data-x="Heading"
+              data-x-font="true"
               data-note="Five flagship deep dives with interactive showcases, followed by resume-backed shipped work."
               className="display-1 text-[var(--ink)]"
             />
@@ -44,7 +45,13 @@ export default function WorkPage() {
       <section data-chapter="Other work" className="border-t border-[var(--line)] py-20 md:py-28">
         <div className="shell">
           <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="display-2 text-[var(--ink)]">Other shipped work.</h2>
+            <KineticHeading
+              as="h2"
+              text="Other shipped work."
+              data-x="Heading"
+              data-x-font="true"
+              className="display-2 text-[var(--ink)]"
+            />
             <span className="measure text-[var(--steel)]">
               7 resume-backed deliveries · no invented links
             </span>
@@ -58,7 +65,7 @@ export default function WorkPage() {
               >
                 <div className="measure text-[var(--accent)] md:col-span-1">0{idx + 1}</div>
                 <div className="label text-[var(--steel)] md:col-span-2">{item.company}</div>
-                <div className="display-4 text-[var(--ink)] md:col-span-4">{item.title}</div>
+                <h3 className="display-4 text-[var(--ink)] md:col-span-4">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-[var(--ink-2)] md:col-span-5">
                   {item.description}
                 </p>

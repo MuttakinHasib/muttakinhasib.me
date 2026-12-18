@@ -49,10 +49,13 @@ export default async function NoteDetailPage({
       <div className="shell max-w-[960px] space-y-10">
         <div className="space-y-4">
           <div className="measure flex flex-wrap items-center gap-3 text-[var(--steel)]">
-            <Link href="/notes" className="hover:text-[var(--accent)]">
-              ← Notes
+            <Link
+              href="/notes"
+              className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <span aria-hidden="true">←</span> Notes
             </Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <span className="text-[var(--accent)]">{note.cropLabel}</span>
             <span>{note.dateLabel}</span>
             <span>· {note.readTime}</span>
@@ -72,11 +75,14 @@ export default async function NoteDetailPage({
 
         {/* Key takeaways */}
         <div className="rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/60 p-6">
-          <div className="label mb-3 text-[var(--accent)]">Key takeaways</div>
+          <h2 className="label mb-3 text-[var(--accent)]">Key takeaways</h2>
           <ul className="space-y-2">
             {note.takeaways.map((point) => (
               <li key={point} className="flex gap-3 text-sm leading-relaxed text-[var(--ink)]">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                />
                 <span>{point}</span>
               </li>
             ))}
@@ -103,7 +109,7 @@ export default async function NoteDetailPage({
         {related && (
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-8">
             <div>
-              <div className="label text-[var(--steel)]">Related case study</div>
+              <h2 className="label text-[var(--steel)]">Related case study</h2>
               <div className="display-4 mt-1 text-[var(--ink)]">{related.title}</div>
             </div>
             <PillButton href={`/work/${related.slug}`} variant="primary" magnetic={false}>

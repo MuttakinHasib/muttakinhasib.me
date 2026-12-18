@@ -20,15 +20,19 @@ export interface BriefResult {
   mailtoHref?: string;
 }
 
-export async function submitBriefAction(payload: BriefPayload): Promise<BriefResult> {
-  const name = payload.name.trim();
-  const email = payload.email.trim();
-  const headline = payload.headline.trim();
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (!name || !email || !email.includes("@")) {
+export async function submitBriefAction(payload: BriefPayload): Promise<BriefResult> {
+  const name = payload.name.trim().slice(0, 100);
+  const email = payload.email.trim().slice(0, 254);
+  const company = payload.company.trim().slice(0, 120);
+  const headline = payload.headline.trim().slice(0, 140);
+  const details = payload.details.trim().slice(0, 2000);
+
+  if (!name || !EMAIL_RE.test(email)) {
     return {
       status: "error",
-      message: "Please provide your name and a valid email address.",
+      message: "Enter your name and a valid email address (for example, jane@company.com).",
     };
   }
 
@@ -38,11 +42,11 @@ export async function submitBriefAction(payload: BriefPayload): Promise<BriefRes
   const formattedSummary = [
     `Mode: ${modeLabel}`,
     `From: ${name} <${email}>`,
-    payload.company.trim() ? `Team / Company: ${payload.company.trim()}` : null,
+    company ? `Team / Company: ${company}` : null,
     headline ? `Focus: ${headline}` : null,
     payload.selections.length > 0 ? `Scope / Stack: ${payload.selections.join(", ")}` : null,
     payload.cadence ? `Frame: ${payload.cadence}` : null,
-    payload.details.trim() ? `\nDetails:\n${payload.details.trim()}` : null,
+    details ? `\nDetails:\n${details}` : null,
   ]
     .filter(Boolean)
     .join("\n");
@@ -50,7 +54,11 @@ export async function submitBriefAction(payload: BriefPayload): Promise<BriefRes
   const subject = encodeURIComponent(
     `[${modeLabel}] ${headline || name} — via portfolio brief`
   );
-  const body = encodeURIComponent(formattedSummary);
+  const mailtoBodySource =
+    formattedSummary.length > 1400
+      ? `${formattedSummary.slice(0, 1400)}\n\n[truncated — use Copy formatted brief for the full text]`
+      : formattedSummary;
+  const body = encodeURIComponent(mailtoBodySource);
   const mailtoHref = `mailto:${profile.email}?subject=${subject}&body=${body}`;
 
   const resendKey = process.env.RESEND_API_KEY?.trim();

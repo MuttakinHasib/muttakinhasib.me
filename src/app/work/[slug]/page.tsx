@@ -357,7 +357,7 @@ export default async function CaseStudyDetailPage({
               <div className="max-w-[68ch] space-y-3">
                 <p className="label text-[var(--steel)]">Inside the backend</p>
                 <h2 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
-                  Selected implementation details
+                  Multi-tenant request routing
                 </h2>
                 <p className="text-[var(--ink-2)]">
                   Every tenant resolves its own payment adapter, delivery partner, pricing schedule,
@@ -395,7 +395,11 @@ export default async function CaseStudyDetailPage({
 
         <div className="rule pt-12">
           <p className="label mb-3 text-[var(--steel)]">Problem space</p>
-          <h2 className="display-2 mb-10 text-[var(--ink)]">Challenges</h2>
+          <KineticHeading
+            as="h2"
+            text="Challenges"
+            className="display-2 mb-10 text-[var(--ink)]"
+          />
           <div className="grid gap-8 md:grid-cols-3">
             {study.challenges.map((ch) => (
               <div key={ch.title} className="rule pt-4">
@@ -410,7 +414,11 @@ export default async function CaseStudyDetailPage({
 
         <div className="rule pt-12">
           <p className="label mb-3 text-[var(--steel)]">Architecture</p>
-          <h2 className="display-2 mb-10 text-[var(--ink)]">Decisions &amp; implementation</h2>
+          <KineticHeading
+            as="h2"
+            text="Decisions & implementation"
+            className="display-2 mb-10 text-[var(--ink)]"
+          />
           <div className="grid gap-8 md:grid-cols-2">
             {study.decisions.map((dec) => (
               <div key={dec.title} className="rule pt-4">
@@ -453,22 +461,24 @@ export default async function CaseStudyDetailPage({
         </div>
       </section>
 
-      {/* 5. Next Project Full-Width Editorial Link (exact metic.studio pattern) */}
+      {/* 5. Next Case Study Full-Width Editorial Link (exact metic.studio pattern) */}
       <section data-chapter="Next" className="shell mt-24 md:mt-40">
         <Link
           href={`/work/${nextStudy.slug}`}
-          className="group rule flex items-end justify-between gap-6 pt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          className="pressable group rule flex items-end justify-between gap-6 pt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
           <div className="min-w-0">
-            <p className="measure text-[var(--steel)]">Next project</p>
-            <p className="display-2 mt-2 text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent)]">
-              {nextStudy.title}
-            </p>
+            <p className="measure text-[var(--steel)]">Next case study</p>
+            <KineticHeading
+              as="span"
+              text={nextStudy.title}
+              className="display-2 mt-2 block text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent)]"
+            />
           </div>
 
           <span
             aria-hidden="true"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--paper)] transition-transform duration-500 ease-[var(--ease-lens)] group-hover:scale-105"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--paper)] transition-transform duration-300 ease-[var(--ease-lens)] group-hover:scale-105 motion-reduce:transform-none"
           >
             <svg
               width="18"
@@ -479,7 +489,7 @@ export default async function CaseStudyDetailPage({
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="transition-transform duration-500 ease-[var(--ease-lens)] group-hover:rotate-45"
+              className="transition-transform duration-300 ease-[var(--ease-lens)] group-hover:rotate-45 motion-reduce:transform-none"
             >
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
             </svg>

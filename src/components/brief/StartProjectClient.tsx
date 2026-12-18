@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useMemo, useState, useTransition } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { submitBriefAction, type BriefResult } from "@/app/start-project/actions";
 import { PillButton } from "@/components/ui/PillButton";
 import { playSound } from "@/lib/sound";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const PROJECT_SCOPES = [
   "Node / Canvas Editor",
@@ -37,6 +39,15 @@ export function StartProjectClient() {
   const [result, setResult] = useState<BriefResult | null>(null);
   const [copied, setCopied] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const uid = useId();
+  const copyTimerRef = useRef(0);
+  const modeBtnRefs = useRef<Partial<Record<"project" | "role", HTMLButtonElement | null>>>({});
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const activeChoices = inquiryMode === "role" ? ROLE_FOCUSES : PROJECT_SCOPES;
   const activeFrames = inquiryMode === "role" ? ROLE_FRAMES : PROJECT_FRAMES;
@@ -44,7 +55,7 @@ export function StartProjectClient() {
   const progress = useMemo(() => {
     let score = 0;
     if (name.trim()) score += 20;
-    if (email.trim().includes("@")) score += 20;
+    if (EMAIL_RE.test(email.trim())) score += 20;
     if (headline.trim()) score += 20;
     if (selections.length > 0) score += 20;
     if (cadence || details.trim()) score += 20;
@@ -88,7 +99,8 @@ export function StartProjectClient() {
       await navigator.clipboard.writeText(result.formattedSummary);
       setCopied(true);
       playSound("found");
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard failure
     }
@@ -109,11 +121,16 @@ export function StartProjectClient() {
               <span className="font-mono text-xs text-[var(--steel)]">Your name *</span>
               <input
                 type="text"
+                name="name"
                 required
+                maxLength={100}
+                autoComplete="name"
+                autoCapitalize="words"
+                enterKeyHint="next"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Jane Doe"
-                className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)]/65 transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none sm:text-sm"
+                className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
               />
             </label>
 
@@ -121,11 +138,18 @@ export function StartProjectClient() {
               <span className="font-mono text-xs text-[var(--steel)]">Email *</span>
               <input
                 type="email"
+                name="email"
+                inputMode="email"
                 required
+                maxLength={254}
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="next"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@company.com"
-                className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)]/65 transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none sm:text-sm"
+                className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
               />
             </label>
           </div>
@@ -134,10 +158,14 @@ export function StartProjectClient() {
             <span className="font-mono text-xs text-[var(--steel)]">Company or team</span>
             <input
               type="text"
+              name="organization"
+              maxLength={120}
+              autoComplete="organization"
+              enterKeyHint="next"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="Acme Labs (optional)"
-              className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)]/65 transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none sm:text-sm"
+              className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
             />
           </label>
         </fieldset>
@@ -148,7 +176,19 @@ export function StartProjectClient() {
             02 The project / role
           </legend>
 
-          <div role="radiogroup" aria-label="Engagement type" className="grid gap-3 sm:grid-cols-2">
+          <div
+            role="radiogroup"
+            aria-label="Engagement type"
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                e.preventDefault();
+                const next = inquiryMode === "project" ? "role" : "project";
+                switchMode(next);
+                modeBtnRefs.current[next]?.focus();
+              }
+            }}
+            className="grid gap-3 sm:grid-cols-2"
+          >
             {(
               [
                 {
@@ -165,11 +205,15 @@ export function StartProjectClient() {
             ).map((opt) => (
               <button
                 key={opt.id}
+                ref={(el) => {
+                  modeBtnRefs.current[opt.id] = el;
+                }}
                 type="button"
                 role="radio"
                 aria-checked={inquiryMode === opt.id}
+                tabIndex={inquiryMode === opt.id ? 0 : -1}
                 onClick={() => switchMode(opt.id)}
-                className={`pressable rounded-[var(--radius-field)] border p-4 text-left ${
+                className={`pressable cursor-pointer rounded-[var(--radius-field)] border p-4 text-left ${
                   inquiryMode === opt.id
                     ? "border-[var(--accent)] bg-[var(--paper-2)]"
                     : "border-[var(--line)] bg-transparent hover:border-[var(--ink)]/35"
@@ -189,6 +233,9 @@ export function StartProjectClient() {
             </span>
             <input
               type="text"
+              name="headline"
+              maxLength={140}
+              enterKeyHint="next"
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
               placeholder={
@@ -196,7 +243,7 @@ export function StartProjectClient() {
                   ? "e.g. Senior Full Stack Engineer — AI Workflow Platform"
                   : "e.g. Node-based workflow studio with streaming AI backend"
               }
-              className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)]/65 transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none sm:text-sm"
+              className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
             />
           </label>
         </fieldset>
@@ -208,10 +255,10 @@ export function StartProjectClient() {
           </legend>
 
           <div className="space-y-2.5">
-            <div className="font-mono text-xs text-[var(--steel)]">
+            <div id={`${uid}-scope-label`} className="font-mono text-xs text-[var(--steel)]">
               {inquiryMode === "role" ? "Role & craft focus" : "Scope & capabilities"}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div role="group" aria-labelledby={`${uid}-scope-label`} className="flex flex-wrap gap-2">
               {activeChoices.map((choice, idx) => {
                 const checked = selections.includes(choice);
                 return (
@@ -221,7 +268,7 @@ export function StartProjectClient() {
                     aria-pressed={checked}
                     style={{ "--d": `${idx * 45}ms` } as React.CSSProperties}
                     onClick={() => toggleSelection(choice)}
-                    className={`chip-draw pressable min-h-[40px] rounded-full border px-3.5 py-1.5 font-mono text-xs ${
+                    className={`chip-draw pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
                       checked
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                         : "border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--ink)]/45"
@@ -235,19 +282,19 @@ export function StartProjectClient() {
           </div>
 
           <div className="space-y-2.5">
-            <div className="font-mono text-xs text-[var(--steel)]">
+            <div id={`${uid}-frame-label`} className="font-mono text-xs text-[var(--steel)]">
               {inquiryMode === "role" ? "Engagement & timezone" : "Target timeline"}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div role="group" aria-labelledby={`${uid}-frame-label`} className="flex flex-wrap gap-2">
               {activeFrames.map((frame) => (
                 <button
                   key={frame}
                   type="button"
                   aria-pressed={cadence === frame}
                   onClick={() => setCadence(frame)}
-                  className={`pressable min-h-[40px] rounded-full border px-3.5 py-1.5 font-mono text-xs ${
+                  className={`pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
                     cadence === frame
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      ? "border-[var(--accent-fill)] bg-[var(--accent-fill)] text-white"
                       : "border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--ink)]/45"
                   }`}
                 >
@@ -260,11 +307,13 @@ export function StartProjectClient() {
           <label className="block space-y-2">
             <span className="font-mono text-xs text-[var(--steel)]">Details</span>
             <textarea
+              name="details"
               rows={4}
+              maxLength={2000}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="Share the technical challenge, stack, or team context."
-              className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)]/65 transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none sm:text-sm"
+              className="w-full rounded-[var(--radius-field)] border border-[var(--line)] bg-[var(--paper-2)]/55 px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--steel)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 [@media(pointer:fine)]:sm:text-sm"
             />
           </label>
         </fieldset>
@@ -277,20 +326,27 @@ export function StartProjectClient() {
             variant="primary"
             data-loupe-target="brief"
           >
-            {isPending ? "Preparing brief…" : "Send the brief"}
+            <span className="inline-grid">
+              <span className={`col-start-1 row-start-1 ${isPending ? "opacity-0" : "opacity-100"}`}>
+                Send the brief
+              </span>
+              <span className={`col-start-1 row-start-1 ${isPending ? "opacity-100" : "opacity-0"}`}>
+                Preparing brief…
+              </span>
+            </span>
           </PillButton>
           <span className="measure text-[var(--steel)]">
-            Tip: hold the loupe over the send button.
+            Responds within one business day (Dhaka GMT+6).
           </span>
         </div>
 
         {/* Submission result / graceful fallback */}
         {result && (
           <div
-            role="status"
+            role={result.status === "error" ? "alert" : "status"}
             className="space-y-4 rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)] p-6"
           >
-            <div className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent)]">
+            <div className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent-deep)]">
               {result.status === "sent"
                 ? "Delivered"
                 : result.status === "error"
@@ -300,27 +356,43 @@ export function StartProjectClient() {
             <p className="text-sm leading-relaxed text-[var(--ink)]">{result.message}</p>
 
             {result.formattedSummary && (
-              <pre className="overflow-x-auto rounded-[8px] border border-[var(--line)] bg-[var(--paper)] p-4 font-mono text-xs text-[var(--ink-2)]">
+              <pre
+                tabIndex={0}
+                aria-label="Formatted brief preview"
+                className="overflow-x-auto overscroll-contain whitespace-pre-wrap break-words rounded-[8px] border border-[var(--line)] bg-[var(--paper)] p-4 font-mono text-xs text-[var(--ink-2)]"
+              >
                 {result.formattedSummary}
               </pre>
             )}
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {result.mailtoHref && (
-                <a
+                <PillButton
                   href={result.mailtoHref}
-                  className="pressable inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--accent)] px-5 font-mono text-xs text-white"
+                  external
+                  variant="primary"
+                  magnetic={false}
                 >
-                  Open in mail app ↗
-                </a>
+                  Open in mail app
+                </PillButton>
               )}
               {result.formattedSummary && (
                 <button
                   type="button"
                   onClick={copyFormatted}
-                  className="pressable inline-flex min-h-[44px] items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-5 font-mono text-xs text-[var(--ink)]"
+                  className="pressable inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-5 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
-                  {copied ? "Copied brief ✓" : "Copy formatted brief"}
+                  <span role="status" className="sr-only">
+                    {copied ? "Formatted brief copied" : ""}
+                  </span>
+                  <span className="inline-grid" aria-hidden="true">
+                    <span className={`col-start-1 row-start-1 ${copied ? "opacity-0" : "opacity-100"}`}>
+                      Copy formatted brief
+                    </span>
+                    <span className={`col-start-1 row-start-1 ${copied ? "opacity-100" : "opacity-0"}`}>
+                      Copied brief ✓
+                    </span>
+                  </span>
                 </button>
               )}
             </div>
@@ -330,15 +402,15 @@ export function StartProjectClient() {
 
       {/* Right 5 columns: Sticky "The draft / Draws along while you write." */}
       <aside className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:col-span-5">
-        <div className="rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/70 p-5 md:p-6">
+        <div className="rounded-[20px] border border-[var(--line)] bg-[var(--paper-2)]/70 p-5 md:p-6">
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <div>
-              <div className="font-display text-lg font-semibold text-[var(--ink)]">The draft</div>
+              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">The draft</h2>
               <div className="font-mono text-xs text-[var(--steel)]">
                 Draws along while you write.
               </div>
             </div>
-            <div className="font-mono text-xs font-medium text-[var(--accent)]">
+            <div className="font-mono text-xs font-medium text-[var(--accent-deep)]">
               Draft {String(progress).padStart(3, "0")}%
             </div>
           </div>
@@ -354,7 +426,7 @@ export function StartProjectClient() {
               </div>
             )}
             <div className="flex items-center justify-between border-b border-[var(--line)] px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2 w-2 rounded-full bg-[var(--line)]" />
                 <span className="h-2 w-2 rounded-full bg-[var(--line)]" />
                 <span className="h-2 w-2 rounded-full bg-[var(--line)]" />
@@ -362,18 +434,18 @@ export function StartProjectClient() {
               <span className="font-mono text-[10px] text-[var(--steel)]">
                 {inquiryMode === "role" ? "role-brief.md" : "project-brief.md"}
               </span>
-              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent)]" />
             </div>
 
             <div className="space-y-5 p-5">
               {/* Mode badge + headline */}
               <div className="space-y-2 border-b border-[var(--line)] pb-4">
-                <span className="inline-block rounded-full border border-[var(--accent)]/40 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[var(--accent)]">
+                <span className="inline-block rounded-full border border-[var(--accent)]/40 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[var(--accent-deep)]">
                   {inquiryMode === "role" ? "Remote Role" : "Product Build"}
                 </span>
-                <div className="font-display text-xl font-semibold text-[var(--ink)]">
+                <div className="min-w-0 font-display text-xl font-semibold [overflow-wrap:anywhere] text-[var(--ink)]">
                   {headline.trim() || (
-                    <span className="text-[var(--steel)]/55">Waiting for your focus…</span>
+                    <span className="text-[var(--steel)]">Waiting for your focus…</span>
                   )}
                 </div>
               </div>
@@ -383,44 +455,49 @@ export function StartProjectClient() {
                 <div className="font-mono text-[10px] uppercase text-[var(--steel)]">
                   Selected scope
                 </div>
-                {selections.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5">
-                    {selections.map((s) => (
-                      <span
-                        key={s}
-                        className="rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--ink)]"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="h-6 w-2/3 rounded border border-dashed border-[var(--line)]" />
-                )}
+                <div className="min-h-[28px]">
+                  {selections.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {selections.map((s) => (
+                        <span
+                          key={s}
+                          className="rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--ink)]"
+                        >
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="h-6 w-2/3 rounded border border-dashed border-[var(--line)]" />
+                  )}
+                </div>
               </div>
 
               {/* Timeline / Frame */}
               <div className="space-y-2">
                 <div className="font-mono text-[10px] uppercase text-[var(--steel)]">Frame</div>
                 <div className="rounded-[6px] border border-[var(--line)] bg-[var(--paper-2)]/50 px-3 py-2 font-mono text-xs text-[var(--ink)]">
-                  {cadence || <span className="text-[var(--steel)]/55">Select cadence…</span>}
+                  {cadence || <span className="text-[var(--steel)]">Select cadence…</span>}
                 </div>
               </div>
 
-              {/* Details preview */}
-              {details.trim() && (
-                <div className="space-y-1.5 border-t border-[var(--line)] pt-3">
-                  <div className="font-mono text-[10px] uppercase text-[var(--steel)]">Notes</div>
-                  <p className="line-clamp-3 text-xs leading-relaxed text-[var(--ink-2)]">
-                    {details}
-                  </p>
-                </div>
-              )}
+              {/* Details preview (always mounted to prevent vertical shift while typing) */}
+              <div className="space-y-1.5 border-t border-[var(--line)] pt-3">
+                <div className="font-mono text-[10px] uppercase text-[var(--steel)]">Notes</div>
+                <p className="line-clamp-3 min-h-[1.25rem] text-xs leading-relaxed [overflow-wrap:anywhere] text-[var(--ink-2)]">
+                  {details.trim() || <span className="text-[var(--steel)]">No notes yet…</span>}
+                </p>
+              </div>
 
               {/* Sender signature */}
-              <div className="flex items-center justify-between border-t border-[var(--line)] pt-3 font-mono text-[11px]">
-                <span className="text-[var(--ink)]">{name.trim() || "Anonymous"}</span>
-                <span className="text-[var(--steel)]">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--line)] pt-3 font-mono text-[11px]">
+                <span className="min-w-0 truncate text-[var(--ink)]" title={name.trim() || undefined}>
+                  {name.trim() || "Anonymous"}
+                </span>
+                <span
+                  className="min-w-0 truncate text-[var(--steel)]"
+                  title={company.trim() || email.trim() || undefined}
+                >
                   {company.trim() || email.trim() || "No address yet"}
                 </span>
               </div>

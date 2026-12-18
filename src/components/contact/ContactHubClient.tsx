@@ -57,9 +57,13 @@ export function ContactHubClient() {
                     ? "noopener noreferrer"
                     : undefined
                 }
-                className="nav-item pressable font-display text-xl font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                className="link pressable min-h-11 max-w-full font-display text-base font-medium break-all text-[var(--ink)] hover:text-[var(--accent-deep)] sm:text-xl sm:break-normal"
               >
-                {item.value} ↗
+                <span>{item.value}</span>
+                <span aria-hidden="true">↗</span>
+                {(item.href.startsWith("http") || item.href.endsWith(".pdf")) && (
+                  <span className="sr-only"> (opens in new tab)</span>
+                )}
               </a>
             </div>
           ))}
@@ -69,7 +73,7 @@ export function ContactHubClient() {
           <button
             type="button"
             onClick={copyEmail}
-            className="pressable inline-flex min-h-[52px] items-center rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-5 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45"
+            className="pressable inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-5 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <span role="status" className="sr-only">
               {copied ? "Email address copied" : ""}
@@ -87,7 +91,7 @@ export function ContactHubClient() {
                   copied ? "opacity-100" : "opacity-0"
                 }`}
               >
-                Copied muttakinislamhasib@gmail.com ✓
+                Email copied ✓
               </span>
             </span>
           </button>
@@ -99,10 +103,10 @@ export function ContactHubClient() {
       </div>
 
       {/* Metic-style "A project in mind?" sketch + Dhaka telemetry card */}
-      <aside className="flex flex-col justify-between gap-6 rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/70 p-6 lg:col-span-5">
+      <aside className="flex flex-col justify-between gap-6 rounded-[20px] border border-[var(--line)] bg-[var(--paper-2)]/70 p-6 lg:col-span-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+          <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-deep)]">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
             <span>{profile.availability}</span>
           </div>
           <span className="measure text-[var(--steel)]">{dhakaTime}</span>
@@ -132,7 +136,7 @@ export function ContactHubClient() {
         </svg>
 
         <div className="space-y-2 border-t border-[var(--line)] pt-4">
-          <div className="display-4 text-[var(--ink)]">A project or role in mind?</div>
+          <h2 className="display-4 text-[var(--ink)]">A project or role in mind?</h2>
           <p className="text-sm leading-relaxed text-[var(--ink-2)]">
             Experienced collaborating async and overlapping hours with teams across San Francisco,
             Singapore, Paris, and Hanoi from {profile.location} ({profile.timezone}).

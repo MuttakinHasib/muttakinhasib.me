@@ -5,8 +5,10 @@ import { caseStudies } from "@/data/case-studies";
 import { CaseStudyShowcase } from "@/components/showcases/CaseStudyShowcase";
 import { MeasureFrame } from "@/components/motion/MeasureFrame";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { KineticHeading } from "@/components/motion/KineticHeading";
 import { PillButton } from "@/components/ui/PillButton";
 import { BrowserBar } from "@/components/ui/BrowserBar";
+import { cn } from "@/lib/cn";
 
 export function WorkReelList() {
   return (
@@ -23,11 +25,19 @@ export function WorkReelList() {
             {/* 7-col browser-framed interactive reel */}
             <div
               data-loupe-target={idx === 0 ? "reel" : undefined}
-              className={`min-w-0 md:col-span-7 ${reversed ? "md:order-2" : "md:order-1"}`}
+              className={cn("min-w-0 md:col-span-7", {
+                "md:order-2": reversed,
+                "md:order-1": !reversed,
+              })}
             >
               <MeasureFrame>
-                <div className="cx-body-clip overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]">
-                  <BrowserBar label={`${study.company.toLowerCase()}.com/${study.slug}`} />
+                <div
+                  data-x="Case study"
+                  className="cx-body-clip overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)] transition-colors duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/25"
+                >
+                  <BrowserBar
+                    label={`${study.company.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com/${study.slug}`}
+                  />
                   <div className="frame-bleed">
                     <CaseStudyShowcase slug={study.slug} mode="compact" />
                   </div>
@@ -37,9 +47,10 @@ export function WorkReelList() {
 
             {/* 5-col metadata column with ghost index */}
             <div
-              className={`relative min-w-0 space-y-5 md:col-span-5 ${
-                reversed ? "md:order-1" : "md:order-2"
-              }`}
+              className={cn("relative min-w-0 space-y-5 md:col-span-5", {
+                "md:order-1": reversed,
+                "md:order-2": !reversed,
+              })}
             >
               <span
                 aria-hidden="true"
@@ -52,7 +63,13 @@ export function WorkReelList() {
                 <div className="measure text-[var(--accent)]">
                   {study.company} · {study.period}
                 </div>
-                <h2 className="display-3 text-[var(--ink)]">{study.title}</h2>
+                <KineticHeading
+                  as="h2"
+                  text={study.title}
+                  data-x="Heading"
+                  data-x-font="true"
+                  className="display-3 text-[var(--ink)]"
+                />
                 <p className="text-base leading-relaxed text-[var(--ink-2)]">{study.summary}</p>
               </div>
 
@@ -68,7 +85,12 @@ export function WorkReelList() {
               </div>
 
               <div className="pt-2">
-                <PillButton href={`/work/${study.slug}`} variant="secondary" magnetic={false}>
+                <PillButton
+                  href={`/work/${study.slug}`}
+                  variant="secondary"
+                  magnetic={false}
+                  data-x="Button"
+                >
                   See the case study
                 </PillButton>
               </div>

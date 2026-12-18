@@ -113,7 +113,11 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
           <div className="space-y-8 lg:col-span-7">
             <div>
               <div className="label mb-3 text-[var(--steel)]">What gets built</div>
-              <h2 className="display-2 text-[var(--ink)]">Production scope.</h2>
+              <KineticHeading
+                as="h2"
+                text="Production scope."
+                className="display-2 text-[var(--ink)]"
+              />
             </div>
 
             <ol className="grid gap-8 sm:grid-cols-2">
@@ -165,7 +169,11 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
           <div className="shell space-y-10">
             <div>
               <div className="label mb-3 text-[var(--steel)]">Shipped proof</div>
-              <h2 className="display-2 text-[var(--ink)]">Where this ran in production.</h2>
+              <KineticHeading
+                as="h2"
+                text="Where this ran in production."
+                className="display-2 text-[var(--ink)]"
+              />
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -174,7 +182,7 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
                   key={study.slug}
                   href={`/work/${study.slug}`}
                   data-x={study.shortTitle}
-                  className="group flex flex-col justify-between gap-6 rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/45 p-6 transition-colors hover:border-[var(--ink)]/30 hover:bg-[var(--paper-2)]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="pressable group flex flex-col justify-between gap-6 rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/45 p-6 transition-colors hover:border-[var(--ink)]/30 hover:bg-[var(--paper-2)]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   <div className="space-y-2.5">
                     <div className="measure text-[var(--steel)]">
@@ -187,8 +195,8 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
                       {study.summary}
                     </p>
                   </div>
-                  <span className="measure text-[var(--ink)] group-hover:text-[var(--accent-deep)]">
-                    Read case study →
+                  <span className="measure text-[var(--ink)] transition-colors group-hover:text-[var(--accent-deep)]">
+                    Read case study <span aria-hidden="true">→</span>
                   </span>
                 </Link>
               ))}
@@ -205,20 +213,24 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
         <div className="shell flex flex-wrap items-center justify-between gap-6">
           <Link
             href={`/capabilities/${prevCap.slug}`}
-            className="group space-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            className="pressable group space-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
-            <div className="measure text-[var(--steel)]">← Previous ({prevCap.index})</div>
-            <div className="display-4 text-[var(--ink)] group-hover:text-[var(--accent-deep)]">
+            <div className="measure text-[var(--steel)]">
+              <span aria-hidden="true">←</span> Previous ({prevCap.index})
+            </div>
+            <div className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent-deep)]">
               {prevCap.title}
             </div>
           </Link>
 
           <Link
             href={`/capabilities/${nextCap.slug}`}
-            className="group space-y-1 text-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            className="pressable group space-y-1 text-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
-            <div className="measure text-[var(--steel)]">Next ({nextCap.index}) →</div>
-            <div className="display-4 text-[var(--ink)] group-hover:text-[var(--accent-deep)]">
+            <div className="measure text-[var(--steel)]">
+              Next ({nextCap.index}) <span aria-hidden="true">→</span>
+            </div>
+            <div className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent-deep)]">
               {nextCap.title}
             </div>
           </Link>

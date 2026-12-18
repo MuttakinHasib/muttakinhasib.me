@@ -53,39 +53,48 @@ export function NotesIndexClient() {
         <div className="shell">
           <div className="mb-8 flex items-center justify-between">
             <span className="label text-[var(--steel)]">Index</span>
-            <span className="measure text-[var(--steel)]">03 articles</span>
+            <span className="measure tabular-nums text-[var(--steel)]">
+              {String(notes.length).padStart(2, "0")} {notes.length === 1 ? "note" : "notes"}
+            </span>
           </div>
 
-          <div
-            ref={listRef}
-            onPointerLeave={() => setHoveredSlug(null)}
-            className="relative divide-y divide-[var(--line)] border-y border-[var(--line)] pl-5 md:pl-8"
-          >
-            {/* Vertical red guide rule */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-[var(--accent)]"
-            />
+          {notes.length === 0 ? (
+            <p className="border-y border-[var(--line)] py-10 text-sm text-[var(--ink-2)]">
+              No notes published yet.
+            </p>
+          ) : (
+            <div
+              ref={listRef}
+              onPointerLeave={() => setHoveredSlug(null)}
+              className="relative divide-y divide-[var(--line)] border-y border-[var(--line)] pl-5 md:pl-8"
+            >
+              {/* Vertical red guide rule */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-[var(--accent)]"
+              />
 
-            {notes.map((note) => (
-              <Link
-                key={note.slug}
-                href={`/notes/${note.slug}`}
-                onMouseEnter={() => setHoveredSlug(note.slug)}
-                onFocus={() => setHoveredSlug(note.slug)}
-                className="group pressable grid items-baseline gap-3 py-6 md:grid-cols-12"
-              >
-                <span className="measure text-[var(--accent)] md:col-span-2">{note.index}</span>
-                <span className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] md:col-span-6">
-                  {note.title}
-                </span>
-                <span className="measure text-[var(--steel)] md:col-span-2">{note.category}</span>
-                <span className="measure text-right text-[var(--steel)] md:col-span-2">
-                  {note.readTime} ↗
-                </span>
-              </Link>
-            ))}
-          </div>
+              {notes.map((note) => (
+                <Link
+                  key={note.slug}
+                  href={`/notes/${note.slug}`}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") setHoveredSlug(note.slug);
+                  }}
+                  className="group pressable grid items-baseline gap-3 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:grid-cols-12"
+                >
+                  <span className="measure text-[var(--accent)] md:col-span-2">{note.index}</span>
+                  <span className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] md:col-span-6">
+                    {note.title}
+                  </span>
+                  <span className="measure text-[var(--steel)] md:col-span-2">{note.category}</span>
+                  <span className="measure text-right text-[var(--steel)] md:col-span-2">
+                    {note.readTime} <span aria-hidden="true">↗</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Floating circular 200x200 .journal-preview */}
@@ -108,14 +117,14 @@ export function NotesIndexClient() {
               <li key={note.slug} className="group">
                 <ScrollReveal assemble delayMs={idx * 90}>
                   <MeasureFrame>
-                    <Link href={`/notes/${note.slug}`} className="block">
+                    <div className="block">
                       <div className="relative aspect-[4/3] overflow-visible rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper)]">
                         <span aria-hidden="true" className="cx-v pointer-events-none absolute -top-5 left-0 h-5 w-[1px] bg-[var(--accent)]" />
-                        <span aria-hidden="true" className="cx-h pointer-events-none absolute top-0 -left-5 h-[1px] w-5 bg-[var(--accent)]" />
+                        <span aria-hidden="true" className="cx-h pointer-events-none absolute top-0 -left-3 h-[1px] w-3 bg-[var(--accent)] sm:-left-5 sm:w-5" />
                         <span aria-hidden="true" className="cx-v pointer-events-none absolute -top-5 right-0 h-5 w-[1px] bg-[var(--accent)]" />
-                        <span aria-hidden="true" className="cx-h pointer-events-none absolute top-0 -right-5 h-[1px] w-5 bg-[var(--accent)]" />
+                        <span aria-hidden="true" className="cx-h pointer-events-none absolute top-0 -right-3 h-[1px] w-3 bg-[var(--accent)] sm:-right-5 sm:w-5" />
                         <span aria-hidden="true" className="cx-v pointer-events-none absolute right-0 -bottom-5 h-5 w-[1px] bg-[var(--accent)]" />
-                        <span aria-hidden="true" className="cx-h pointer-events-none absolute -right-5 bottom-0 h-[1px] w-5 bg-[var(--accent)]" />
+                        <span aria-hidden="true" className="cx-h pointer-events-none absolute -right-3 bottom-0 h-[1px] w-3 bg-[var(--accent)] sm:-right-5 sm:w-5" />
 
                         <span className="cx-label measure absolute -top-5 right-0 text-[10px] text-[var(--steel)]">
                           {note.cropLabel}
@@ -130,7 +139,10 @@ export function NotesIndexClient() {
                         </div>
                       </div>
 
-                      <div className="cx-rise mt-4 space-y-2">
+                      <Link
+                        href={`/notes/${note.slug}`}
+                        className="cx-rise pressable mt-4 block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                      >
                         <div className="measure flex items-center gap-3 text-[var(--steel)]">
                           <span className="text-[var(--accent)]">{note.category}</span>
                           <span>{note.dateLabel}</span>
@@ -140,8 +152,8 @@ export function NotesIndexClient() {
                           {note.title}
                         </h2>
                         <p className="text-sm leading-relaxed text-[var(--ink-2)]">{note.summary}</p>
-                      </div>
-                    </Link>
+                      </Link>
+                    </div>
                   </MeasureFrame>
                 </ScrollReveal>
               </li>
