@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #121214; }
+    .fg { fill: #f4f4f2; }
+    .dot { fill: #ff3e3e; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f4f4f2; }
+      .fg { fill: #121214; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7" />
+  <path
+    class="fg"
+    d="M7 6H10.2V13.1C11.05 11.8 12.5 11.1 14.2 11.1C17.2 11.1 19.2 12.95 19.2 16.2V24H16V16.6C16 14.85 14.95 13.95 13.35 13.95C11.6 13.95 10.2 15.1 10.2 17.05V24H7Z"
+  />
+  <circle class="dot" cx="23.5" cy="22" r="2.15" />
+</svg>
