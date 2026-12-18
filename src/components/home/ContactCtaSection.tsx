@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { profile } from "@/data/profile";
 import { PillButton } from "@/components/ui/PillButton";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { KineticHeading } from "@/components/motion/KineticHeading";
 import { playSound } from "@/lib/sound";
 
 export function ContactCtaSection() {
@@ -36,13 +37,13 @@ export function ContactCtaSection() {
             <div className="label text-[var(--paper)]/65">
               {profile.location} · {profile.timezone}
             </div>
-            <h2
+            <KineticHeading
+              as="h2"
+              text="Tell me about your project."
               data-x="Prompt"
               data-x-font="true"
               className="display-2 max-w-[13ch] text-balance text-[var(--paper)]"
-            >
-              Tell me about your project.
-            </h2>
+            />
             <p className="max-w-[46ch] text-base leading-relaxed text-pretty text-[var(--paper)]/75 md:text-[1.0625rem]">
               Open to remote senior full-stack roles and select product builds, where interactive
               craft and backend architecture have to work together.
@@ -57,7 +58,7 @@ export function ContactCtaSection() {
                 type="button"
                 onClick={copyEmail}
                 data-x="Button"
-                className="nav-item pressable inline-flex min-h-[52px] items-center gap-2 rounded-full border border-[var(--paper)]/20 px-5 font-mono text-xs text-[var(--paper)]/85 hover:border-[var(--paper)]/50"
+                className="nav-item pressable inline-flex min-h-[52px] cursor-pointer items-center gap-2 rounded-full border border-[var(--paper)]/20 px-5 font-mono text-xs text-[var(--paper)]/85 hover:border-[var(--paper)]/50 hover:bg-[var(--paper)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 {/* Both labels share one grid cell so the button keeps the wider width. */}
                 <span className="inline-grid">

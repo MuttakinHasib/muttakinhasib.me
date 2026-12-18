@@ -80,8 +80,13 @@ export function StanceSection() {
               key={item.index}
               data-x={`Principle ${item.index}`}
               data-note={item.title}
+              className="group"
             >
-              <ScrollReveal variant="up" delayIndex={idx} className="rule pt-5">
+              <ScrollReveal
+                variant="up"
+                delayIndex={idx}
+                className="rule pt-5 transition-colors duration-200 group-hover:border-[var(--accent)]"
+              >
                 <div className="measure text-[var(--accent)]">{item.index}</div>
                 <h3
                   data-x="Heading"

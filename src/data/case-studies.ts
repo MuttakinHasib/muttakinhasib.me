@@ -99,8 +99,8 @@ export const caseStudies: CaseStudy[] = [
       "Worked across workflows running on a GPU-powered canvas capable of 10k heavy nodes at 120fps, shipping starter presets, zoom-scaled toolbars, and node-level rendering optimizations.",
       "Architected and launched App Builder for ImagineArt Workflows: in-editor test runs, starter presets, and a guided publish flow.",
       "Built Intelligently Build App from any canvas or section selection: a graph planner walks wired edges and wireless bindings to infer entry inputs and terminal outputs, previewing them live on hover.",
-      "Improved canvas rendering by about 20% via zoom-aware LOD (Full >= 75%, Simple 40–75%, Minimal < 40%) and 6 resolution asset variations across image, video, and import nodes.",
-      "Built group connections: drag a whole section or multi-selection onto a node to validate handle types, skip incompatible ports, and auto-expand multi-instance slots up to the node's limit.",
+      "Improved canvas rendering by about 20% via zoom-aware LOD (Full ≥ 75%, Simple 40–75%, Minimal < 40%) and 6 resolution asset variations across image, video, and import nodes.",
+      "Built group connections: drag a whole section or multi-selection onto a node to validate handle types, skip incompatible ports, and auto-expand multi-instance slots up to the node’s limit.",
       "Engineered reusable canvas components: a config-driven action toolbar used by 45 node types, a resize system used by 30, and a floating results carousel with inertial panning used by 29.",
     ],
     challenges: [
@@ -721,7 +721,7 @@ export const otherShippedWork: OtherShippedWorkItem[] = [
   {
     company: "SoftTribe",
     title: "React Flow client projects",
-    description: "Led delivery of 10+ client projects built on node-based interfaces, most centred on AI integrations.",
+    description: "Led delivery of 10+ client projects built on node-based interfaces, most centered on AI integrations.",
   },
 ];
 

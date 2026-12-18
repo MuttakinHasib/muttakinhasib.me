@@ -8,6 +8,7 @@ import { caseStudies } from "@/data/case-studies";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { CaseStudyShowcase } from "@/components/showcases/CaseStudyShowcase";
 import { MeasureFrame } from "@/components/motion/MeasureFrame";
+import { KineticHeading } from "@/components/motion/KineticHeading";
 import { PillButton } from "@/components/ui/PillButton";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -77,13 +78,13 @@ export function SelectedWorkSection({
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="label mb-3 text-[var(--steel)]">Work</div>
-            <h2
+            <KineticHeading
+              as="h2"
+              text="Selected work."
               data-x="Heading"
               data-x-font="true"
               className="display-2 text-[var(--ink)]"
-            >
-              Selected work.
-            </h2>
+            />
           </div>
 
           <Link
@@ -112,14 +113,11 @@ export function SelectedWorkSection({
               }}
               className="sticky"
             >
-              <div
-                data-stack-surface=""
-                className="relative origin-top will-change-transform"
-              >
+              <div data-stack-surface="" className="relative origin-top">
                 <MeasureFrame>
                   <article
-                    data-x="Project"
-                    className="relative grid gap-6 overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)] p-5 shadow-[0_-1px_0_rgba(17,17,17,0.04),0_20px_50px_-28px_rgba(17,17,17,0.22)] md:h-[496px] md:grid-cols-12 md:items-stretch md:p-8"
+                    data-x="Case study"
+                    className="relative grid gap-6 overflow-hidden rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)] p-5 shadow-[0_-1px_0_rgba(17,17,17,0.04),0_20px_50px_-28px_rgba(17,17,17,0.22)] transition-colors duration-200 hover:border-[var(--ink)]/25 md:h-[496px] md:grid-cols-12 md:items-stretch md:p-8"
                   >
                     {/* Left 5 columns: metadata + punchy summary + CTA */}
                     <div className="flex min-w-0 flex-col justify-between gap-6 md:col-span-5">
@@ -127,13 +125,13 @@ export function SelectedWorkSection({
                         <div className="measure text-[var(--steel)]">
                           {study.company} · {study.period}
                         </div>
-                        <h3
+                        <KineticHeading
+                          as="h3"
+                          text={study.title}
                           data-x="Heading"
                           data-x-font="true"
                           className="display-3 text-[var(--ink)]"
-                        >
-                          {study.title}
-                        </h3>
+                        />
                         <p className="text-sm leading-relaxed text-[var(--ink-2)]">
                           {study.summary}
                         </p>

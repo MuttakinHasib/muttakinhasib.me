@@ -80,23 +80,37 @@ export function BuildVariantVisual() {
 
         {/* Node 2: Backend / NestJS + SSE */}
         <g transform="translate(152, 26)">
-          <rect width="122" height="52" rx="6" fill="#121214" stroke="#2a2a30" strokeWidth="1" />
-          <circle cx="0" cy="26" r="3" fill="#f4f4f2" stroke="#ff3e3e" strokeWidth="1.2" />
-          <circle cx="60" cy="52" r="3" fill="#ff3e3e" />
-          <text x="10" y="18" fill="#ff6b6b" fontSize="6.8" fontFamily="var(--font-mono)">
+          <rect
+            width="122"
+            height="52"
+            rx="6"
+            fill="var(--ink)"
+            stroke="var(--line)"
+            strokeWidth="1"
+          />
+          <circle cx="0" cy="26" r="3" fill="var(--paper)" stroke="var(--accent)" strokeWidth="1.2" />
+          <circle cx="60" cy="52" r="3" fill="var(--accent)" />
+          <text x="10" y="18" fill="var(--accent)" fontSize="6.8" fontFamily="var(--font-mono)">
             02 BACKEND · API
           </text>
           <text
             x="10"
             y="34"
-            fill="#f4f4f2"
+            fill="var(--paper)"
             fontSize="10"
             fontWeight="600"
             fontFamily="var(--font-sans)"
           >
             NestJS · SSE · BullMQ
           </text>
-          <text x="10" y="45" fill="#9c9ca6" fontSize="6.5" fontFamily="var(--font-mono)">
+          <text
+            x="10"
+            y="45"
+            fill="var(--paper)"
+            fillOpacity="0.68"
+            fontSize="6.5"
+            fontFamily="var(--font-mono)"
+          >
             HMAC · TypeORM
           </text>
         </g>
@@ -136,15 +150,29 @@ export function BuildVariantVisual() {
 
         {/* Node 4: Cloud / K8s Delivery */}
         <g transform="translate(162, 144)">
-          <rect width="112" height="46" rx="6" fill="#121214" stroke="#2a2a30" strokeWidth="1" />
-          <circle cx="0" cy="22" r="3" fill="#ff3e3e" />
-          <text x="9" y="17" fill="#c8c8ce" fontSize="6.8" fontFamily="var(--font-mono)">
+          <rect
+            width="112"
+            height="46"
+            rx="6"
+            fill="var(--ink)"
+            stroke="var(--line)"
+            strokeWidth="1"
+          />
+          <circle cx="0" cy="22" r="3" fill="var(--accent)" />
+          <text
+            x="9"
+            y="17"
+            fill="var(--paper)"
+            fillOpacity="0.72"
+            fontSize="6.8"
+            fontFamily="var(--font-mono)"
+          >
             04 CLOUD · K8S
           </text>
           <text
             x="9"
             y="33"
-            fill="#f4f4f2"
+            fill="var(--paper)"
             fontSize="9.8"
             fontWeight="600"
             fontFamily="var(--font-sans)"

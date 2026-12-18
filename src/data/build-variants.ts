@@ -49,7 +49,7 @@ export interface BuildSpec {
 export const BUILD_SPEC: BuildSpec = {
   subtitle: "From a node to production.",
   ariaLabel: "From a node to production.",
-  logoText: "muttakin",
+  logoText: "hasib",
   navItems: ["Canvas", "API", "Cloud"],
   headingLines: ["Ship the", "whole system."],
   typoSpec: "Bricolage Grotesque · 120 fps",
@@ -62,9 +62,9 @@ export const BUILD_SPEC: BuildSpec = {
   urlText: "app.muttakin.com",
   chips: ["120 fps", "7 K8s svcs", "AA"],
   swatches: [
-    { label: "Frontend", sub: "120fps UI", fill: "#121214" },
-    { label: "Backend", sub: "NestJS · PG", fill: "#f4f4f2", stroke: "var(--line)" },
-    { label: "Cloud", sub: "K8s · Helm", fill: "#ff3e3e" },
+    { label: "Frontend", sub: "120fps UI", fill: "var(--ink)" },
+    { label: "Backend", sub: "NestJS · PG", fill: "var(--paper-2)", stroke: "var(--line)" },
+    { label: "Cloud", sub: "K8s · Helm", fill: "var(--accent)" },
   ],
   codeFilename: "PIPELINE.TS",
   codeLines: [
@@ -125,7 +125,7 @@ export const BUILD_SPEC: BuildSpec = {
         { text: "  return ", tone: "dim" },
         { text: "<Button", tone: "tag" },
         { text: " href=", tone: "attr" },
-        { text: '"/contact"', tone: "str" },
+        { text: '"/start-project"', tone: "str" },
         { text: " />;", tone: "tag" },
       ],
     },
@@ -165,7 +165,7 @@ export const BUILD_SPEC: BuildSpec = {
     },
     {
       title: "Your turn.",
-      body: "Everything you just saw lives behind this one button. Press it, and let's build yours.",
+      body: "Everything you just saw lives behind this one button. Press it, and let’s build yours.",
     },
   ],
 };

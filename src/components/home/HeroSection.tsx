@@ -94,7 +94,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       data-chapter="Intro"
-      className="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-[calc(var(--nav-h)+1.25rem)] pb-10 md:pb-12"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-[calc(var(--nav-h)+1.25rem)] pb-10 md:pb-12"
     >
       {/* Full-bleed architectural blueprint grid */}
       <div
@@ -124,7 +124,7 @@ export function HeroSection() {
         </div>
 
         <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--steel)]">
-          <span>DHAKA · {dhakaTime} GMT+6</span>
+          <span className="tabular-nums">DHAKA · {dhakaTime} GMT+6</span>
           <span className="hidden sm:inline" aria-hidden="true">
             ·
           </span>
@@ -159,7 +159,7 @@ export function HeroSection() {
                 <WordRoll
                   words={HERO_ROLL_WORDS}
                   onIndexChange={setRollIndex}
-                  className="hero-display block leading-[1.06] text-[var(--ink)]/55"
+                  className="hero-display block leading-[1.06] text-[var(--ink-2)]"
                 />
               </h1>
             </div>
@@ -200,7 +200,8 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="link pressable ms-1 min-h-[44px] px-1 font-mono text-xs text-[var(--steel)] underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--ink)] hover:decoration-[var(--accent)]"
               >
-                Resume PDF ↗
+                Resume PDF <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in new tab)</span>
               </Link>
             </div>
           </div>
@@ -223,8 +224,11 @@ export function HeroSection() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-[var(--line)] pt-5">
           <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 sm:gap-x-10">
             {HERO_METRICS.map((item) => (
-              <div key={item.label} className="space-y-0.5">
-                <dt className="font-mono text-[10.5px] tracking-wide text-[var(--steel)] uppercase">
+              <div
+                key={item.label}
+                className="group space-y-0.5 transition-colors duration-200"
+              >
+                <dt className="font-mono text-[10.5px] tracking-wide text-[var(--steel)] uppercase transition-colors duration-200 group-hover:text-[var(--ink)]">
                   {item.label}
                 </dt>
                 <dd className="font-display text-xl font-semibold tracking-tight text-[var(--ink)] tabular-nums sm:text-2xl">

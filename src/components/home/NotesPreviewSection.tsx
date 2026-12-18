@@ -42,7 +42,10 @@ export function NotesPreviewSection() {
             <li key={note.slug} className="group" data-x="Note" data-note={note.summary}>
               <ScrollReveal assemble delayMs={idx * 90}>
                 <MeasureFrame>
-                  <Link href={`/notes/${note.slug}`} className="block">
+                  <Link
+                    href={`/notes/${note.slug}`}
+                    className="block rounded-[var(--radius-media)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  >
                     {/* 4:3 card with animated registration/crop lines + HoverLens */}
                     <div className="relative aspect-[4/3] overflow-visible rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper)]">
                       {/* Animated red registration crop marks */}

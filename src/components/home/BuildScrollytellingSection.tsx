@@ -325,12 +325,12 @@ export function BuildScrollytellingSection() {
     lastStepRef.current = -1;
 
     const ctx = gsap.context(() => {
-      // 1. Pre-pin dot-grid fade (--dots: 0 -> 1)
+      // 1. Pre-pin dot-grid fade (opacity on dedicated sibling layer — zero inherited var recalc)
       gsap.fromTo(
-        stage,
-        { "--dots": 0 },
+        ".build-stage-dots",
+        { opacity: 0 },
         {
-          "--dots": 1,
+          opacity: 1,
           ease: "none",
           scrollTrigger: {
             trigger: section,
@@ -365,7 +365,8 @@ export function BuildScrollytellingSection() {
       gsap.set(".b-logo-dot", { scale: 0, transformOrigin: "center" });
       gsap.set(".b-swatch", { x: -16, autoAlpha: 0 });
       gsap.set(".b-leader", { drawSVG: "0% 0%", autoAlpha: 1 });
-      gsap.set(".b-board", { autoAlpha: 0, "--lift": 0 });
+      gsap.set(".b-board", { autoAlpha: 0 });
+      gsap.set(".b-board-shadow", { opacity: 0 });
       gsap.set(".b-cta", {
         clipPath: "inset(0% 100% 0% 0% round 999px)",
         x: 0,
@@ -567,9 +568,9 @@ export function BuildScrollytellingSection() {
       tl.to(".b-code-leader", { drawSVG: "0% 100%", duration: 0.5 }, 6.95);
       tl.to(".b-code-end", { scale: 1, autoAlpha: 1, duration: 0.25, ease: "back.out(2.5)" }, 7.3);
 
-      // ── 07 (t = 7.60): Code exits, board lifts (--lift: 1), URL & proof chips ──
+      // ── 07 (t = 7.60): Code exits, board lifts (opacity on shadow layer), URL & proof chips ──
       tl.to(".b-code, .b-code-leader, .b-code-end, .b-dim", { autoAlpha: 0, duration: 0.35 }, 7.6);
-      tl.to(".b-board", { "--lift": 1, duration: 0.55 }, 7.75);
+      tl.to(".b-board-shadow", { opacity: 1, duration: 0.55 }, 7.75);
       tl.to(
         ".b-url",
         {
@@ -786,6 +787,10 @@ export function BuildScrollytellingSection() {
       </ol>
 
       <div ref={stageRef} className="build-stage sticky top-0 h-[100svh] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="build-stage-dots pointer-events-none absolute inset-0 -z-[1]"
+        />
         {/* ── Artboard, SVG Blueprint & HTML Mockup Layer ── */}
         <div className="absolute inset-0" aria-hidden="true">
           {/* Paper mockup browser card */}
@@ -800,7 +805,12 @@ export function BuildScrollytellingSection() {
               height: geo.A.h,
               borderRadius: 12,
             }}
-          />
+          >
+            <div
+              aria-hidden="true"
+              className="b-board-shadow pointer-events-none absolute inset-0 rounded-[12px]"
+            />
+          </div>
 
           {/* Full-viewport precision SVG blueprint */}
           <svg
@@ -1422,7 +1432,7 @@ export function BuildScrollytellingSection() {
             }}
           >
             <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-[10px] tracking-[0.06em] text-[#eeeeea9e]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff3e3e]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               <span>{BUILD_SPEC.codeFilename}</span>
             </div>
             <div className="px-4 py-3">
@@ -1473,7 +1483,7 @@ export function BuildScrollytellingSection() {
         >
           <PillButton
             variant="primary"
-            href="/contact"
+            href="/start-project"
             magnetic={done}
             data-x="Button"
             data-note="At least 44 pixels tall. Anything less, no thumb will hit."
@@ -1572,7 +1582,7 @@ export function BuildScrollytellingSection() {
               onClick={() => scrollToTarget("#stance")}
               aria-hidden={done}
               tabIndex={done ? -1 : 0}
-              className={`link measure pointer-events-auto mb-12 inline-flex min-h-11 shrink-0 items-center gap-2 text-[var(--ink)] transition-opacity duration-500 ${
+              className={`link measure pressable pointer-events-auto mb-12 inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-[var(--ink)] transition-opacity duration-200 ${
                 done ? "pointer-events-none opacity-0" : "opacity-100"
               }`}
             >

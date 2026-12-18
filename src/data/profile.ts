@@ -1,7 +1,7 @@
 export const profile = {
   name: "Muttakin Islam Hasib",
   shortName: "Muttakin Hasib",
-  wordmark: "muttakin",
+  wordmark: "hasib",
   title: "Senior Full Stack Engineer",
   experience: "7+ years",
   location: "Dhaka, Bangladesh",
@@ -42,6 +42,46 @@ export const contactLinks = [
   { label: "GitHub", value: "github.com/MuttakinHasib", href: profile.github },
   { label: "Resume (PDF)", value: "Muttakin_Islam_Hasib_Resume.pdf", href: profile.resume },
 ] as const;
+
+export interface CraftStory {
+  id: "frame-budget" | "batched-query" | "sse-timeline";
+  index: string;
+  tag: string;
+  title: string;
+  body: string;
+  href: string;
+  linkLabel: string;
+}
+
+export const craftStories: CraftStory[] = [
+  {
+    id: "frame-budget",
+    index: "01",
+    tag: "ImagineArt · 120 Hz",
+    title: "Eight milliseconds per frame.",
+    body: "On a 120 Hz display, every frame has 8.3 milliseconds before motion visibly stutters. Zoom-tiered media loading and identity memoization kept 10k-node workflows smooth enough to feel native.",
+    href: "/notes/8-3ms-frame-budget",
+    linkLabel: "Read the 8.3 ms note",
+  },
+  {
+    id: "batched-query",
+    index: "02",
+    tag: "Hashmato · Multi-tenant",
+    title: "One query instead of hundreds.",
+    body: "In a multi-tenant POS, per-item pricing overrides quietly turn a catalog page into an N+1 storm. Moving resolution to a single set-based PostgreSQL lookup cut latency without weakening tenant isolation.",
+    href: "/notes/n-plus-1-pricing-query",
+    linkLabel: "Read the pricing query note",
+  },
+  {
+    id: "sse-timeline",
+    index: "03",
+    tag: "cocoding.ai · AI UX",
+    title: "A timeline instead of a spinner.",
+    body: "When an AI agent writes files and runs commands, a spinning circle hides whether anything is working. Streaming structured SSE events into a live timeline turns waiting into legible progress.",
+    href: "/notes/timeline-not-a-spinner",
+    linkLabel: "Read the SSE timeline note",
+  },
+];
 
 export interface Principle {
   index: string;
