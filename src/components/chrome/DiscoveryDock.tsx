@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { CheckIcon, CloseIcon } from "@/components/ui/Icons";
 import { discoveries } from "@/data/discoveries";
 
 export function DiscoveryDock() {
@@ -83,9 +85,9 @@ export function DiscoveryDock() {
             type="button"
             onClick={closeAndRestore}
             aria-label="Close discoveries checklist"
-            className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--line)] font-mono text-xs hover:border-[var(--ink)]/40"
+            className="pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--line)] font-mono text-xs [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]"
           >
-            <span aria-hidden="true">×</span>
+            <CloseIcon size={12} />
           </button>
         </div>
 
@@ -101,13 +103,13 @@ export function DiscoveryDock() {
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] ${
+                  className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                     done
                       ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                       : "border-[var(--line)] text-transparent"
                   }`}
                 >
-                  ✓
+                  <CheckIcon size={10} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2 font-medium">
@@ -122,24 +124,27 @@ export function DiscoveryDock() {
       </div>
 
       {/* Trigger pill */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="discovery-popover"
-        className="hud-pill pointer-events-auto pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper)]/92 px-3.5 py-2 font-mono text-[12px] text-[var(--ink)] backdrop-blur-md"
-      >
-        <span
-          aria-hidden="true"
-          className={`h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[var(--accent)] ${
-            foundIds.length === discoveries.length ? "bg-[var(--accent)]" : ""
-          }`}
-        />
-        <span>
-          {foundIds.length}/{discoveries.length} found
-        </span>
-      </button>
+      <Magnetic strength={0.18} className="pointer-events-auto">
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="discovery-popover"
+          data-x="Discoveries"
+          className="hud-pill pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper)]/92 px-3.5 py-2 font-mono text-[12px] text-[var(--ink)] backdrop-blur-md"
+        >
+          <span
+            aria-hidden="true"
+            className={`h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[var(--accent)] ${
+              foundIds.length === discoveries.length ? "bg-[var(--accent)]" : ""
+            }`}
+          />
+          <span>
+            {foundIds.length}/{discoveries.length} found
+          </span>
+        </button>
+      </Magnetic>
     </div>
   );
 }

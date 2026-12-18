@@ -53,7 +53,7 @@ export default function CapabilitiesPage() {
               <Link
                 href={`/capabilities/${cap.slug}`}
                 data-x={cap.title}
-                className="group grid gap-8 py-12 transition-colors md:grid-cols-12 md:items-center md:gap-10 md:py-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                className="group grid gap-8 py-12 transition-colors md:grid-cols-12 md:items-center md:gap-10 md:py-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
               >
                 {/* Left 3 cols: scroll-scrubbed 240×150 pure line-art Sketch */}
                 <div className="md:col-span-3">

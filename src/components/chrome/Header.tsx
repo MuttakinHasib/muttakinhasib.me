@@ -140,6 +140,7 @@ export function Header() {
               aria-pressed={xray}
               aria-label={xray ? "Turn X-Ray Mode off" : "Turn X-Ray Mode on"}
               title="X-Ray Mode: inspect the layout geometry"
+              data-x="X-Ray"
               className={`nav-item pressable gap-2 max-sm:w-11 max-sm:justify-center max-sm:!px-0 ${
                 xray
                   ? "is-on"
@@ -175,8 +176,14 @@ export function Header() {
                 onClick={() => {
                   if (menuOpen) setMenuOpen(false);
                 }}
+                aria-current={pathname === "/start-project" ? "page" : undefined}
+                data-x="Button"
                 className={`nav-item pressable ${
-                  menuOpen ? "text-[var(--paper)]" : "text-[var(--ink)]"
+                  pathname === "/start-project" && !menuOpen
+                    ? "is-on"
+                    : menuOpen
+                    ? "text-[var(--paper)]"
+                    : "text-[var(--ink)]"
                 }`}
               >
                 Start a project
@@ -191,25 +198,26 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="main-menu-drawer"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
+              data-x="Menu"
               className={`nav-item pressable w-11 justify-center !px-0 ${
                 menuOpen ? "text-[var(--paper)]" : "text-[var(--ink)]"
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`relative grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ease-[var(--ease-lens)] ${
+                className={`relative grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ease-[var(--ease-lens)] motion-reduce:transition-none ${
                   menuOpen
                     ? "bg-[var(--paper)]/15 text-[var(--paper)]"
                     : "bg-[var(--ink)] text-[var(--paper)]"
                 }`}
               >
                 <span
-                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-250 ease-[var(--ease-lens)] ${
+                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-250 ease-[var(--ease-lens)] motion-reduce:transition-none ${
                     menuOpen ? "translate-y-0 rotate-45" : "-translate-y-[2.5px] rotate-0"
                   }`}
                 />
                 <span
-                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-250 ease-[var(--ease-lens)] ${
+                  className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-250 ease-[var(--ease-lens)] motion-reduce:transition-none ${
                     menuOpen ? "translate-y-0 -rotate-45" : "translate-y-[2.5px] rotate-0"
                   }`}
                 />

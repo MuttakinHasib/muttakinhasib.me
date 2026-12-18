@@ -88,7 +88,6 @@ export function WorkReelList() {
                 <PillButton
                   href={`/work/${study.slug}`}
                   variant="secondary"
-                  magnetic={false}
                   data-x="Button"
                 >
                   See the case study

@@ -3,6 +3,8 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
+import { usePortfolio } from "@/components/providers/PortfolioProvider";
 
 type PillVariant = "primary" | "secondary" | "dark-surface";
 
@@ -12,6 +14,8 @@ interface BaseProps {
   magnetic?: boolean;
   className?: string;
   tabIndex?: number;
+  "aria-label"?: string;
+  "aria-busy"?: boolean;
   "aria-hidden"?: boolean;
   "data-x"?: string;
   "data-note"?: string;
@@ -55,11 +59,16 @@ export function PillButton(props: PillButtonProps) {
     magnetic = true,
     className = "",
     tabIndex,
+    "aria-label": ariaLabel,
+    "aria-busy": ariaBusy,
     "aria-hidden": ariaHidden,
-    "data-x": dataX,
+    "data-x": dataX = "Button",
     "data-note": dataNote,
     "data-loupe-target": dataLoupeTarget,
   } = props;
+
+  const { prefersReducedMotion } = usePortfolio();
+  const isDisabled = typeof props.href !== "string" && Boolean(props.disabled);
 
   const btnRef = useRef<HTMLAnchorElement | HTMLButtonElement | null>(null);
   const glowRef = useRef<HTMLSpanElement | null>(null);
@@ -72,8 +81,16 @@ export function PillButton(props: PillButtonProps) {
     };
   }, []);
 
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !btnRef.current || !glowRef.current) return;
+  const updateGlow = (e: React.PointerEvent) => {
+    if (
+      e.pointerType !== "mouse" ||
+      prefersReducedMotion ||
+      isDisabled ||
+      !btnRef.current ||
+      !glowRef.current
+    ) {
+      return;
+    }
     const rect = btnRef.current.getBoundingClientRect();
     glowPosRef.current.x = e.clientX - rect.left;
     glowPosRef.current.y = e.clientY - rect.top;
@@ -97,15 +114,7 @@ export function PillButton(props: PillButtonProps) {
         {opensNewTab && <span className="sr-only"> (opens in new tab)</span>}
       </span>
       <span className={`btn-dot ${DOT_CLASS[variant]}`} aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path
-            d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <ArrowUpRightIcon size={14} />
       </span>
     </>
   );
@@ -119,10 +128,12 @@ export function PillButton(props: PillButtonProps) {
         target={opensNewTab ? "_blank" : undefined}
         rel={opensNewTab ? "noopener noreferrer" : undefined}
         onClick={props.onClick}
-        onPointerMove={onPointerMove}
+        onPointerEnter={updateGlow}
+        onPointerMove={updateGlow}
         tabIndex={tabIndex}
+        aria-label={ariaLabel}
         aria-hidden={ariaHidden}
-        data-x={dataX}
+        data-x={dataX || undefined}
         data-note={dataNote}
         data-loupe-target={dataLoupeTarget}
         className={`${VARIANT_CLASS[variant]} ${className}`}
@@ -136,10 +147,12 @@ export function PillButton(props: PillButtonProps) {
         ref={btnRef as React.RefObject<HTMLAnchorElement>}
         href={props.href}
         onClick={props.onClick}
-        onPointerMove={onPointerMove}
+        onPointerEnter={updateGlow}
+        onPointerMove={updateGlow}
         tabIndex={tabIndex}
+        aria-label={ariaLabel}
         aria-hidden={ariaHidden}
-        data-x={dataX}
+        data-x={dataX || undefined}
         data-note={dataNote}
         data-loupe-target={dataLoupeTarget}
         className={`${VARIANT_CLASS[variant]} ${className}`}
@@ -154,10 +167,13 @@ export function PillButton(props: PillButtonProps) {
         type={props.type ?? "button"}
         disabled={props.disabled}
         onClick={props.onClick}
-        onPointerMove={onPointerMove}
+        onPointerEnter={updateGlow}
+        onPointerMove={updateGlow}
         tabIndex={tabIndex}
+        aria-label={ariaLabel}
+        aria-busy={ariaBusy}
         aria-hidden={ariaHidden}
-        data-x={dataX}
+        data-x={dataX || undefined}
         data-note={dataNote}
         data-loupe-target={dataLoupeTarget}
         className={`${VARIANT_CLASS[variant]} disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
@@ -167,5 +183,5 @@ export function PillButton(props: PillButtonProps) {
     );
   }
 
-  return magnetic ? <Magnetic>{el}</Magnetic> : el;
+  return magnetic ? <Magnetic disabled={isDisabled}>{el}</Magnetic> : el;
 }

@@ -89,13 +89,19 @@ export function XRayOverlay() {
 
     let activeEl: HTMLElement | null = null;
     let trackRaf = 0;
+    let lastX = -1;
+    let lastY = -1;
     let lastW = -1;
     let lastH = -1;
+    let stableFrames = 0;
 
     const hide = () => {
       activeEl = null;
+      lastX = -1;
+      lastY = -1;
       lastW = -1;
       lastH = -1;
+      stableFrames = 0;
       if (trackRaf) {
         cancelAnimationFrame(trackRaf);
         trackRaf = 0;
@@ -119,8 +125,16 @@ export function XRayOverlay() {
         return;
       }
 
+      const moved =
+        Math.abs(rect.left - lastX) > 0.1 ||
+        Math.abs(rect.top - lastY) > 0.1 ||
+        Math.abs(rect.width - lastW) > 0.25 ||
+        Math.abs(rect.height - lastH) > 0.25;
+
       box.style.opacity = "1";
       box.style.transform = `translate3d(${rect.left.toFixed(1)}px, ${rect.top.toFixed(1)}px, 0)`;
+      lastX = rect.left;
+      lastY = rect.top;
       if (Math.abs(rect.width - lastW) > 0.25) {
         lastW = rect.width;
         box.style.width = `${rect.width.toFixed(1)}px`;
@@ -146,9 +160,19 @@ export function XRayOverlay() {
           hoverTagWrapRef.current.style.bottom = "calc(100% + 6px)";
         }
       }
+
+      // Continue tracking while magnetic springs or press transforms settle
+      if (moved) {
+        stableFrames = 0;
+        trackRaf = requestAnimationFrame(syncBox);
+      } else if (stableFrames < 4) {
+        stableFrames += 1;
+        trackRaf = requestAnimationFrame(syncBox);
+      }
     };
 
     const scheduleSync = () => {
+      stableFrames = 0;
       if (activeEl && !trackRaf) {
         trackRaf = requestAnimationFrame(syncBox);
       }
@@ -334,7 +358,7 @@ export function XRayOverlay() {
               style={{ bottom: "calc(100% + 6px)" }}
               className="absolute left-0 flex flex-col items-start gap-[3px] whitespace-nowrap"
             >
-              <div className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--accent)] px-1.5 py-[2px] font-mono text-[10px] leading-none font-medium text-white shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--accent-fill)] px-1.5 py-[2px] font-mono text-[10px] leading-none font-medium text-white shadow-xs">
                 <span ref={hoverNameRef} />
                 <span ref={hoverDimsRef} className="opacity-90 tabular-nums" />
               </div>
@@ -383,7 +407,7 @@ export function XRayOverlay() {
 
                 {/* Top-left red dimension badge + typography/color swatch pill */}
                 <div className="absolute bottom-[calc(100%+4px)] left-0 flex flex-col items-start gap-[3px] whitespace-nowrap">
-                  <div className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--accent)] px-1.5 py-[2px] font-mono text-[10px] leading-none font-medium text-white">
+                  <div className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--accent-fill)] px-1.5 py-[2px] font-mono text-[10px] leading-none font-medium text-white">
                     <span>{box.label}</span>
                     <span className="opacity-90 tabular-nums">{box.dims}</span>
                   </div>

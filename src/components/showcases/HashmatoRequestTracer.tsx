@@ -3,6 +3,7 @@
 import React, { useId, useState } from "react";
 import { playSound } from "@/lib/sound";
 import { HandNudge } from "@/components/ui/HandNudge";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 
 const TenantId = {
   A: "a",
@@ -234,7 +235,7 @@ export function HashmatoRequestTracer() {
                   return (
                     <label
                       key={t.id}
-                      className={`inline-flex min-h-[36px] cursor-pointer select-none items-center rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                      className={`tab-pill inline-flex min-h-[36px] cursor-pointer select-none items-center rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
                         checked
                           ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                           : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
@@ -268,7 +269,7 @@ export function HashmatoRequestTracer() {
                   return (
                     <label
                       key={r.id}
-                      className={`inline-flex min-h-[36px] cursor-pointer select-none items-center rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                      className={`tab-pill inline-flex min-h-[36px] cursor-pointer select-none items-center rounded-full border px-3 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
                         checked
                           ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                           : "border-[var(--line)] bg-[var(--paper)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
@@ -611,9 +612,7 @@ export function HashmatoRequestTracer() {
                 <span className="text-xs font-semibold text-[var(--ink)]">{hop.label}</span>
               </li>
               {idx < trace.hops.length - 1 && (
-                <span aria-hidden="true" className="font-mono text-xs text-[var(--accent)]">
-                  →
-                </span>
+                <ArrowRightIcon size={11} className="text-[var(--accent)]" />
               )}
             </React.Fragment>
           ))}

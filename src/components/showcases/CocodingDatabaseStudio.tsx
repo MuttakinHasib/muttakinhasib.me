@@ -691,7 +691,7 @@ function DatabaseStudioInner() {
                   playSound("tick");
                   setTab(id);
                 }}
-                className={`cursor-pointer rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                className={`cursor-pointer rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
                   tab === id
                     ? "bg-[#f4f4f5] font-medium text-[#111111]"
                     : "text-[#94949c] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#f4f4f5]"
@@ -755,7 +755,7 @@ function DatabaseStudioInner() {
                 borderColor: DB_TOKENS.borderSubtle,
                 color: DB_TOKENS.textPrimary,
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.11] active:scale-[0.97] motion-reduce:active:scale-100"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.11] active:scale-[0.96] motion-reduce:active:scale-100"
             >
               <SmallIcon kind="layout" />
               Organize
@@ -841,7 +841,7 @@ function DatabaseStudioInner() {
                               playSound("tick");
                               setSelectedId(c.fkTarget!);
                             }}
-                            className="cursor-pointer text-[#93c5fd] underline decoration-[#93c5fd]/40 underline-offset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-[#93c5fd]"
+                            className="pressable cursor-pointer text-[#93c5fd] underline decoration-[#93c5fd]/40 underline-offset-2 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-[#93c5fd]"
                           >
                             {val}
                           </button>
@@ -873,7 +873,7 @@ function DatabaseStudioInner() {
                 type="button"
                 aria-pressed={isSel}
                 onClick={() => toggleTable(tid)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+                className={`tab-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
                   isSel
                     ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                     : isRef
@@ -972,7 +972,7 @@ function DatabaseStudioInner() {
                       type="button"
                       onClick={handleCopySql}
                       style={{ color: DB_TOKENS.textSecondary }}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                      className="pressable inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                     >
                       <SmallIcon kind={copied ? "check" : "copy"} />
                       {copied ? "Copied" : "Copy"}

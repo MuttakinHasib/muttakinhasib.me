@@ -292,16 +292,26 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                   playSound("tick");
                   setShowReport((v) => !v);
                 }}
-                className={`inline-grid cursor-pointer place-items-center rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
+                className={`pressable inline-grid cursor-pointer place-items-center rounded-full border px-3 py-1 text-[11px] font-medium ${
                   showReport
                     ? "border-white/30 bg-white/[0.15] text-white"
                     : "border-white/12 bg-white/[0.06] text-[#e4e4e7] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12]"
                 }`}
               >
-                <span className={`col-start-1 row-start-1 ${showReport ? "opacity-0" : "opacity-100"}`}>
+                <span
+                  aria-hidden={showReport}
+                  className={`col-start-1 row-start-1 transition-opacity duration-150 ${
+                    showReport ? "opacity-0" : "opacity-100"
+                  }`}
+                >
                   View Detailed Report
                 </span>
-                <span className={`col-start-1 row-start-1 ${showReport ? "opacity-100" : "opacity-0"}`}>
+                <span
+                  aria-hidden={!showReport}
+                  className={`col-start-1 row-start-1 transition-opacity duration-150 ${
+                    showReport ? "opacity-100" : "opacity-0"
+                  }`}
+                >
                   Show KPI Gauges
                 </span>
               </button>
@@ -323,10 +333,10 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                           playSound("tick");
                           setPresetIdx(idx);
                         }}
-                        className={`min-h-[24px] cursor-pointer rounded-[7px] border px-1 py-1 font-mono text-[9px] font-medium transition-colors ${
+                        className={`pressable min-h-[24px] cursor-pointer rounded-[7px] border px-1 py-1 font-mono text-[9px] font-medium ${
                           active
                             ? "border-white/30 bg-white/[0.14] text-white"
-                            : "border-white/[0.08] bg-white/[0.03] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                            : "border-white/[0.08] bg-white/[0.03] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                         }`}
                       >
                         {p.chip}
@@ -348,7 +358,7 @@ export function CreativeAnalyzerPlate({ compact = false }: { compact?: boolean }
                   playSound("found");
                   setPresetIdx((i) => (i + 1) % PRESETS.length);
                 }}
-                className="cursor-pointer rounded-[8px] bg-[#f4f4f5] px-2.5 py-1 text-[11px] font-medium text-[#111111] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-95 motion-reduce:active:scale-100"
+                className="cursor-pointer rounded-[8px] bg-[#f4f4f5] px-2.5 py-1 text-[11px] font-medium text-[#111111] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-[0.96] motion-reduce:active:scale-100"
               >
                 Rerun Test
               </button>

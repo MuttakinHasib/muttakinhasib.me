@@ -11,7 +11,8 @@ import { CocodingDatabaseStudio } from "@/components/showcases/CocodingDatabaseS
 import { HashmatoRequestTracer } from "@/components/showcases/HashmatoRequestTracer";
 import { IgotAgentRewirer } from "@/components/showcases/IgotAgentRewirer";
 import { KineticHeading } from "@/components/motion/KineticHeading";
-import { Magnetic } from "@/components/motion/Magnetic";
+import { PillButton } from "@/components/ui/PillButton";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { BrowserBar } from "@/components/ui/BrowserBar";
 
 export function generateStaticParams() {
@@ -62,7 +63,7 @@ export default async function CaseStudyDetailPage({
             <li>
               <Link
                 href="/work"
-                className="pressable group inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--paper-2)]/60 py-1 pr-3.5 pl-2.5 font-mono text-[11px] leading-none text-[var(--ink)] transition-colors hover:border-[var(--ink)]/35 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="pressable group inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--paper-2)]/60 py-1 pr-3.5 pl-2.5 font-mono text-[11px] leading-none text-[var(--ink)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/35 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
               >
                 <svg
                   width="12"
@@ -74,7 +75,7 @@ export default async function CaseStudyDetailPage({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
-                  className="shrink-0 transition-transform duration-200 ease-[var(--ease-lens)] group-hover:-translate-x-0.5"
+                  className="shrink-0 transition-transform duration-200 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transform-none"
                 >
                   <path d="M12.5 8H3.5M7 4.5L3.5 8 7 11.5" />
                 </svg>
@@ -110,36 +111,15 @@ export default async function CaseStudyDetailPage({
           </p>
 
           <div className="md:col-span-5 md:justify-self-end">
-            <Magnetic>
-              <a
-                href={study.liveUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                data-x="Button"
-                data-note="At least 44 pixels tall. Opens the live shipped product."
-                className="pressable group inline-flex h-[52px] items-center gap-3.5 rounded-full border border-[var(--line)] bg-transparent py-0 pr-2 pl-6 text-[0.95rem] font-medium leading-none text-[var(--ink)] transition-colors hover:border-[var(--ink)]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <span>Visit the site</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--paper-2)] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-lens)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="transition-transform duration-300 ease-[var(--ease-lens)] group-hover:rotate-45"
-                  >
-                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
-                  </svg>
-                </span>
-              </a>
-            </Magnetic>
+            <PillButton
+              href={study.liveUrl}
+              external
+              variant="secondary"
+              data-x="Button"
+              data-note="At least 44 pixels tall. Opens the live shipped product."
+            >
+              Visit the site
+            </PillButton>
           </div>
         </div>
       </section>
@@ -200,10 +180,10 @@ export default async function CaseStudyDetailPage({
                   href={study.liveUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1 text-[0.98rem] text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                  className="inline-flex items-center gap-1 text-[0.98rem] text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-deep)] [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-[var(--accent-deep)]"
                 >
                   <span>{study.liveLabel}</span>
-                  <span aria-hidden="true">↗</span>
+                  <ArrowUpRightIcon size={13} />
                 </a>
               </dd>
             </div>
@@ -465,20 +445,21 @@ export default async function CaseStudyDetailPage({
       <section data-chapter="Next" className="shell mt-24 md:mt-40">
         <Link
           href={`/work/${nextStudy.slug}`}
-          className="pressable group rule flex items-end justify-between gap-6 pt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          data-x="Next case study"
+          className="pressable group rule flex items-end justify-between gap-6 pt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
         >
           <div className="min-w-0">
             <p className="measure text-[var(--steel)]">Next case study</p>
             <KineticHeading
               as="span"
               text={nextStudy.title}
-              className="display-2 mt-2 block text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent)]"
+              className="display-2 mt-2 block text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent-deep)] group-focus-visible:text-[var(--accent-deep)]"
             />
           </div>
 
           <span
             aria-hidden="true"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--paper)] transition-transform duration-300 ease-[var(--ease-lens)] group-hover:scale-105 motion-reduce:transform-none"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--paper)] transition-transform duration-240 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transform-none"
           >
             <svg
               width="18"
@@ -489,7 +470,7 @@ export default async function CaseStudyDetailPage({
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="transition-transform duration-300 ease-[var(--ease-lens)] group-hover:rotate-45 motion-reduce:transform-none"
+              className="transition-transform duration-240 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transform-none"
             >
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
             </svg>

@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { playSound } from "@/lib/sound";
+import { CheckIcon } from "@/components/ui/Icons";
 import { KindredCapArt, KindredMark } from "./KindredArtwork";
 
 interface LayerItem {
@@ -258,14 +260,15 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
             <button
               key={l.id}
               type="button"
+              aria-pressed={l.id === selectedId}
               onClick={() => {
                 playSound("tick");
                 setSelectedId(l.id);
               }}
-              className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium ${
+              className={`pressable cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium ${
                 l.id === selectedId
                   ? "bg-white text-[#111111]"
-                  : "bg-white/[0.06] text-[#a1a1aa]"
+                  : "bg-white/[0.06] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
               }`}
             >
               {l.name}
@@ -274,11 +277,12 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
         </div>
         <button
           type="button"
+          aria-pressed={transparentBg}
           onClick={() => {
             playSound("found");
             setTransparentBg((v) => !v);
           }}
-          className="shrink-0 cursor-pointer rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] text-[#e4e4e7]"
+          className="pressable shrink-0 cursor-pointer rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] text-[#e4e4e7] [@media(hover:hover)_and_(pointer:fine)]:hover:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12]"
         >
           {transparentBg ? "Show BG" : "Cutout"}
         </button>
@@ -323,7 +327,7 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
                     playSound("tick");
                     setSelectedId(layer.id);
                   }}
-                  className="min-w-0 flex-1 cursor-pointer truncate px-0.5 py-0.5 text-left font-medium"
+                  className="pressable min-w-0 flex-1 cursor-pointer truncate px-0.5 py-0.5 text-left font-medium"
                 >
                   {layer.name}
                 </button>
@@ -335,9 +339,13 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
                     playSound("tick");
                     updateLayer(layer.id, { visible: !layer.visible });
                   }}
-                  className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded font-mono text-[10px] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                  className="pressable inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                 >
-                  <span aria-hidden="true">{layer.visible ? "●" : "○"}</span>
+                  {layer.visible ? (
+                    <Eye size={14} strokeWidth={1.6} absoluteStrokeWidth aria-hidden="true" />
+                  ) : (
+                    <EyeOff size={14} strokeWidth={1.6} absoluteStrokeWidth aria-hidden="true" />
+                  )}
                 </button>
               </div>
             );
@@ -432,7 +440,7 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
             type="button"
             disabled={history.length === 0}
             onClick={handleUndo}
-            className="inline-flex min-h-[24px] cursor-pointer items-center px-1 text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+            className="pressable inline-flex min-h-[24px] cursor-pointer items-center px-1 text-[#a1a1aa] enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
           >
             Undo
           </button>
@@ -447,7 +455,7 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
               setHistory([]);
               setTransparentBg(false);
             }}
-            className="inline-flex min-h-[24px] cursor-pointer items-center px-1 text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+            className="pressable inline-flex min-h-[24px] cursor-pointer items-center px-1 text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
           >
             Reset
           </button>
@@ -487,7 +495,7 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
                     type="button"
                     onClick={() => alignSelected(axis)}
                     aria-label={label}
-                    className={`flex cursor-pointer items-center justify-center rounded-[5px] border border-white/[0.08] bg-white/[0.04] text-[#d4d4d8] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white ${
+                    className={`pressable flex cursor-pointer items-center justify-center rounded-[5px] border border-white/[0.08] bg-white/[0.04] text-[#d4d4d8] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.12] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white ${
                       compact ? "h-6" : "h-7"
                     }`}
                   >
@@ -548,16 +556,17 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
                   <button
                     key={b}
                     type="button"
+                    aria-pressed={selected.blend === b}
                     onClick={() => {
                       playSound("tick");
                       updateLayer(selected.id, { blend: b });
                     }}
-                    className={`cursor-pointer rounded-[5px] border px-1.5 text-[10px] capitalize transition-colors ${
+                    className={`pressable cursor-pointer rounded-[5px] border px-1.5 text-[10px] capitalize ${
                       compact ? "py-0.5" : "py-1 text-[10.5px]"
                     } ${
                       selected.blend === b
                         ? "border-white/30 bg-white/[0.14] text-white"
-                        : "border-white/[0.07] bg-white/[0.03] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                        : "border-white/[0.07] bg-white/[0.03] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                     }`}
                   >
                     {b}
@@ -573,11 +582,12 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
           <p className="text-[10px] text-[#a1a1aa]">Tools</p>
           <button
             type="button"
+            aria-pressed={transparentBg}
             onClick={() => {
               playSound("found");
               setTransparentBg((v) => !v);
             }}
-            className={`w-full cursor-pointer rounded-[7px] border px-2 text-left font-medium transition-colors ${
+            className={`pressable inline-flex w-full cursor-pointer items-center gap-1.5 rounded-[7px] border px-2 text-left font-medium ${
               compact ? "py-1 text-[10.5px]" : "py-1.5 text-[11px]"
             } ${
               transparentBg
@@ -585,7 +595,14 @@ export function CompositorPlate({ compact = false }: { compact?: boolean }) {
                 : "border-white/10 bg-white/[0.05] text-[#e4e4e7] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.1]"
             }`}
           >
-            {transparentBg ? "✓ Background Removed" : "Remove Background"}
+            {transparentBg ? (
+              <>
+                <CheckIcon size={11} />
+                <span>Background Removed</span>
+              </>
+            ) : (
+              "Remove Background"
+            )}
           </button>
         </div>
       </aside>

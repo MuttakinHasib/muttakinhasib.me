@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { Bot, LayoutGrid, Settings } from "lucide-react";
 import { HandNudge } from "@/components/ui/HandNudge";
 import { playSound } from "@/lib/sound";
 
@@ -150,8 +151,18 @@ export function IgotShowcase({ mode = "compact" }: { mode?: "compact" | "expande
             fill={compactLayout ? "#262624" : "#1b1b19"}
             stroke={compactLayout ? "var(--accent)" : "#2d2d2a"}
           />
-          <text x="314" y="41" fontSize="12.5" fill="#f4f1e8">
-            ⊞ Auto Layout
+          <LayoutGrid
+            x={303}
+            y={28.5}
+            width={15}
+            height={15}
+            stroke="#f4f1e8"
+            strokeWidth={1.6}
+            absoluteStrokeWidth
+            aria-hidden="true"
+          />
+          <text x="325" y="40.5" fontSize="12.5" fill="#f4f1e8">
+            Auto Layout
           </text>
         </g>
 
@@ -220,15 +231,29 @@ export function IgotShowcase({ mode = "compact" }: { mode?: "compact" | "expande
                 strokeDasharray={task.saving ? "6 5" : undefined}
               />
               <circle cx={task.x + 22} cy={task.y + 24} r="12" fill={stroke} fillOpacity="0.18" />
-              <text
-                x={task.x + 22}
-                y={task.y + 28}
-                textAnchor="middle"
-                fontSize="11"
-                fill={stroke}
-              >
-                {isAgent ? "🤖" : "⚙"}
-              </text>
+              {isAgent ? (
+                <Bot
+                  x={task.x + 15}
+                  y={task.y + 17}
+                  width={14}
+                  height={14}
+                  stroke={stroke}
+                  strokeWidth={1.6}
+                  absoluteStrokeWidth
+                  aria-hidden="true"
+                />
+              ) : (
+                <Settings
+                  x={task.x + 15}
+                  y={task.y + 17}
+                  width={14}
+                  height={14}
+                  stroke={stroke}
+                  strokeWidth={1.6}
+                  absoluteStrokeWidth
+                  aria-hidden="true"
+                />
+              )}
               <text
                 x={task.x + 42}
                 y={task.y + 28}
@@ -259,6 +284,7 @@ export function IgotShowcase({ mode = "compact" }: { mode?: "compact" | "expande
               onClick={toggleOptimisticTelegram}
               role="button"
               tabIndex={0}
+              aria-pressed={telegramState !== "none"}
               aria-label="Toggle optimistic Telegram task"
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -388,11 +414,13 @@ export function IgotShowcase({ mode = "compact" }: { mode?: "compact" | "expande
               <button
                 key={st}
                 type="button"
+                aria-pressed={st <= ragStage}
+                aria-label={`Set RAG pipeline to stage ${st} of 6`}
                 onClick={() => setRagStage(st)}
-                className={`h-5 w-5 rounded-full border text-[9px] ${
+                className={`pressable inline-flex size-6 cursor-pointer items-center justify-center rounded-full border text-[10px] ${
                   st <= ragStage
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                    : "border-white/20 text-[#9b9992]"
+                    ? "border-[var(--accent-fill)] bg-[var(--accent-fill)] text-white"
+                    : "border-white/20 text-[#9b9992] [@media(hover:hover)_and_(pointer:fine)]:hover:border-white/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                 }`}
               >
                 {st}

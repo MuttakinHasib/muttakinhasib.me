@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import { profile } from "@/data/profile";
 import { PillButton } from "@/components/ui/PillButton";
+import { CheckIcon } from "@/components/ui/Icons";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { KineticHeading } from "@/components/motion/KineticHeading";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { playSound } from "@/lib/sound";
 
 export function ContactCtaSection() {
@@ -54,35 +56,38 @@ export function ContactCtaSection() {
                 Start a project
               </PillButton>
 
-              <button
-                type="button"
-                onClick={copyEmail}
-                data-x="Button"
-                className="nav-item pressable inline-flex min-h-[52px] cursor-pointer items-center gap-2 rounded-full border border-[var(--paper)]/20 px-5 font-mono text-xs text-[var(--paper)]/85 hover:border-[var(--paper)]/50 hover:bg-[var(--paper)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                {/* Both labels share one grid cell so the button keeps the wider width. */}
-                <span className="inline-grid">
-                  <span role="status" className="sr-only">
-                    {copied ? "Email copied" : ""}
+              <Magnetic strength={0.18}>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  data-x="Button"
+                  className="nav-item pressable inline-flex min-h-[52px] cursor-pointer items-center gap-2 rounded-full border border-[var(--paper)]/20 px-5 font-mono text-xs text-[var(--paper)]/85 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--paper)]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
+                >
+                  {/* Both labels share one grid cell so the button keeps the wider width. */}
+                  <span className="inline-grid">
+                    <span role="status" className="sr-only">
+                      {copied ? "Email copied" : ""}
+                    </span>
+                    <span
+                      className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                        copied ? "opacity-0" : "opacity-100"
+                      }`}
+                      aria-hidden={copied}
+                    >
+                      Copy email
+                    </span>
+                    <span
+                      className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                        copied ? "opacity-100" : "opacity-0"
+                      }`}
+                      aria-hidden={!copied}
+                    >
+                      <span>Copied email</span>
+                      <CheckIcon size={12} />
+                    </span>
                   </span>
-                  <span
-                    className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                      copied ? "opacity-0" : "opacity-100"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    Copy email
-                  </span>
-                  <span
-                    className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                      copied ? "opacity-100" : "opacity-0"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    Copied email ✓
-                  </span>
-                </span>
-              </button>
+                </button>
+              </Magnetic>
             </div>
           </div>
         </div>

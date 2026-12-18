@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import gsap from "gsap";
 import { craftStories, type CraftStory } from "@/data/profile";
 import { KineticHeading } from "@/components/motion/KineticHeading";
@@ -226,10 +227,13 @@ export function AboutStoriesSection() {
               <div>
                 <Link
                   href={story.href}
-                  className="link pressable inline-flex min-h-[44px] items-center gap-2 font-mono text-xs text-[var(--ink)] transition-colors hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="link pressable inline-flex min-h-[44px] items-center gap-2 font-mono text-xs text-[var(--ink)] transition-colors hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
                 >
                   <span>{story.linkLabel}</span>
-                  <span aria-hidden="true">→</span>
+                  <ArrowRightIcon
+                    size={12}
+                    className="transition-transform duration-200 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 motion-reduce:transform-none"
+                  />
                 </Link>
               </div>
             </li>

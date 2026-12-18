@@ -2,6 +2,7 @@
 
 import React, { useId, useState } from "react";
 import { HandNudge } from "@/components/ui/HandNudge";
+import { CheckIcon, PlusIcon } from "@/components/ui/Icons";
 import { playSound } from "@/lib/sound";
 
 type PaymentAdapter = "Stripe" | "Omise" | "PayNow QR" | "In-house";
@@ -52,14 +53,15 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
         <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
           <button
             type="button"
+            aria-pressed={batched}
             onClick={() => {
               setBatched((v) => !v);
               playSound("burst");
             }}
-            className={`pressable rounded-full border px-2.5 py-0.5 ${
+            className={`pressable cursor-pointer rounded-full border px-2.5 py-0.5 ${
               batched
-                ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
-                : "border-[var(--line)] text-[var(--steel)]"
+                ? "border-[var(--accent-fill)] bg-[var(--accent-fill)] text-white [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
+                : "border-[var(--line)] text-[var(--steel)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
             }`}
           >
             {batched ? "1 query/page" : "N+1 (24 queries)"}
@@ -71,9 +73,19 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
               setQueueNo((q) => q + 1);
               playSound("found");
             }}
-            className="pressable rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-0.5 hover:border-[var(--accent)]"
+            className="pressable inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent-deep)]"
           >
-            {webhookPulsed ? "HMAC Verified ✓" : "+ Issue Order"}
+            {webhookPulsed ? (
+              <>
+                <span>HMAC Verified</span>
+                <CheckIcon size={10} />
+              </>
+            ) : (
+              <>
+                <PlusIcon size={10} />
+                <span>Issue Order</span>
+              </>
+            )}
           </button>
         </div>
       </div>
@@ -183,6 +195,8 @@ export function HashmatoShowcase({ mode = "compact" }: { mode?: "compact" | "exp
               onClick={() => selectTenant(t.id)}
               role="button"
               tabIndex={0}
+              aria-pressed={active}
+              aria-label={`Select tenant ${t.id}, ${t.name}`}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();

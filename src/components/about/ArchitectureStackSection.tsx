@@ -191,7 +191,7 @@ export function ArchitectureStackSection() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => handleSelectLayer(idx)}
-                      className={`pressable block w-full cursor-pointer rounded-[10px] border px-4 py-3.5 text-start transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                      className={`pressable block w-full cursor-pointer rounded-[10px] border px-4 py-3.5 text-start transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)] ${
                         selected
                           ? "border-[var(--accent)] bg-[var(--paper-2)]"
                           : "border-[var(--line)] bg-transparent hover:border-[var(--ink)]/35"

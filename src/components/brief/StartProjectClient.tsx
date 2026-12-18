@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { submitBriefAction, type BriefResult } from "@/app/start-project/actions";
 import { PillButton } from "@/components/ui/PillButton";
+import { CheckIcon } from "@/components/ui/Icons";
 import { playSound } from "@/lib/sound";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -216,11 +217,21 @@ export function StartProjectClient() {
                 className={`pressable cursor-pointer rounded-[var(--radius-field)] border p-4 text-left ${
                   inquiryMode === opt.id
                     ? "border-[var(--accent)] bg-[var(--paper-2)]"
-                    : "border-[var(--line)] bg-transparent hover:border-[var(--ink)]/35"
+                    : "border-[var(--line)] bg-transparent [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/35 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/50"
                 }`}
               >
-                <div className="font-display text-base font-semibold text-[var(--ink)]">
-                  {opt.title}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-display text-base font-semibold text-[var(--ink)]">
+                    {opt.title}
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`h-2.5 w-2.5 shrink-0 rounded-full border transition-colors duration-150 ${
+                      inquiryMode === opt.id
+                        ? "border-[var(--accent)] bg-[var(--accent)]"
+                        : "border-[var(--line)] bg-transparent"
+                    }`}
+                  />
                 </div>
                 <div className="mt-1 text-xs text-[var(--steel)]">{opt.desc}</div>
               </button>
@@ -268,10 +279,10 @@ export function StartProjectClient() {
                     aria-pressed={checked}
                     style={{ "--d": `${idx * 45}ms` } as React.CSSProperties}
                     onClick={() => toggleSelection(choice)}
-                    className={`chip-draw pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
+                    className={`tab-pill chip-draw pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
                       checked
                         ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
-                        : "border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--ink)]/45"
+                        : "border-[var(--line)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
                     }`}
                   >
                     {choice}
@@ -291,11 +302,11 @@ export function StartProjectClient() {
                   key={frame}
                   type="button"
                   aria-pressed={cadence === frame}
-                  onClick={() => setCadence(frame)}
-                  className={`pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
+                  onClick={() => setCadence((prev) => (prev === frame ? "" : frame))}
+                  className={`tab-pill pressable min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs ${
                     cadence === frame
                       ? "border-[var(--accent-fill)] bg-[var(--accent-fill)] text-white"
-                      : "border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--ink)]/45"
+                      : "border-[var(--line)] text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
                   }`}
                 >
                   {frame}
@@ -323,14 +334,26 @@ export function StartProjectClient() {
           <PillButton
             type="submit"
             disabled={isPending}
+            aria-busy={isPending}
             variant="primary"
+            data-x="Button"
             data-loupe-target="brief"
           >
             <span className="inline-grid">
-              <span className={`col-start-1 row-start-1 ${isPending ? "opacity-0" : "opacity-100"}`}>
+              <span
+                aria-hidden={isPending}
+                className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[var(--ease-lens)] ${
+                  isPending ? "opacity-0" : "opacity-100"
+                }`}
+              >
                 Send the brief
               </span>
-              <span className={`col-start-1 row-start-1 ${isPending ? "opacity-100" : "opacity-0"}`}>
+              <span
+                aria-hidden={!isPending}
+                className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[var(--ease-lens)] ${
+                  isPending ? "opacity-100" : "opacity-0"
+                }`}
+              >
                 Preparing brief…
               </span>
             </span>
@@ -380,17 +403,28 @@ export function StartProjectClient() {
                 <button
                   type="button"
                   onClick={copyFormatted}
-                  className="pressable inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-5 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="pressable inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-5 font-mono text-xs text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
                 >
                   <span role="status" className="sr-only">
                     {copied ? "Formatted brief copied" : ""}
                   </span>
-                  <span className="inline-grid" aria-hidden="true">
-                    <span className={`col-start-1 row-start-1 ${copied ? "opacity-0" : "opacity-100"}`}>
+                  <span className="inline-grid">
+                    <span
+                      aria-hidden={copied}
+                      className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[var(--ease-lens)] ${
+                        copied ? "opacity-0" : "opacity-100"
+                      }`}
+                    >
                       Copy formatted brief
                     </span>
-                    <span className={`col-start-1 row-start-1 ${copied ? "opacity-100" : "opacity-0"}`}>
-                      Copied brief ✓
+                    <span
+                      aria-hidden={!copied}
+                      className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-opacity duration-150 ease-[var(--ease-lens)] ${
+                        copied ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      <span>Copied brief</span>
+                      <CheckIcon size={12} />
                     </span>
                   </span>
                 </button>

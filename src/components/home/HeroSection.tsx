@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { profile } from "@/data/profile";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { WordRoll } from "@/components/motion/WordRoll";
 import { PillButton } from "@/components/ui/PillButton";
+import { ArrowDownIcon, ArrowUpRightIcon } from "@/components/ui/Icons";
 import { HeroFiveNodeCanvas } from "@/components/home/HeroFiveNodeCanvas";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 
@@ -194,15 +194,15 @@ export function HeroSection() {
                 See the work
               </PillButton>
 
-              <Link
+              <a
                 href={profile.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link pressable ms-1 min-h-[44px] px-1 font-mono text-xs text-[var(--steel)] underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--ink)] hover:decoration-[var(--accent)]"
+                className="link pressable ms-1 min-h-[44px] px-1 font-mono text-xs text-[var(--steel)] underline decoration-[var(--line)] underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-[var(--accent)]"
               >
-                Resume PDF <span aria-hidden="true">↗</span>
+                Resume PDF <ArrowUpRightIcon size={12} />
                 <span className="sr-only"> (opens in new tab)</span>
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -239,8 +239,9 @@ export function HeroSection() {
           </dl>
 
           <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-[10.5px] text-[var(--steel)] md:inline">
-              Scroll to build ↓
+            <span className="hidden items-center gap-1.5 font-mono text-[10.5px] text-[var(--steel)] md:inline-flex">
+              <span>Scroll to build</span>
+              <ArrowDownIcon size={11} />
             </span>
           </div>
         </div>

@@ -402,7 +402,7 @@ function AgentTaskNode({ id, data, selected }: NodeProps<AgentNode>) {
             e.stopPropagation();
             data.onAddChild?.(id);
           }}
-          className="nodrag nopan absolute -right-[13px] -bottom-[13px] z-10 grid h-[26px] w-[26px] cursor-pointer place-items-center rounded-full border-2 border-[#0f0f0f] bg-[#c7f36b] text-[#171815] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.12] active:scale-95 motion-reduce:active:scale-100"
+          className="nodrag nopan absolute -right-[13px] -bottom-[13px] z-10 grid h-[26px] w-[26px] cursor-pointer place-items-center rounded-full border-2 border-[#0f0f0f] bg-[#c7f36b] text-[#171815] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.12] motion-reduce:hover:scale-100 active:scale-[0.96] motion-reduce:active:scale-100"
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 2.5v7M2.5 6h7" />
@@ -708,7 +708,7 @@ function RewirerCanvas() {
               <button
                 type="button"
                 onClick={handleAutoLayout}
-                className="inline-flex min-h-[2.5rem] cursor-pointer items-center gap-[0.45rem] rounded-full border border-[#30302c] bg-[#1b1b1a]/95 px-4 text-[0.9375rem] font-medium text-[#f4f1e8] backdrop-blur-md transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#262624] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_0_1.5px_#c7f36b] active:scale-[0.97] motion-reduce:active:scale-100"
+                className="inline-flex min-h-[2.5rem] cursor-pointer items-center gap-[0.45rem] rounded-full border border-[#30302c] bg-[#1b1b1a]/95 px-4 text-[0.9375rem] font-medium text-[#f4f1e8] backdrop-blur-md transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#262624] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_0_1.5px_#c7f36b] active:scale-[0.96] motion-reduce:active:scale-100"
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <rect x="2" y="2" width="5" height="5" rx="1" />
@@ -722,7 +722,7 @@ function RewirerCanvas() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex min-h-[2.5rem] cursor-pointer items-center rounded-full border border-[#30302c] bg-[#1b1b1a]/95 px-4 text-[0.9375rem] font-medium text-[#f4f1e8] backdrop-blur-md transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#262624] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_0_1.5px_#c7f36b] active:scale-[0.97] motion-reduce:active:scale-100"
+                className="inline-flex min-h-[2.5rem] cursor-pointer items-center rounded-full border border-[#30302c] bg-[#1b1b1a]/95 px-4 text-[0.9375rem] font-medium text-[#f4f1e8] backdrop-blur-md transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#262624] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_0_1.5px_#c7f36b] active:scale-[0.96] motion-reduce:active:scale-100"
               >
                 Reset
               </button>
@@ -774,6 +774,8 @@ function RewirerCanvas() {
                       <li key={node.id} className="min-w-0">
                         <button
                           type="button"
+                          aria-pressed={active}
+                          onClick={() => setHoveredId((prev) => (prev === node.id ? null : node.id))}
                           onPointerEnter={(e) => {
                             if (e.pointerType === "mouse") setHoveredId(node.id);
                           }}
@@ -782,7 +784,7 @@ function RewirerCanvas() {
                           }}
                           onFocus={() => setHoveredId(node.id)}
                           onBlur={() => setHoveredId(null)}
-                          className={`flex min-h-[1.75rem] w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-[6px] px-1 text-left text-[0.875rem] leading-[1.2] transition-colors duration-150 ${
+                          className={`pressable flex min-h-[1.75rem] w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-[6px] px-1 text-left text-[0.875rem] leading-[1.2] ${
                             node.data.saving
                               ? "text-[var(--steel)]"
                               : active

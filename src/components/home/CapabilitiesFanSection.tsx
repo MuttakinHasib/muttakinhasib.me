@@ -5,6 +5,7 @@ import Link from "next/link";
 import { capabilities, type CapabilitySlug } from "@/data/capabilities";
 import { CapabilitySketch } from "@/components/showcases/CapabilitySketch";
 import { PillButton } from "@/components/ui/PillButton";
+import { MinusIcon, PlusIcon } from "@/components/ui/Icons";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 
@@ -39,10 +40,10 @@ export function CapabilitiesFanSection() {
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") setActiveSlug(cap.slug);
                 }}
-                className={`relative min-w-0 overflow-hidden rounded-[var(--radius-media)] border [contain:layout_paint] transition-[flex-grow,background-color,border-color] duration-600 ease-[var(--ease-lens)] ${
+                className={`relative min-w-0 overflow-hidden rounded-[var(--radius-media)] border [contain:layout_paint] transition-[flex-grow,background-color,border-color] duration-600 ease-[var(--ease-lens)] motion-reduce:transition-none ${
                   isActive
                     ? "flex-[4.6] border-[var(--ink)]/22 bg-[var(--paper-2)]"
-                    : "flex-[0.82] border-[var(--line)] bg-[var(--paper-2)]/55 hover:border-[var(--ink)]/20 hover:bg-[var(--paper-2)]/80"
+                    : "flex-[0.82] border-[var(--line)] bg-[var(--paper-2)]/55 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/20 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/80"
                 }`}
               >
                 {/* Collapsed Spine Layer (crossfades out when active; keyboard focusable) */}
@@ -52,10 +53,10 @@ export function CapabilitiesFanSection() {
                   aria-label={`Inspect ${cap.title}`}
                   tabIndex={isActive ? -1 : 0}
                   onClick={() => setActiveSlug(cap.slug)}
-                  className={`absolute inset-0 flex h-full w-full cursor-pointer flex-col items-start justify-between p-5 text-start transition-opacity duration-250 ease-[var(--ease-lens)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  className={`pressable absolute inset-0 flex h-full w-full cursor-pointer flex-col items-start justify-between p-5 text-start transition-opacity duration-250 ease-[var(--ease-lens)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--accent-deep)] ${
                     isActive
                       ? "pointer-events-none opacity-0"
-                      : "opacity-80 hover:opacity-100"
+                      : "opacity-80 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100"
                   }`}
                 >
                   <span className="measure font-medium text-[var(--steel)]">{cap.index}</span>
@@ -71,7 +72,7 @@ export function CapabilitiesFanSection() {
                 <div
                   aria-hidden={!isActive}
                   inert={!isActive}
-                  className={`absolute inset-y-0 start-0 flex w-[23.5rem] flex-col justify-between p-6 transition-[opacity,transform] duration-400 ease-[var(--ease-lens)] lg:w-[27rem] xl:w-[29.5rem] 2xl:w-[33.5rem] ${
+                  className={`absolute inset-y-0 start-0 flex w-[23.5rem] flex-col justify-between p-6 transition-[opacity,transform] duration-400 ease-[var(--ease-lens)] motion-reduce:translate-x-0 motion-reduce:transition-opacity lg:w-[27rem] xl:w-[29.5rem] 2xl:w-[33.5rem] ${
                     isActive
                       ? "translate-x-0 opacity-100 delay-100"
                       : "pointer-events-none -translate-x-2 opacity-0"
@@ -156,8 +157,8 @@ export function CapabilitiesFanSection() {
                       {cap.title}
                     </span>
                   </span>
-                  <span aria-hidden="true" className="font-mono text-xs text-[var(--steel)]">
-                    {isOpen ? "−" : "+"}
+                  <span aria-hidden="true" className="inline-flex text-[var(--steel)]">
+                    {isOpen ? <MinusIcon size={12} /> : <PlusIcon size={12} />}
                   </span>
                 </button>
 

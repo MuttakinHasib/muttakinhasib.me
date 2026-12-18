@@ -24,6 +24,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { StudioVaseSvg } from "./StudioVaseSvg";
 import { playSound } from "@/lib/sound";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 type PlaygroundMode = "planner" | "group" | "lod" | "presets";
@@ -210,7 +211,7 @@ function NodeRunPill({ label = "Run" }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f5] px-2.5 py-1 text-[10.5px] font-medium text-[#0b0b0d]">
       <span>{label}</span>
-      <span aria-hidden="true">→</span>
+      <ArrowRightIcon size={10} />
     </span>
   );
 }
@@ -311,31 +312,23 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
           <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2">
             <div className="nodrag flex items-center gap-1 text-[10px]">
               {(["UGC", "Hook", "Scene"] as const).map((m) => (
-                <span
+                <button
                   key={m}
-                  role="button"
-                  tabIndex={0}
+                  type="button"
+                  aria-pressed={adMode === m}
                   onClick={(e) => {
                     e.stopPropagation();
                     setAdMode(m);
                     playSound("tick");
                   }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.stopPropagation();
-                      e.preventDefault();
-                      setAdMode(m);
-                      playSound("tick");
-                    }
-                  }}
-                  className={`cursor-pointer rounded-md border px-1.5 py-0.5 transition-colors ${
+                  className={`pressable cursor-pointer rounded-md border px-1.5 py-0.5 ${
                     adMode === m
                       ? "border-white/20 bg-white/[0.12] font-medium text-[#f4f4f5]"
-                      : "border-white/[0.08] text-[#8e8e93] hover:text-[#f4f4f5]"
+                      : "border-white/[0.08] text-[#8e8e93] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#f4f4f5]"
                   }`}
                 >
                   {m}
-                </span>
+                </button>
               ))}
             </div>
             <NodeRunPill />
@@ -361,26 +354,18 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               ))}
             </div>
             <div className="nodrag flex items-center justify-between font-mono text-[9.5px] tabular-nums text-[#71717a]">
-              <span
-                role="button"
-                tabIndex={0}
+              <button
+                type="button"
+                aria-pressed={sfxPlaying}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSfxPlaying((v) => !v);
                   playSound("tick");
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    setSfxPlaying((v) => !v);
-                    playSound("tick");
-                  }
-                }}
-                className="cursor-pointer rounded bg-white/[0.07] px-1.5 py-0.5 text-[#f4f4f5] hover:bg-white/[0.14]"
+                className="pressable cursor-pointer rounded bg-white/[0.07] px-1.5 py-0.5 text-[#f4f4f5] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.14]"
               >
                 {sfxPlaying ? "Pause 0:02.8" : "Play 0:05.5"}
-              </span>
+              </button>
               <span>MP3 · 44.1kHz</span>
             </div>
           </div>
@@ -425,27 +410,21 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               >
                 Video track
               </div>
-              <span
-                role="button"
-                tabIndex={0}
+              <button
+                type="button"
+                aria-pressed={muteV}
+                aria-label={muteV ? "Unmute video track" : "Mute video track"}
                 onClick={(e) => {
                   e.stopPropagation();
                   setMuteV((v) => !v);
                   playSound("tick");
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    setMuteV((v) => !v);
-                  }
-                }}
-                className={`cursor-pointer rounded px-1 font-mono text-[8px] ${
+                className={`pressable inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded font-mono text-[8px] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] ${
                   muteV ? "text-[#52525b] line-through" : "text-[#d4d4d8]"
                 }`}
               >
                 V
-              </span>
+              </button>
             </div>
             <div className="flex items-center gap-1.5">
               <div
@@ -457,27 +436,21 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
               >
                 Audio track
               </div>
-              <span
-                role="button"
-                tabIndex={0}
+              <button
+                type="button"
+                aria-pressed={muteA}
+                aria-label={muteA ? "Unmute audio track" : "Mute audio track"}
                 onClick={(e) => {
                   e.stopPropagation();
                   setMuteA((v) => !v);
                   playSound("tick");
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    setMuteA((v) => !v);
-                  }
-                }}
-                className={`cursor-pointer rounded px-1 font-mono text-[8px] ${
+                className={`pressable inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded font-mono text-[8px] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] ${
                   muteA ? "text-[#52525b] line-through" : "text-[#d4d4d8]"
                 }`}
               >
                 A
-              </span>
+              </button>
             </div>
             <div
               aria-hidden="true"
@@ -518,25 +491,18 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
             Establishing shot → macro rim light → tabletop pour…
           </div>
           <div className="nodrag flex items-center justify-between border-t border-white/[0.06] pt-2 text-[10px] text-[#8e8e93]">
-            <span
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
+              aria-pressed={gridSize === "2×2"}
               onClick={(e) => {
                 e.stopPropagation();
                 setGridSize((g) => (g === "3×3" ? "2×2" : "3×3"));
                 playSound("tick");
               }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  setGridSize((g) => (g === "3×3" ? "2×2" : "3×3"));
-                }
-              }}
-              className="cursor-pointer rounded-md border border-white/12 bg-white/[0.05] px-1.5 py-0.5 text-[#f4f4f5] hover:border-white/25"
+              className="pressable cursor-pointer rounded-md border border-white/12 bg-white/[0.05] px-1.5 py-0.5 text-[#f4f4f5] [@media(hover:hover)_and_(pointer:fine)]:hover:border-white/25"
             >
               {gridSize} · 4K
-            </span>
+            </button>
             <NodeRunPill />
           </div>
         </div>
@@ -567,25 +533,18 @@ function RealNodeInterior({ data }: { data: RealNodeData }) {
                 </span>
               </div>
             )}
-            <span
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
+              aria-pressed={layersOverlay}
               onClick={(e) => {
                 e.stopPropagation();
                 setLayersOverlay((v) => !v);
                 playSound("tick");
               }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  setLayersOverlay((v) => !v);
-                }
-              }}
-              className="absolute right-2.5 bottom-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#f4f4f5] px-2.5 py-1 text-[10px] font-medium text-[#111113] shadow-sm hover:opacity-90"
+              className="pressable absolute right-2.5 bottom-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#f4f4f5] px-2.5 py-1 text-[10px] font-medium text-[#111113] shadow-sm [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
             >
               {layersOverlay ? "Done" : "Edit Layers"}
-            </span>
+            </button>
           </div>
           <div className="flex items-center justify-between border-t border-white/[0.06] pt-2 text-[10px] text-[#8e8e93]">
             <span>1080×1080 Artboard</span>
@@ -1679,6 +1638,7 @@ function StandaloneWorkflowCanvas({
           <div className="relative inline-flex items-center">
             <button
               type="button"
+              aria-pressed={builderOpen}
               onPointerEnter={(e) => {
                 if (e.pointerType !== "mouse") return;
                 setHoverBuild(true);
@@ -1694,10 +1654,10 @@ function StandaloneWorkflowCanvas({
                 setPublished(false);
                 playSound("click");
               }}
-              className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+              className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
                 builderOpen || hoverBuild
                   ? "border-[#8b5cf6] bg-[#2a1f47] text-[#e9d5ff]"
-                  : "border-[#6d4aff]/40 bg-[#1a1528] text-[#c4b5fd] hover:border-[#8b5cf6]"
+                  : "border-[#6d4aff]/40 bg-[#1a1528] text-[#c4b5fd] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#8b5cf6]"
               }`}
             >
               {builderOpen ? "Close App Builder" : "Build App"}
@@ -1742,7 +1702,7 @@ function StandaloneWorkflowCanvas({
               setGroupFeedback(null);
               playSound("tick");
             }}
-            className="cursor-pointer rounded-full border border-white/15 bg-[#161619] px-3 py-1 text-[11px] font-medium text-[#d4d4d8] transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:border-white/30 [@media(hover:hover)]:hover:text-[#f4f4f5] active:scale-[0.97] motion-reduce:active:scale-100"
+            className="cursor-pointer rounded-full border border-white/15 bg-[#161619] px-3 py-1 text-[11px] font-medium text-[#d4d4d8] transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-white/30 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#f4f4f5] active:scale-[0.96] motion-reduce:active:scale-100"
           >
             Reset slots
           </button>
@@ -1754,20 +1714,24 @@ function StandaloneWorkflowCanvas({
               { label: "25%", z: 0.25 },
               { label: "55%", z: 0.55 },
               { label: "100%", z: 1.0 },
-            ].map((p) => (
+            ].map((p) => {
+              const active = Math.abs(liveZoom - p.z) < 0.08;
+              return (
               <button
                 key={p.label}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleSetZoom(p.z)}
-                className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
-                  Math.abs(liveZoom - p.z) < 0.08
+                className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
+                  active
                     ? "bg-[#f4f4f5] text-[#0b0b0d]"
-                    : "text-[#a1a1aa] hover:text-[#f4f4f5]"
+                    : "text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#f4f4f5]"
                 }`}
               >
                 {p.label}
               </button>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -1777,14 +1741,15 @@ function StandaloneWorkflowCanvas({
               <button
                 key={key}
                 type="button"
+                aria-pressed={activePreset === key}
                 onClick={() => {
                   setActivePreset(key);
                   playSound("tick");
                 }}
-                className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+                className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
                   activePreset === key
                     ? "bg-[#f4f4f5] font-medium text-[#0b0b0d]"
-                    : "text-[#a1a1aa] hover:text-[#f4f4f5]"
+                    : "text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#f4f4f5]"
                 }`}
               >
                 {STARTER_PRESETS[key].label}
@@ -2016,8 +1981,9 @@ function StandaloneWorkflowCanvas({
               <button
                 type="button"
                 disabled={testRunState === "running"}
+                aria-busy={testRunState === "running"}
                 onClick={handleTestRun}
-                className="w-full cursor-pointer rounded-full border border-white/12 bg-[#1c1c20] py-2 text-[11.5px] font-medium text-[#f4f4f5] transition-colors hover:border-white/25 disabled:cursor-not-allowed disabled:opacity-60"
+                className="pressable w-full cursor-pointer rounded-full border border-white/12 bg-[#1c1c20] py-2 text-[11.5px] font-medium text-[#f4f4f5] enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:border-white/25 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {testRunState === "running"
                   ? "Running test…"
@@ -2027,11 +1993,12 @@ function StandaloneWorkflowCanvas({
               </button>
               <button
                 type="button"
+                aria-pressed={published}
                 onClick={() => {
                   setPublished(true);
                   playSound("found");
                 }}
-                className="w-full cursor-pointer rounded-full bg-[#f4f4f5] py-2 text-[11.5px] font-medium text-[#0b0b0d] transition-opacity hover:opacity-90"
+                className="pressable w-full cursor-pointer rounded-full bg-[#f4f4f5] py-2 text-[11.5px] font-medium text-[#0b0b0d] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
               >
                 {published ? "Published to Apps" : "Publish app"}
               </button>

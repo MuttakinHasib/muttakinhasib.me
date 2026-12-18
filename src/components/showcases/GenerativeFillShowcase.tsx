@@ -173,7 +173,7 @@ export function GenerativeFillShowcase({
                   aria-controls={`${uid}-panel-${plate.id}`}
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => selectPlate(plate.id)}
-                  className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+                  className={`tab-pill cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[11px] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
                     isActive
                       ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
                       : "border-[var(--line)] bg-transparent text-[var(--ink-2)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/50 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"

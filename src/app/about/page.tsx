@@ -159,7 +159,7 @@ export default function AboutPage() {
               <li key={cap.slug}>
                 <Link
                   href={`/capabilities/${cap.slug}`}
-                  className="link pressable inline-flex min-h-[36px] items-center font-display text-lg font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:text-xl"
+                  className="link pressable inline-flex min-h-[36px] items-center font-display text-lg font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)] md:text-xl"
                 >
                   {cap.title}
                 </Link>

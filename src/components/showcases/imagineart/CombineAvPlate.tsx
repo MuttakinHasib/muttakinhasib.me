@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { playSound } from "@/lib/sound";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import { KindredTeeArt } from "./KindredArtwork";
 
 const TOTAL_SEC = 24;
@@ -276,12 +277,13 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
 
             <button
               type="button"
+              aria-pressed={playing}
               onClick={() => {
                 playSound("tick");
                 setPlaying((p) => !p);
               }}
               aria-label={playing ? "Pause timeline" : "Play timeline"}
-              className="absolute bottom-3 left-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/75 text-white backdrop-blur-sm transition-transform [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black active:scale-95 motion-reduce:active:scale-100"
+              className="absolute bottom-3 left-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/75 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black active:scale-[0.96] motion-reduce:active:scale-100"
             >
               <TransportIcon kind={playing ? "pause" : "play"} />
             </button>
@@ -399,30 +401,32 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
               <div className="flex w-8 shrink-0 flex-col justify-end gap-2 pt-6">
                 <button
                   type="button"
+                  aria-pressed={videoMuted}
                   aria-label={videoMuted ? "Unmute video" : "Mute video"}
                   onClick={() => {
                     playSound("tick");
                     setVideoMuted((m) => !m);
                   }}
-                  className={`flex h-9 w-8 cursor-pointer items-center justify-center rounded-[7px] border transition-colors ${
+                  className={`pressable flex h-9 w-8 cursor-pointer items-center justify-center rounded-[7px] border ${
                     videoMuted
                       ? "border-[#ff3b30]/40 bg-[#ff3b30]/15 text-[#ff3b30]"
-                      : "border-white/[0.08] bg-white/[0.04] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                      : "border-white/[0.08] bg-white/[0.04] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                   }`}
                 >
                   <TransportIcon kind={videoMuted ? "mute" : "vol"} />
                 </button>
                 <button
                   type="button"
+                  aria-pressed={audioMuted}
                   aria-label={audioMuted ? "Unmute audio" : "Mute audio"}
                   onClick={() => {
                     playSound("tick");
                     setAudioMuted((m) => !m);
                   }}
-                  className={`flex h-9 w-8 cursor-pointer items-center justify-center rounded-[7px] border transition-colors ${
+                  className={`pressable flex h-9 w-8 cursor-pointer items-center justify-center rounded-[7px] border ${
                     audioMuted
                       ? "border-[#ff3b30]/40 bg-[#ff3b30]/15 text-[#ff3b30]"
-                      : "border-white/[0.08] bg-white/[0.04] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                      : "border-white/[0.08] bg-white/[0.04] text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                   }`}
                 >
                   <TransportIcon kind={audioMuted ? "mute" : "vol"} />
@@ -442,13 +446,20 @@ export function CombineAvPlate({ compact = false }: { compact?: boolean }) {
                 playSound("found");
                 setIsStale(false);
               }}
-              className={`cursor-pointer rounded-[9px] px-3 py-1 text-[11.5px] font-medium transition-colors active:scale-95 ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[9px] px-3 py-1 text-[11.5px] font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
                 isStale
                   ? "bg-[#94CC7A] text-[#09090b] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#a6dc8d]"
                   : "bg-[#f4f4f5] text-[#111111] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white"
               }`}
             >
-              {isStale ? "Re-render" : "Run →"}
+              {isStale ? (
+                "Re-render"
+              ) : (
+                <>
+                  <span>Run</span>
+                  <ArrowRightIcon size={11} />
+                </>
+              )}
             </button>
           </div>
         </div>

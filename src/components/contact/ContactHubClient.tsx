@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { contactLinks, profile } from "@/data/profile";
 import { PillButton } from "@/components/ui/PillButton";
+import { ArrowUpRightIcon, CheckIcon } from "@/components/ui/Icons";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { playSound } from "@/lib/sound";
 
 export function ContactHubClient() {
@@ -60,7 +62,7 @@ export function ContactHubClient() {
                 className="link pressable min-h-11 max-w-full font-display text-base font-medium break-all text-[var(--ink)] hover:text-[var(--accent-deep)] sm:text-xl sm:break-normal"
               >
                 <span>{item.value}</span>
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRightIcon size={14} />
                 {(item.href.startsWith("http") || item.href.endsWith(".pdf")) && (
                   <span className="sr-only"> (opens in new tab)</span>
                 )}
@@ -70,33 +72,39 @@ export function ContactHubClient() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={copyEmail}
-            className="pressable inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-5 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <span role="status" className="sr-only">
-              {copied ? "Email address copied" : ""}
-            </span>
-            <span className="inline-grid" aria-hidden="true">
-              <span
-                className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                  copied ? "opacity-0" : "opacity-100"
-                }`}
-              >
-                Copy email address
+          <Magnetic strength={0.18}>
+            <button
+              type="button"
+              onClick={copyEmail}
+              data-x="Button"
+              className="nav-item pressable inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-5 font-mono text-xs text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
+            >
+              <span role="status" className="sr-only">
+                {copied ? "Email address copied" : ""}
               </span>
-              <span
-                className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                  copied ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                Email copied ✓
+              <span className="inline-grid">
+                <span
+                  aria-hidden={copied}
+                  className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                    copied ? "opacity-0" : "opacity-100"
+                  }`}
+                >
+                  Copy email address
+                </span>
+                <span
+                  aria-hidden={!copied}
+                  className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                    copied ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <span>Email copied</span>
+                  <CheckIcon size={12} />
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          </Magnetic>
 
-          <PillButton href="/start-project" variant="primary">
+          <PillButton href="/start-project" variant="primary" data-x="Button">
             Open 3-step Brief
           </PillButton>
         </div>

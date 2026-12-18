@@ -7,7 +7,7 @@ export function CapabilityMicroDemo({ slug }: { slug: CapabilitySlug }) {
   const [step, setStep] = useState(0);
 
   const btnCls =
-    "pressable shrink-0 cursor-pointer rounded-full border border-[var(--line)] px-3 py-1 text-[var(--ink)] transition-colors hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+    "pressable shrink-0 cursor-pointer rounded-full border border-[var(--line)] px-3 py-1 text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent-deep)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]";
 
   switch (slug) {
     case "01-node-canvas": {

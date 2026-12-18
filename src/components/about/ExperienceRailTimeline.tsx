@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experience } from "@/data/experience";
@@ -206,9 +207,9 @@ export function ExperienceRailTimeline() {
                               <Link
                                 key={slug}
                                 href={`/work/${slug}`}
-                                className="pressable inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--line)] px-3 py-1 font-mono text-[11px] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                                className="pressable inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--line)] px-3 py-1 font-mono text-[11px] text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent-deep)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
                               >
-                                {cs.shortTitle} <span aria-hidden="true">↗</span>
+                                {cs.shortTitle} <ArrowUpRightIcon size={11} />
                               </Link>
                             );
                           })}
@@ -266,14 +267,14 @@ export function ExperienceRailTimeline() {
 
             <Link
               href="/start-project"
-              className="pressable group flex items-end justify-between gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+              className="pressable group flex items-end justify-between gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
             >
               <div className="min-w-0">
                 <p className="measure text-[var(--accent)]">Today</p>
                 <KineticHeading
                   as="span"
                   text="Next up: your team or product."
-                  className="display-2 mt-2 block text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent)]"
+                  className="display-2 mt-2 block text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent-deep)] group-focus-visible:text-[var(--accent-deep)]"
                 />
               </div>
 

@@ -706,7 +706,7 @@ export function BuildScrollytellingSection() {
         <div className="mt-12 flex items-center gap-4">
           <PillButton
             variant="primary"
-            href="/contact"
+            href="/start-project"
             data-x="Button"
             data-note="At least 44 pixels tall. Anything less, no thumb will hit."
             onClick={() => {
@@ -1582,8 +1582,8 @@ export function BuildScrollytellingSection() {
               onClick={() => scrollToTarget("#stance")}
               aria-hidden={done}
               tabIndex={done ? -1 : 0}
-              className={`link measure pressable pointer-events-auto mb-12 inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-[var(--ink)] transition-opacity duration-200 ${
-                done ? "pointer-events-none opacity-0" : "opacity-100"
+              className={`link measure pressable mb-12 inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-[var(--ink)] transition-opacity duration-200 ${
+                done ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"
               }`}
             >
               <span>Skip the build</span>

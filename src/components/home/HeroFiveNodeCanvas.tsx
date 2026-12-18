@@ -24,6 +24,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { playSound } from "@/lib/sound";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
 
 interface DisciplineNodeSpec {
@@ -156,7 +157,7 @@ function DisciplineCardNode({ data, selected }: NodeProps<Node<FiveNodeData>>) {
       className={`w-[244px] cursor-grab rounded-[14px] border bg-[var(--paper)] p-3.5 text-left text-[var(--ink)] transition-[border-color,box-shadow,opacity,transform] duration-200 ease-out active:cursor-grabbing ${
         isActive
           ? "opacity-100 shadow-[0_2px_6px_rgba(18,18,20,0.06),0_18px_38px_-18px_rgba(18,18,20,0.24)]"
-          : "border-[var(--line)] opacity-85 shadow-[0_1px_3px_rgba(18,18,20,0.04),0_10px_24px_-16px_rgba(18,18,20,0.14)] hover:-translate-y-0.5 hover:border-[var(--ink)]/35 hover:opacity-100"
+          : "border-[var(--line)] opacity-85 shadow-[0_1px_3px_rgba(18,18,20,0.04),0_10px_24px_-16px_rgba(18,18,20,0.14)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/35 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100 motion-reduce:hover:translate-y-0"
       }`}
     >
       {spec.hasTarget && (
@@ -190,7 +191,7 @@ function DisciplineCardNode({ data, selected }: NodeProps<Node<FiveNodeData>>) {
           data.onActivate(spec.rollIdx);
         }}
         aria-pressed={isActive}
-        className="mt-2 block w-full cursor-pointer rounded-[4px] text-left font-display text-[16px] font-semibold leading-tight tracking-tight text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        className="pressable mt-2 block w-full cursor-pointer rounded-[4px] text-left font-display text-[16px] font-semibold leading-tight tracking-tight text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
       >
         {spec.project}
       </button>
@@ -236,9 +237,10 @@ function DisciplineCardNode({ data, selected }: NodeProps<Node<FiveNodeData>>) {
           href={spec.href}
           onClick={(e) => e.stopPropagation()}
           aria-label={`Read ${spec.project} case study`}
-          className="shrink-0 font-mono text-[9.5px] font-medium text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:text-[var(--accent-deep)] hover:decoration-[var(--accent)]"
+          className="inline-flex shrink-0 items-center gap-0.5 font-mono text-[9.5px] font-medium text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 transition-colors hover:text-[var(--accent-deep)] hover:decoration-[var(--accent)]"
         >
-          Case study <span aria-hidden="true">↗</span>
+          <span>Case study</span>
+          <ArrowUpRightIcon size={10} />
         </Link>
       </div>
 
@@ -501,7 +503,7 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
           <button
             type="button"
             onClick={resetLayout}
-            className="pressable min-h-[32px] cursor-pointer rounded-full border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-1 font-mono text-[10px] text-[var(--steel)] backdrop-blur-sm hover:border-[var(--ink)]/40 hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="pressable min-h-[32px] cursor-pointer rounded-full border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-1 font-mono text-[10px] text-[var(--steel)] backdrop-blur-sm [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/40 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
           >
             Reset
           </button>

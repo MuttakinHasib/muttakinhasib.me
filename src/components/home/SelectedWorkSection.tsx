@@ -9,7 +9,9 @@ import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { CaseStudyShowcase } from "@/components/showcases/CaseStudyShowcase";
 import { MeasureFrame } from "@/components/motion/MeasureFrame";
 import { KineticHeading } from "@/components/motion/KineticHeading";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { PillButton } from "@/components/ui/PillButton";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -87,18 +89,19 @@ export function SelectedWorkSection({
             />
           </div>
 
-          <Link
-            href="/work"
-            className="nav-item pressable group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] px-4 font-mono text-xs text-[var(--ink)] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45"
-          >
-            <span>All work</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5"
+          <Magnetic strength={0.18}>
+            <Link
+              href="/work"
+              data-x="Button"
+              className="nav-item pressable group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] px-4 font-mono text-xs text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/60"
             >
-              ↗
-            </span>
-          </Link>
+              <span>All work</span>
+              <ArrowUpRightIcon
+                size={12}
+                className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 motion-reduce:transform-none"
+              />
+            </Link>
+          </Magnetic>
         </div>
 
         <div ref={listRef} className="space-y-8 md:space-y-12">

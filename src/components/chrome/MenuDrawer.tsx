@@ -2,9 +2,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { MenuChapterSketch, type MenuRouteKey } from "@/components/chrome/MenuChapterSketch";
+import { PillButton } from "@/components/ui/PillButton";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { profile } from "@/data/profile";
 import { discoveries } from "@/data/discoveries";
 
@@ -116,6 +119,7 @@ function MenuPreviewCard({ activeKey, open }: { activeKey: MenuRouteKey; open: b
 }
 
 export function MenuDrawer() {
+  const pathname = usePathname();
   const {
     menuOpen,
     setMenuOpen,
@@ -224,36 +228,47 @@ export function MenuDrawer() {
           {/* Left 7 cols: 5 staggered kinetic .display-1 chapter links */}
           <nav aria-label="Chapters" className="md:col-span-7">
             <ul className="grid gap-1 md:gap-2">
-              {NAV_ITEMS.map((item, idx) => (
+              {NAV_ITEMS.map((item, idx) => {
+                const isCurrentRoute =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
                 <li key={item.key} className="overflow-hidden">
                   <Link
                     href={item.href}
                     tabIndex={menuOpen ? 0 : -1}
+                    aria-current={isCurrentRoute ? "page" : undefined}
                     onPointerEnter={(e) => {
                       if (e.pointerType === "mouse") setHovered(item.key);
                     }}
                     onFocus={() => setHovered(item.key)}
                     onClick={() => setMenuOpen(false)}
                     style={{ transitionDelay: menuOpen ? `${100 + idx * 50}ms` : "0ms" }}
-                    className={`menu-stagger pressable group flex items-baseline gap-4 py-1 transition-transform duration-500 ease-[var(--ease-lens)] md:gap-6 ${
+                    className={`menu-stagger group flex items-baseline gap-4 py-1 transition-transform duration-500 ease-[var(--ease-lens)] md:gap-6 ${
                       menuOpen ? "translate-y-0" : "translate-y-[105%]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className="mb-[0.18em] h-2.5 w-2.5 shrink-0 self-end rounded-full bg-[var(--accent)] scale-75 opacity-0 transition-[transform,opacity] duration-200 ease-[var(--ease-lens)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                      className={`mb-[0.18em] h-2.5 w-2.5 shrink-0 self-end rounded-full bg-[var(--accent)] transition-[transform,opacity] duration-200 ease-[var(--ease-lens)] motion-reduce:transition-opacity ${
+                        isCurrentRoute
+                          ? "scale-100 opacity-100"
+                          : "scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                      }`}
                     />
                     <KineticHeading
                       as="span"
                       text={item.label}
-                      className="font-display text-[clamp(2.35rem,5.2vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.03em] text-[var(--paper)]/70 transition-colors duration-300 ease-[var(--ease-lens)] group-hover:text-[var(--paper)] group-focus-visible:text-[var(--paper)]"
+                      className={`font-display text-[clamp(2.35rem,5.2vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.03em] transition-colors duration-300 ease-[var(--ease-lens)] group-hover:text-[var(--paper)] group-focus-visible:text-[var(--paper)] ${
+                        isCurrentRoute ? "text-[var(--paper)]" : "text-[var(--paper)]/70"
+                      }`}
                     />
                     <span className="measure hidden text-[var(--paper)]/70 md:inline">
                       {item.meta}
                     </span>
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </nav>
 
@@ -270,36 +285,17 @@ export function MenuDrawer() {
             menuOpen ? "opacity-100" : "opacity-0"
           }`}
         >
-          {/* Col 1: Primary CTA with 45deg rotating arrow circle */}
+          {/* Col 1: Primary CTA with cursor-tracking glow, magnetic spring & 45deg arrow disc */}
           <div className="flex items-start">
-            <Link
+            <PillButton
               href="/start-project"
+              variant="dark-surface"
               tabIndex={menuOpen ? 0 : -1}
               onClick={() => setMenuOpen(false)}
-              className="group pressable inline-flex min-h-11 items-center gap-3 text-lg font-medium text-[var(--paper)]"
+              data-x="Button"
             >
-              <span>Start a project</span>
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  className="transition-transform duration-250 ease-[var(--ease-lens)] group-hover:rotate-45"
-                >
-                  <path
-                    d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </Link>
+              Start a project
+            </PillButton>
           </div>
 
           {/* Col 2: Direct contact, location & discovery readout */}
@@ -332,10 +328,10 @@ export function MenuDrawer() {
                   return (
                     <label
                       key={mode}
-                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs capitalize transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs capitalize transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
                         active
                           ? "bg-[var(--paper)] text-[var(--ink)]"
-                          : "text-[var(--paper)]/70 hover:text-[var(--paper)]"
+                          : "text-[var(--paper)]/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)]/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--paper)]"
                       }`}
                     >
                       <input
@@ -364,10 +360,10 @@ export function MenuDrawer() {
                   return (
                     <label
                       key={opt.label}
-                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                      className={`pressable inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 font-mono text-xs transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-deep)] ${
                         active
                           ? "bg-[var(--paper)] text-[var(--ink)]"
-                          : "text-[var(--paper)]/70 hover:text-[var(--paper)]"
+                          : "text-[var(--paper)]/70 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper)]/10 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--paper)]"
                       }`}
                     >
                       <input
@@ -394,7 +390,7 @@ export function MenuDrawer() {
                 tabIndex={menuOpen ? 0 : -1}
                 className="link pressable py-1 hover:text-[var(--paper)]"
               >
-                Resume (PDF) <span aria-hidden="true">↗</span>
+                Resume (PDF) <ArrowUpRightIcon size={11} />
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
               <a
@@ -404,7 +400,7 @@ export function MenuDrawer() {
                 tabIndex={menuOpen ? 0 : -1}
                 className="link pressable py-1 hover:text-[var(--paper)]"
               >
-                GitHub <span aria-hidden="true">↗</span>
+                GitHub <ArrowUpRightIcon size={11} />
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
               <a
@@ -414,7 +410,7 @@ export function MenuDrawer() {
                 tabIndex={menuOpen ? 0 : -1}
                 className="link pressable py-1 hover:text-[var(--paper)]"
               >
-                LinkedIn <span aria-hidden="true">↗</span>
+                LinkedIn <ArrowUpRightIcon size={11} />
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
             </div>

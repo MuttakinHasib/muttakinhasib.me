@@ -9,6 +9,7 @@ import { NoteDiagram } from "@/components/showcases/NoteDiagrams";
 import { CodeSnippetBlock } from "@/components/notes/CodeSnippetBlock";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { PillButton } from "@/components/ui/PillButton";
+import { ArrowLeftIcon } from "@/components/ui/Icons";
 
 export function generateStaticParams() {
   return notes.map((note) => ({ slug: note.slug }));
@@ -51,9 +52,13 @@ export default async function NoteDetailPage({
           <div className="measure flex flex-wrap items-center gap-3 text-[var(--steel)]">
             <Link
               href="/notes"
-              className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="link measure pressable group inline-flex min-h-[44px] items-center gap-1.5 text-[var(--steel)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)]"
             >
-              <span aria-hidden="true">←</span> Notes
+              <ArrowLeftIcon
+                size={12}
+                className="transition-transform duration-200 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transform-none"
+              />
+              <span>Notes</span>
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-[var(--accent)]">{note.cropLabel}</span>
@@ -112,7 +117,7 @@ export default async function NoteDetailPage({
               <h2 className="label text-[var(--steel)]">Related case study</h2>
               <div className="display-4 mt-1 text-[var(--ink)]">{related.title}</div>
             </div>
-            <PillButton href={`/work/${related.slug}`} variant="primary" magnetic={false}>
+            <PillButton href={`/work/${related.slug}`} variant="primary" data-x="Button">
               Read case study
             </PillButton>
           </div>

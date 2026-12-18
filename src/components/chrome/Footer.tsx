@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { milestoneStamps, profile } from "@/data/profile";
 
 export function Footer() {
@@ -98,7 +99,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
-                  GitHub <span aria-hidden="true">↗</span>
+                  GitHub <ArrowUpRightIcon size={12} />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
@@ -109,7 +110,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
-                  LinkedIn <span aria-hidden="true">↗</span>
+                  LinkedIn <ArrowUpRightIcon size={12} />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
@@ -120,7 +121,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="link pressable py-1 text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 >
-                  Resume (PDF) <span aria-hidden="true">↗</span>
+                  Resume (PDF) <ArrowUpRightIcon size={12} />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>

@@ -7,6 +7,7 @@ import { NoteDiagram } from "@/components/showcases/NoteDiagrams";
 import { MeasureFrame } from "@/components/motion/MeasureFrame";
 import { HoverLens } from "@/components/motion/HoverLens";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { usePortfolio } from "@/components/providers/PortfolioProvider";
 
 export function NotesIndexClient() {
@@ -81,15 +82,19 @@ export function NotesIndexClient() {
                   onPointerEnter={(e) => {
                     if (e.pointerType === "mouse") setHoveredSlug(note.slug);
                   }}
-                  className="group pressable grid items-baseline gap-3 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:grid-cols-12"
+                  className="group pressable grid items-baseline gap-3 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)] md:grid-cols-12"
                 >
                   <span className="measure text-[var(--accent)] md:col-span-2">{note.index}</span>
-                  <span className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] md:col-span-6">
+                  <span className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent-deep)] md:col-span-6">
                     {note.title}
                   </span>
                   <span className="measure text-[var(--steel)] md:col-span-2">{note.category}</span>
-                  <span className="measure text-right text-[var(--steel)] md:col-span-2">
-                    {note.readTime} <span aria-hidden="true">↗</span>
+                  <span className="measure inline-flex items-center justify-end gap-1 text-right text-[var(--steel)] md:col-span-2">
+                    <span>{note.readTime}</span>
+                    <ArrowUpRightIcon
+                      size={12}
+                      className="transition-transform duration-200 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                    />
                   </span>
                 </Link>
               ))}
@@ -141,14 +146,14 @@ export function NotesIndexClient() {
 
                       <Link
                         href={`/notes/${note.slug}`}
-                        className="cx-rise pressable mt-4 block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                        className="cx-rise mt-4 block space-y-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
                       >
                         <div className="measure flex items-center gap-3 text-[var(--steel)]">
                           <span className="text-[var(--accent)]">{note.category}</span>
                           <span>{note.dateLabel}</span>
                           <span>· {note.readTime}</span>
                         </div>
-                        <h2 className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+                        <h2 className="display-4 text-[var(--ink)] transition-colors group-hover:text-[var(--accent-deep)]">
                           {note.title}
                         </h2>
                         <p className="text-sm leading-relaxed text-[var(--ink-2)]">{note.summary}</p>

@@ -6,6 +6,8 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { MeasureFrame } from "@/components/motion/MeasureFrame";
 import { HoverLens } from "@/components/motion/HoverLens";
 import { KineticHeading } from "@/components/motion/KineticHeading";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 
 export function NotesPreviewSection() {
   return (
@@ -23,18 +25,19 @@ export function NotesPreviewSection() {
             />
           </div>
 
-          <Link
-            href="/notes"
-            className="nav-item pressable group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] px-4 font-mono text-xs text-[var(--ink)] hover:border-[var(--ink)]/45"
-          >
-            <span>All notes</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-300 ease-[var(--ease-lens)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          <Magnetic strength={0.18}>
+            <Link
+              href="/notes"
+              data-x="Button"
+              className="nav-item pressable group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] px-4 font-mono text-xs text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/45 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--paper-2)]/60"
             >
-              ↗
-            </span>
-          </Link>
+              <span>All notes</span>
+              <ArrowUpRightIcon
+                size={12}
+                className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 motion-reduce:transform-none"
+              />
+            </Link>
+          </Magnetic>
         </div>
 
         <ul className="grid gap-8 md:grid-cols-3 md:gap-6">
@@ -44,7 +47,7 @@ export function NotesPreviewSection() {
                 <MeasureFrame>
                   <Link
                     href={`/notes/${note.slug}`}
-                    className="block rounded-[var(--radius-media)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                    className="block rounded-[var(--radius-media)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-deep)]"
                   >
                     {/* 4:3 card with animated registration/crop lines + HoverLens */}
                     <div className="relative aspect-[4/3] overflow-visible rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper)]">

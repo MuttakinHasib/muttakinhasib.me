@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import type { NoteSlug } from "@/data/notes";
+import { CheckIcon } from "@/components/ui/Icons";
 import { playSound } from "@/lib/sound";
 
 const SNIPPETS: Record<NoteSlug, { filename: string; code: string }> = {
@@ -68,12 +69,25 @@ export function CodeSnippetBlock({ slug }: { slug: NoteSlug }) {
         <button
           type="button"
           onClick={copyCode}
-          className="pressable inline-grid cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-[11px] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="pressable inline-grid min-h-[32px] cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-[11px] text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent-deep)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
         >
-          <span className="col-start-1 row-start-1 invisible" aria-hidden="true">
-            Copied ✓
+          <span
+            aria-hidden={copied}
+            className={`col-start-1 row-start-1 transition-opacity duration-150 ease-[var(--ease-lens)] ${
+              copied ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            Copy
           </span>
-          <span className="col-start-1 row-start-1">{copied ? "Copied ✓" : "Copy"}</span>
+          <span
+            aria-hidden={!copied}
+            className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1 transition-opacity duration-150 ease-[var(--ease-lens)] ${
+              copied ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <span>Copied</span>
+            <CheckIcon size={11} />
+          </span>
         </button>
         <span className="sr-only" role="status" aria-live="polite">
           {copied ? `${filename} copied to clipboard` : ""}
@@ -81,7 +95,7 @@ export function CodeSnippetBlock({ slug }: { slug: NoteSlug }) {
       </div>
       <pre
         tabIndex={0}
-        className="overflow-x-auto overscroll-contain p-5 font-mono text-xs leading-relaxed text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--accent)]"
+        className="overflow-x-auto overscroll-contain p-5 font-mono text-xs leading-relaxed text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--accent-deep)]"
       >
         <code>{code}</code>
       </pre>

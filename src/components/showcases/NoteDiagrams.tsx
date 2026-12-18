@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { NoteSlug } from "@/data/notes";
+import { CheckIcon } from "@/components/ui/Icons";
 
 export function NoteDiagram({
   slug,
@@ -146,7 +147,9 @@ export function NoteDiagram({
                       className="flex items-center justify-between rounded border border-[var(--line)] bg-[var(--paper)] px-2 py-1"
                     >
                       <span>{row}</span>
-                      <span className="text-[var(--accent)]">{i < 2 ? "✓" : "LIVE"}</span>
+                      <span className="inline-flex items-center text-[var(--accent)]">
+                        {i < 2 ? <CheckIcon size={11} /> : "LIVE"}
+                      </span>
                     </div>
                   )
                 )}

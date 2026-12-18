@@ -7,15 +7,27 @@ interface MagneticProps {
   children: React.ReactNode;
   className?: string;
   strength?: number;
+  disabled?: boolean;
 }
 
-export function Magnetic({ children, className = "", strength = 0.32 }: MagneticProps) {
+export function Magnetic({
+  children,
+  className = "",
+  strength = 0.32,
+  disabled = false,
+}: MagneticProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const { prefersReducedMotion } = usePortfolio();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion) return;
+    if (!el || prefersReducedMotion || disabled) {
+      if (el) {
+        el.style.transform = "";
+        el.style.willChange = "";
+      }
+      return;
+    }
 
     const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
     if (!finePointer) return;
@@ -72,30 +84,35 @@ export function Magnetic({ children, className = "", strength = 0.32 }: Magnetic
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      // Subtract current translation so the spring tracks the untransformed anchor center
+      const cx = rect.left + rect.width / 2 - x;
+      const cy = rect.top + rect.height / 2 - y;
       tx = (e.clientX - cx) * strength;
       ty = (e.clientY - cy) * strength;
       ensureLoop();
     };
 
-    const onPointerLeave = () => {
+    const reset = () => {
       tx = 0;
       ty = 0;
       ensureLoop();
     };
 
     el.addEventListener("pointermove", onPointerMove, { passive: true });
-    el.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    el.addEventListener("pointerleave", reset, { passive: true });
+    el.addEventListener("pointercancel", reset, { passive: true });
+    window.addEventListener("blur", reset);
 
     return () => {
       el.removeEventListener("pointermove", onPointerMove);
-      el.removeEventListener("pointerleave", onPointerLeave);
+      el.removeEventListener("pointerleave", reset);
+      el.removeEventListener("pointercancel", reset);
+      window.removeEventListener("blur", reset);
       if (raf) cancelAnimationFrame(raf);
       el.style.transform = "";
       el.style.willChange = "";
     };
-  }, [prefersReducedMotion, strength]);
+  }, [prefersReducedMotion, strength, disabled]);
 
   return (
     <div ref={ref} className={`inline-block ${className}`}>

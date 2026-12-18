@@ -53,7 +53,7 @@ export function BrowserBar({ label, href }: BrowserBarProps) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className={`${FIELD} w-[min(46vw,320px)] transition-[background-color,transform] duration-150 ease-out hover:bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] active:scale-[0.98] motion-reduce:active:scale-100`}
+          className={`${FIELD} w-[min(46vw,320px)] transition-[background-color,transform] duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] active:scale-[0.96] motion-reduce:active:scale-100`}
         >
           {content}
           <span className="sr-only"> (opens in a new tab)</span>

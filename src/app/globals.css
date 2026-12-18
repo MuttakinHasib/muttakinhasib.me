@@ -120,18 +120,6 @@ html {
     touch-action: manipulation;
   }
 
-  button,
-  [role="button"],
-  .btn,
-  .pressable,
-  .nav-item,
-  .tab-pill,
-  .hud-pill {
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-
   @media (pointer: coarse) {
     input,
     textarea,
@@ -473,11 +461,13 @@ html.menu-open .menu-chrome-fade {
   color: #ffffff !important;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  transition: color 0.3s var(--ease-lens);
+@layer components {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: color 0.3s var(--ease-lens);
+  }
 }
 
 .nav-item::before,
@@ -551,19 +541,21 @@ html.menu-open .menu-chrome-fade {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav-item:hover::before,
-  .nav-item:hover::after,
-  .link:hover::before,
-  .link:hover::after {
+  .nav-item:not([data-x]):hover::before,
+  .nav-item:not([data-x]):hover::after,
+  .link:not([data-x]):hover::before,
+  .link:not([data-x]):hover::after {
     opacity: 1;
     transform: translate(0, 0);
   }
 }
 
 /* Tab pill: hover fill + sliding red corner brackets (matches .nav-item / .link) */
-.tab-pill {
-  position: relative;
-  -webkit-tap-highlight-color: transparent;
+@layer components {
+  .tab-pill {
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .tab-pill::before,
@@ -610,28 +602,30 @@ html.menu-open .menu-chrome-fade {
 }
 
 /* Metic .btn pill with cursor-tracking glow & rotating arrow disc */
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.875rem;
-  min-height: 3.25rem;
-  padding-block: 0;
-  padding-inline-start: 1.5rem;
-  padding-inline-end: 0.5rem;
-  border-radius: 999px;
-  overflow: hidden;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 0.16s var(--ease-lens),
-    background-color 0.25s var(--ease-lens),
-    border-color 0.25s var(--ease-lens),
-    color 0.25s var(--ease-lens);
+@layer components {
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    min-height: 3.25rem;
+    padding-block: 0;
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 0.5rem;
+    border-radius: 999px;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.16s var(--ease-lens),
+      background-color 0.25s var(--ease-lens),
+      border-color 0.25s var(--ease-lens),
+      color 0.25s var(--ease-lens);
+  }
 }
 
 .btn:disabled {
@@ -713,36 +707,38 @@ html.menu-open .menu-chrome-fade {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-secondary:hover {
+  .btn-secondary:not(:disabled):hover {
     border-color: color-mix(in srgb, var(--ink) 40%, transparent);
   }
 
-  .btn-dark-surface:hover {
+  .btn-dark-surface:not(:disabled):hover {
     border-color: color-mix(in srgb, var(--paper) 58%, transparent);
   }
 
-  .btn:hover .btn-glow {
+  .btn:not(:disabled):hover .btn-glow {
     opacity: 1;
   }
 
-  .btn:hover .btn-dot {
+  .btn:not(:disabled):hover .btn-dot {
     transform: translate(2px, -2px);
   }
 
-  .btn:hover .btn-dot svg {
+  .btn:not(:disabled):hover .btn-dot svg {
     transform: rotate(45deg);
   }
 }
 
-/* Tactile pressable for secondary controls */
-.pressable {
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 150ms ease-out,
-    opacity 150ms var(--ease-lens),
-    background-color 180ms var(--ease-lens),
-    border-color 180ms var(--ease-lens),
-    color 180ms var(--ease-lens);
+/* Tactile pressable for secondary controls (layered so Tailwind v4 transition utilities compose cleanly) */
+@layer components {
+  .pressable {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 150ms ease-out,
+      opacity 150ms var(--ease-lens),
+      background-color 180ms var(--ease-lens),
+      border-color 180ms var(--ease-lens),
+      color 180ms var(--ease-lens);
+  }
 }
 
 .pressable:not(:disabled):active {
@@ -1047,11 +1043,23 @@ html.menu-open .menu-chrome-fade {
 }
 
 /* Discovery HUD pill */
-.hud-pill {
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    border-color 0.25s var(--ease-lens),
-    transform 150ms ease-out;
+@layer components {
+  .hud-pill {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.2s var(--ease-lens),
+      border-color 0.25s var(--ease-lens),
+      transform 150ms ease-out;
+  }
+}
+
+.hud-pill:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.hud-pill[aria-expanded="true"] {
+  border-color: var(--ink);
+  background-color: var(--paper-2);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1141,7 +1149,7 @@ html.menu-open .menu-chrome-fade {
 /* Focus ring (layered in base so Tailwind v4 focus utilities can customize composite inputs) */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-deep);
     outline-offset: 3px;
   }
 }
@@ -1234,6 +1242,7 @@ html.menu-open .menu-chrome-fade {
   .scrub-word,
   .hud-pill,
   .nav-item,
+  .tab-pill,
   .link,
   body {
     transition:
@@ -1255,6 +1264,8 @@ html.menu-open .menu-chrome-fade {
 
   .nav-item::before,
   .nav-item::after,
+  .tab-pill::before,
+  .tab-pill::after,
   .link::before,
   .link::after {
     transition: opacity 160ms var(--ease-lens) !important;
@@ -1262,7 +1273,9 @@ html.menu-open .menu-chrome-fade {
   }
 
   .btn:active,
-  .pressable:active {
+  .pressable:active,
+  .hud-pill:active,
+  .group:active .cap-cta {
     transform: none;
   }
 
@@ -1581,9 +1594,14 @@ html.menu-open .menu-chrome-fade {
   font-weight: 500;
   white-space: nowrap;
   transition:
-    background-color 0.3s var(--ease-lens),
-    color 0.3s var(--ease-lens),
-    border-color 0.3s var(--ease-lens);
+    transform 150ms ease-out,
+    background-color 0.25s var(--ease-lens),
+    color 0.25s var(--ease-lens),
+    border-color 0.25s var(--ease-lens);
+}
+
+.group:active .cap-cta {
+  transform: scale(0.96);
 }
 
 .cap-cta-dot {
@@ -1595,12 +1613,12 @@ html.menu-open .menu-chrome-fade {
   background-color: var(--paper-2);
   color: var(--ink);
   transition:
-    background-color 0.3s var(--ease-lens),
-    color 0.3s var(--ease-lens);
+    background-color 0.25s var(--ease-lens),
+    color 0.25s var(--ease-lens);
 }
 
 .cap-cta-dot svg {
-  transition: transform 0.45s var(--ease-lens);
+  transition: transform 0.24s var(--ease-lens);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1629,6 +1647,10 @@ html.menu-open .menu-chrome-fade {
 .group:focus-visible .cap-cta-dot {
   background-color: var(--accent);
   color: #ffffff;
+}
+
+.group:focus-visible .cap-cta-dot svg {
+  transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

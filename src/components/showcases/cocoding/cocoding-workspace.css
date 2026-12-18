@@ -386,6 +386,23 @@
     border: 1px solid rgb(255 255 255 / 0.25);
     border-radius: 6px;
     background: rgb(255 255 255 / 0.06);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 140ms var(--ease-out);
+  }
+
+  .cw-send:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cw-send:not(:disabled):hover {
+      color: var(--c-text);
+      border-color: rgb(255 255 255 / 0.45);
+      background: rgb(255 255 255 / 0.12);
+    }
   }
 
   .cw-send:disabled {
@@ -532,6 +549,13 @@
 
   .cw-toggle button:active {
     transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cw-toggle button:not([aria-pressed="true"]):hover {
+      color: var(--c-text);
+      background: rgb(255 255 255 / 0.06);
+    }
   }
 
   .cw-toggle button[aria-pressed="true"] {
@@ -1183,11 +1207,19 @@
     color: #fff;
     border-radius: 6px;
     background: #18181b;
-    transition: transform 140ms var(--ease-out);
+    transition:
+      background-color 150ms ease,
+      transform 140ms var(--ease-out);
   }
 
   .cw-app-form button:active {
     transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cw-app-form button:hover {
+      background: #27272a;
+    }
   }
 
   .cw-app-filters {
@@ -1206,11 +1238,21 @@
     font-weight: 500;
     color: #52525b;
     border-radius: 4px;
-    transition: transform 140ms var(--ease-out);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      transform 140ms var(--ease-out);
   }
 
   .cw-app-filters button:active {
     transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cw-app-filters button:not([aria-pressed="true"]):hover {
+      color: #09090b;
+      background: rgb(255 255 255 / 0.6);
+    }
   }
 
   .cw-app-filters button[aria-pressed="true"] {
@@ -1259,6 +1301,7 @@
   @media (prefers-reduced-motion: reduce) {
     .cw-file:active,
     .cw-tree-file:active,
+    .cw-send:active,
     .cw-toggle button:active,
     .cw-app-form button:active,
     .cw-app-filters button:active {

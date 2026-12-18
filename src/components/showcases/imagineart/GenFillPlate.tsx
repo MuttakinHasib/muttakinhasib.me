@@ -193,11 +193,12 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
               <button
                 key={m}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   playSound("tick");
                   setMode(m);
                 }}
-                className={`cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-medium capitalize transition-[background-color,color] duration-150 ${EASE} focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
+                className={`cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-medium capitalize transition-[background-color,color,transform] duration-150 ${EASE} active:scale-[0.96] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
                   active
                     ? "bg-[#f4f4f5] text-[#111111]"
                     : "text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#f4f4f5]"
@@ -227,7 +228,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
               }}
               aria-label="Brush tool"
               aria-pressed={tool === "brush"}
-              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
+              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,transform] duration-150 ${EASE} active:scale-[0.96] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
                 tool === "brush"
                   ? "bg-white text-[#111111]"
                   : "text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
@@ -245,7 +246,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
               }}
               aria-label="Eraser tool"
               aria-pressed={tool === "eraser"}
-              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
+              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,transform] duration-150 ${EASE} active:scale-[0.96] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${
                 tool === "eraser"
                   ? "bg-white text-[#111111]"
                   : "text-[#a1a1aa] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
@@ -262,7 +263,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
                 setBrushSize((s) => (s === 20 ? 30 : s === 30 ? 44 : 20));
               }}
               aria-label={`Brush size ${brushSize} pixels`}
-              className="cursor-pointer rounded-full px-2 py-1 font-mono text-[11px] tabular-nums text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+              className={`cursor-pointer rounded-full px-2 py-1 font-mono text-[11px] tabular-nums text-[#a1a1aa] transition-[background-color,color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white active:scale-[0.96] motion-reduce:active:scale-100`}
             >
               {brushSize}px
             </button>
@@ -271,7 +272,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
               disabled={strokes.length === 0}
               onClick={handleUndo}
               aria-label="Undo mask stroke"
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[#a1a1aa] transition-[background-color,color,transform] duration-150 ${EASE} enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:text-white enabled:active:scale-[0.96] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-35`}
             >
               <ToolbarSvg>
                 <path d="M3.5 6.5h6a3.5 3.5 0 1 1 0 7H8M6 4L3.5 6.5 6 9" />
@@ -282,7 +283,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
               disabled={redoStack.length === 0}
               onClick={handleRedo}
               aria-label="Redo mask stroke"
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[#a1a1aa] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[#a1a1aa] transition-[background-color,color,transform] duration-150 ${EASE} enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.08] enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:text-white enabled:active:scale-[0.96] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-35`}
             >
               <ToolbarSvg>
                 <path d="M12.5 6.5h-6a3.5 3.5 0 1 0 0 7H8M10 4l2.5 2.5L10 9" />
@@ -302,11 +303,17 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
               <button
                 key={preset.label}
                 type="button"
+                aria-pressed={
+                  pad.t === preset.p.t &&
+                  pad.r === preset.p.r &&
+                  pad.b === preset.p.b &&
+                  pad.l === preset.p.l
+                }
                 onClick={() => {
                   playSound("tick");
                   setPad({ ...preset.p });
                 }}
-                className="cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] text-[#d4d4d8] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.1] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
+                className={`cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] text-[#d4d4d8] transition-[background-color,color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.1] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white active:scale-[0.96] motion-reduce:active:scale-100`}
               >
                 {preset.label}
               </button>
@@ -433,7 +440,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
                   }
                 }}
                 onBlur={() => setComparingOriginal(false)}
-                className="absolute top-2.5 right-2.5 inline-flex min-h-[24px] cursor-pointer items-center rounded-full border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-sm"
+                className={`absolute top-2.5 right-2.5 inline-flex min-h-[24px] cursor-pointer items-center rounded-full border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[10px] text-[#f4f4f5] backdrop-blur-sm transition-[background-color,border-color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:border-white/35 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-black/85 active:scale-[0.96] motion-reduce:active:scale-100`}
               >
                 {comparingOriginal ? "Original" : "Hold to compare"}
               </button>
@@ -474,7 +481,7 @@ export function GenFillPlate({ compact = false }: { compact?: boolean }) {
           type="submit"
           disabled={processing}
           aria-label="Generate fill"
-          className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f5] text-[#111111] transition-[background-color,transform] duration-150 ${EASE} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white active:scale-95 motion-reduce:active:scale-100 disabled:opacity-50`}
+          className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f5] text-[#111111] transition-[background-color,transform] duration-150 ${EASE} enabled:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white enabled:active:scale-[0.96] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50`}
         >
           {processing ? (
             <span className="size-3 animate-spin motion-reduce:animate-none rounded-full border-2 border-[#111111]/30 border-t-[#111111]" />
