@@ -17,7 +17,7 @@ const HeroFiveNodeCanvas = dynamic(
     loading: () => (
       <div
         aria-hidden="true"
-        className="h-[380px] w-full sm:h-[460px] lg:h-[600px]"
+        className="h-[270px] w-full sm:h-[440px] lg:h-[600px]"
       />
     ),
   }
@@ -175,7 +175,7 @@ export function HeroSection() {
 
       {/* Main Open 12-Column Stage: Left 5 cols copy, Right 7 cols full-area 5-node canvas */}
       <div className="shell relative z-10 my-auto py-3 lg:py-4">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-4">
+        <div className="grid items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-4">
           {/* Left Column: Editorial Headline, Positioning & Actions */}
           <div className="min-w-0 space-y-6 lg:col-span-5">
             <div className="space-y-3">

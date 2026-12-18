@@ -151,6 +151,17 @@ export function WordRoll({
       return { el, letters, out: false };
     };
 
+    const pruneOutgoing = (keepCount: number) => {
+      const outgoing = live.filter((item) => item.out);
+      const excess = outgoing.length - keepCount;
+      if (excess <= 0) return;
+      for (let i = 0; i < excess; i++) {
+        outgoing[i].el.remove();
+        const idx = live.indexOf(outgoing[i]);
+        if (idx > -1) live.splice(idx, 1);
+      }
+    };
+
     const show = (word: string, first: boolean) => {
       live.forEach((w) => {
         if (w.out) return;
@@ -171,6 +182,7 @@ export function WordRoll({
           live = live.filter((item) => item !== w);
         });
       });
+      pruneOutgoing(1);
 
       const w = makeWord(word);
       w.letters.forEach((l, k) => {
@@ -196,12 +208,12 @@ export function WordRoll({
     };
 
     const schedule = () => {
-      if (prefersReducedMotion || words.length <= 1) return;
       window.clearTimeout(cycleTimeoutId);
       cancel(cycleTimer);
       cycleTimer = null;
+      if (prefersReducedMotion || words.length <= 1 || document.hidden) return;
       cycleTimeoutId = window.setTimeout(() => {
-        if (!disposed) next(false);
+        if (!disposed && !document.hidden) next(false);
       }, intervalSec * 1000);
     };
 
@@ -234,10 +246,39 @@ export function WordRoll({
       }
     };
 
+    const onVisibilityChange = () => {
+      if (disposed) return;
+      if (document.hidden) {
+        window.clearTimeout(cycleTimeoutId);
+        cancel(cycleTimer);
+        cycleTimer = null;
+        return;
+      }
+
+      timers.length = 0;
+      pruneOutgoing(0);
+      const current = live[live.length - 1];
+      if (current) {
+        for (const l of current.letters) {
+          l.s.x = 0;
+          l.s.v = 0;
+          l.s.t = 0;
+          l.el.style.willChange = "";
+        }
+        widthSpring.t = current.el.offsetWidth;
+        widthSpring.x = widthSpring.t;
+        widthSpring.v = 0;
+        paintImmediate();
+      }
+      last = performance.now();
+      schedule();
+    };
+
     if (typeof document !== "undefined" && document.fonts?.ready) {
       document.fonts.ready.then(remeasure);
     }
     window.addEventListener("resize", remeasure, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     const loop = (now: number) => {
       rafId = 0;
@@ -302,6 +343,7 @@ export function WordRoll({
       cancelAnimationFrame(rafId);
       window.clearTimeout(cycleTimeoutId);
       window.removeEventListener("resize", remeasure);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       triggerNextRef.current = null;
       slot.innerHTML = "";
     };

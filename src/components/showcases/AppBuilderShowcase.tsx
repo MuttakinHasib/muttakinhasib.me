@@ -26,6 +26,7 @@ import { StudioVaseSvg } from "./StudioVaseSvg";
 import { playSound } from "@/lib/sound";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
+import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 
 type PlaygroundMode = "planner" | "group" | "lod" | "presets";
 type PortKind = "text" | "image" | "video" | "audio";
@@ -1287,6 +1288,7 @@ function StandaloneWorkflowCanvas({
 
   const canvasWrapRef = useRef<HTMLDivElement | null>(null);
   useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.18, maxZoom: 1.4 });
+  const isCoarsePointer = useCoarsePointer();
 
   const fitOptions = useMemo(
     () =>
@@ -1778,14 +1780,16 @@ function StandaloneWorkflowCanvas({
             fitViewOptions={fitOptions}
             minZoom={0.18}
             maxZoom={1.4}
-            selectionOnDrag={fixedMode === "group"}
+            selectionOnDrag={fixedMode === "group" && !isCoarsePointer}
             selectionMode={SelectionMode.Partial}
             panOnDrag={false}
             panOnScroll={false}
             onNodesChange={fixedMode === "group" ? handleGroupNodesChange : undefined}
             zoomOnScroll={false}
-            zoomOnPinch
+            zoomOnPinch={!isCoarsePointer}
             zoomOnDoubleClick={false}
+            nodesDraggable={!isCoarsePointer}
+            nodesConnectable={!isCoarsePointer}
             preventScrolling={false}
             proOptions={{ hideAttribution: true }}
             onMove={(_evt, viewport: Viewport) => {

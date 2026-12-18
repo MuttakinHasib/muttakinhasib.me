@@ -21,6 +21,7 @@ import {
 import { playSound } from "@/lib/sound";
 import { HandNudge } from "@/components/ui/HandNudge";
 import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
+import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 
 const TaskKind = {
   TOOL: "tool",
@@ -419,6 +420,7 @@ function RewirerCanvas() {
   const { setViewport } = useReactFlow();
   const canvasWrapRef = useRef<HTMLDivElement | null>(null);
   useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.2, maxZoom: 1.5 });
+  const isCoarsePointer = useCoarsePointer();
   const [nodes, setNodes, onNodesChange] = useNodesState<AgentNode>(INITIAL_NODES);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(INITIAL_EDGES);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -698,9 +700,11 @@ function RewirerCanvas() {
             maxZoom={1.5}
             zoomOnScroll={false}
             panOnScroll={false}
-            zoomOnPinch
+            zoomOnPinch={!isCoarsePointer}
             zoomOnDoubleClick={false}
             panOnDrag={false}
+            nodesDraggable={!isCoarsePointer}
+            nodesConnectable={!isCoarsePointer}
             preventScrolling={false}
             proOptions={{ hideAttribution: true }}
           >

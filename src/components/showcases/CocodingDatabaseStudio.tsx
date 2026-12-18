@@ -21,6 +21,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { playSound } from "@/lib/sound";
 import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
+import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 
 type TableId = "todo_tags" | "todos" | "tags" | "lists" | "sessions" | "users";
 
@@ -555,6 +556,7 @@ function DatabaseStudioInner() {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const canvasWrapRef = React.useRef<HTMLDivElement | null>(null);
   useModifierWheelZoom({ containerRef: canvasWrapRef, minZoom: 0.35, maxZoom: 1.35 });
+  const isCoarsePointer = useCoarsePointer();
 
   const viewNodes = useMemo(
     () =>
@@ -784,9 +786,11 @@ function DatabaseStudioInner() {
             maxZoom={1.35}
             zoomOnScroll={false}
             panOnScroll={false}
-            zoomOnPinch
+            zoomOnPinch={!isCoarsePointer}
             zoomOnDoubleClick={false}
             panOnDrag={false}
+            nodesDraggable={!isCoarsePointer}
+            nodesConnectable={!isCoarsePointer}
             preventScrolling={false}
             proOptions={{ hideAttribution: true }}
             style={{ backgroundColor: DB_TOKENS.bgCanvas }}

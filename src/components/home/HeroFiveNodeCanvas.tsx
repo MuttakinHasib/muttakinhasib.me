@@ -26,6 +26,7 @@ import { usePortfolio } from "@/components/providers/PortfolioProvider";
 import { playSound } from "@/lib/sound";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { useModifierWheelZoom } from "@/hooks/useModifierWheelZoom";
+import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 
 interface DisciplineNodeSpec {
   id: string;
@@ -379,6 +380,7 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
 
   const [nodes, setNodes, onNodesChange] = useNodesState<Node<FiveNodeData>>(buildInitialNodes());
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge<FiveEdgeData>>(buildInitialEdges());
+  const isTouchDevice = useCoarsePointer();
 
   const handleActivate = useCallback(
     (idx: number) => {
@@ -471,7 +473,7 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
       data-no-lens="true"
       data-x="ReactFlow"
       data-note="Unboxed 5-node @xyflow/react v13 canvas synced with the rolling Hero headline."
-      className="hero-flow-surface relative h-[380px] w-full bg-transparent sm:h-[460px] lg:h-[600px]"
+      className="hero-flow-surface relative h-[270px] w-full bg-transparent sm:h-[440px] lg:h-[600px]"
     >
       <ReactFlow
         nodes={nodes}
@@ -490,24 +492,28 @@ function FiveNodeInner({ activeIndex, onSelectIndex }: HeroFiveNodeCanvasProps) 
         maxZoom={1.15}
         zoomOnScroll={false}
         panOnScroll={false}
-        zoomOnPinch
+        zoomOnPinch={!isTouchDevice}
         zoomOnDoubleClick={false}
         panOnDrag={false}
+        nodesDraggable={!isTouchDevice}
+        nodesConnectable={!isTouchDevice}
         preventScrolling={false}
         proOptions={{ hideAttribution: true }}
       >
-        <Panel position="top-right" className="!m-0 flex items-center gap-2">
-          <span className="pointer-events-none hidden font-hand text-base font-semibold text-[var(--accent-deep)] sm:inline">
-            Drag any node or connect a port.
-          </span>
-          <button
-            type="button"
-            onClick={resetLayout}
-            className="pressable min-h-[32px] cursor-pointer rounded-full border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-1 font-mono text-[10px] text-[var(--steel)] backdrop-blur-sm [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/40 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
-          >
-            Reset
-          </button>
-        </Panel>
+        {!isTouchDevice && (
+          <Panel position="top-right" className="!m-0 flex items-center gap-2">
+            <span className="pointer-events-none hidden font-hand text-base font-semibold text-[var(--accent-deep)] sm:inline">
+              Drag any node or connect a port.
+            </span>
+            <button
+              type="button"
+              onClick={resetLayout}
+              className="pressable min-h-[32px] cursor-pointer rounded-full border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-1 font-mono text-[10px] text-[var(--steel)] backdrop-blur-sm [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--ink)]/40 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-deep)]"
+            >
+              Reset
+            </button>
+          </Panel>
+        )}
       </ReactFlow>
     </div>
   );
