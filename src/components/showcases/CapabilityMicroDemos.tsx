@@ -62,7 +62,7 @@ export function CapabilityMicroDemo({ slug }: { slug: CapabilitySlug }) {
       const locales = ["EN", "FR", "DE", "JA", "ES"];
       return (
         <div className="flex items-center justify-between gap-2 rounded-[8px] border border-[var(--line)] bg-[var(--paper)] px-3 py-2 font-mono text-[11px]">
-          <span>Locale: {locales[step % locales.length]} (16 total)</span>
+          <span>Locale: {locales[step % locales.length]} · next-intl</span>
           <button
             type="button"
             onClick={(e) => {

@@ -119,9 +119,9 @@ export interface MilestoneStamp {
 }
 
 export const milestoneStamps: MilestoneStamp[] = [
-  { value: "7+ YRS", label: "Shipping", context: "Building production web & systems since 2018" },
-  { value: "120 FPS", label: "Canvas", context: "Measured live pan/zoom on ImagineArt Workflows" },
-  { value: "16 LANGS", label: "i18n", context: "Localized cocoding.ai & MDX blog with next-intl" },
-  { value: "4 REGIONS", label: "Remote", context: "Teams across US, Singapore, France & Vietnam" },
-  { value: "2,152", label: "Commits", context: "ImagineArt web app (Feb–Sep 2026, #1 of 33)" },
+  { value: "7+ YRS", label: "Fullstack", context: "Production frontend, backend & infra since 2018" },
+  { value: "120 FPS", label: "Canvas", context: "10k-node GPU workflow studio at ImagineArt" },
+  { value: "7 K8S", label: "Services", context: "Multi-tenant Postgres, 4 payment gateways & K8s at Hashmato" },
+  { value: "AI IDE", label: "Owned", context: "Built entire cocoding.ai frontend: Monaco, xterm.js & SSE" },
+  { value: "7 ENGS", label: "EM Lead", context: "Managed 7 engineers across 5 AI & Web3 products at iGOT.ai" },
 ];

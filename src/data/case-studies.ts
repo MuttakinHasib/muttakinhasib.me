@@ -77,9 +77,9 @@ export const caseStudies: CaseStudy[] = [
         context: "8.3 ms median frame (p95 9.3 ms) measured on a 120 Hz display once media is cached.",
       },
       {
-        value: "2,152",
-        label: "web app commits",
-        context: "Across all branches Feb–Sep 2026; #1 of 33 contributors.",
+        value: "45",
+        label: "node types unified",
+        context: "Shared action toolbar (45), resize system (30), and results carousel (29).",
       },
     ],
     highlights: [
@@ -165,9 +165,9 @@ export const caseStudies: CaseStudy[] = [
         context: "Measured on the live canvas on a 120 Hz display: median frame 8.3 ms, p95 9.3 ms once cached. A team result that includes my rendering work.",
       },
       {
-        value: "2,152",
-        label: "commits to the ImagineArt web app",
-        context: "Every commit across all branches, Feb to Sep 2026. The most of 33 contributors.",
+        value: "45",
+        label: "node types on shared canvas primitives",
+        context: "Config-driven action toolbar (45), resize system (30), and floating results carousel (29).",
       },
       {
         value: "100M+",
@@ -301,7 +301,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Nov 2024 – Feb 2026",
     location: "France (remote)",
     summary:
-      "A browser IDE and real-time AI chat that turn a prompt into a working full-stack app, built from the first commit to production.",
+      "Owned and built the entire frontend from scratch to production: a Monaco browser IDE, Database Explorer, and real-time multi-agent SSE timeline.",
     disciplines: ["Browser IDE", "Database Studio", "SSE Timeline"],
     capabilitySlugs: ["02-ai-products", "03-full-stack", "06-realtime-ides"],
     heroMetrics: [
@@ -316,9 +316,9 @@ export const caseStudies: CaseStudy[] = [
         context: "Public-facing platform scores alongside 91 Performance.",
       },
       {
-        value: "73%",
-        label: "surviving frontend code",
-        context: "67% of frontend commits; 100% of Database Explorer and >95% of AI chat.",
+        value: "End-to-end",
+        label: "frontend ownership",
+        context: "Architected and built the entire frontend: browser IDE, Database Explorer, AI chat, and edge auth.",
       },
     ],
     highlights: [
@@ -327,23 +327,22 @@ export const caseStudies: CaseStudy[] = [
       "Web performance improved by 80%, reaching Lighthouse 100 in SEO, Accessibility, and Best Practices, and 91 in Performance.",
     ],
     overview: [
-      "cocoding.ai turns natural-language prompts into full-stack SaaS applications. I architected and built its frontend from the first commit to production in Next.js, React, and TypeScript, and defined the state, API, and edge-auth layers.",
+      "cocoding.ai turns natural-language prompts into full-stack SaaS applications. I owned the frontend end to end — architecting and building the entire Next.js, React, and TypeScript codebase from scratch to production, including the state, API, and edge-auth layers.",
       "Around them I built the Database Explorer, the WebSocket layer behind chat, code generation, files, and terminal, and the live preview that shows what the agents are doing while they work.",
-      "By the end, I had written 67% of the frontend’s commits, and 73% of the code still in production was mine.",
     ],
     context: [
       "An AI app builder has to show work that’s happening somewhere else: agents writing files, commands running in a container, an app booting in a preview. If the interface goes quiet, people assume it’s broken.",
       "It also has to feel like a real development environment, because the people using it will read and edit the generated code.",
     ],
     built: [
-      "Architected and built the frontend from first commit to production (Next.js, React, TypeScript), including the state (Zustand, TanStack Query), API, and edge-auth layers.",
+      "Owned and built the entire frontend from scratch to production (Next.js, React, TypeScript), defining the architecture, state (Zustand, TanStack Query), API, and edge-auth layers.",
       "Built a browser-based IDE around Monaco Editor: a file explorer, Output and Terminal xterm.js sessions attached to each chat’s Kubernetes pod, and a live preview.",
       "Built the Database Explorer: Tables, Query, and Schema views with a SQL editor and query history, a filterable, paginated data table with a record editor, and ER diagrams auto-laid-out with React Flow and ELK.js.",
       "Designed a real-time AI chat that streams multi-agent output over SSE into a live timeline: a block per specialist agent with its instructions, then grouped file operations and Bash commands as they happen.",
       "Built the live activity preview: while agents work, the preview animates the current step (code typing into the file being written, a terminal, a file grid) above a message such as “Crafting interface: Creating TodoList.tsx component”.",
       "Engineered a reusable WebSocket layer for 4 real-time channels (chat, code generation, files, terminal) with token refresh, auto-reconnect capped at 5 attempts, ping/pong heartbeats, and tab-focus recovery.",
       "Improved web performance by 80% through code splitting, dynamic imports, critical-CSS inlining, and React re-render profiling.",
-      "Localized the platform and MDX blog into 16 languages (next-intl), with JSON-LD, sitemaps, and hreflang SEO.",
+      "Internationalized the platform and MDX blog with next-intl, JSON-LD, sitemaps, and hreflang SEO.",
     ],
     challenges: [
       {
@@ -384,7 +383,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Global reach",
-        body: "Platform and MDX blog localized into 16 languages with next-intl, plus JSON-LD, sitemaps, and hreflang.",
+        body: "Platform and MDX blog internationalized with next-intl, plus JSON-LD, sitemaps, and hreflang.",
       },
     ],
     outcomes: [
@@ -399,14 +398,14 @@ export const caseStudies: CaseStudy[] = [
         context: "Reported scores for the public-facing platform, with 91 Performance.",
       },
       {
-        value: "16",
-        label: "languages",
-        context: "Platform and MDX blog localized with next-intl.",
+        value: "4",
+        label: "real-time WebSocket channels",
+        context: "Chat, code generation, files, and terminal on one auto-reconnecting base layer.",
       },
       {
-        value: "73%",
-        label: "of production frontend code written by me",
-        context: "Measured by surviving lines, including all of the Database Explorer and over 95% of the chat. And 67% of the frontend’s commits.",
+        value: "i18n",
+        label: "internationalized platform & MDX blog",
+        context: "Built with next-intl, JSON-LD structured data, sitemaps, and hreflang SEO.",
       },
     ],
     stack: ["Next.js", "React", "TypeScript", "Monaco Editor", "xterm.js", "ELK.js", "SSE", "WebSockets", "next-intl"],

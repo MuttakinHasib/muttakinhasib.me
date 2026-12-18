@@ -67,12 +67,12 @@ export const capabilities: Capability[] = [
     shortTitle: "Full-Stack Web",
     summary: "Next.js, React, TypeScript, and design craft.",
     detail:
-      "Typed products built end to end from first commit to production, combining crisp interface physics, code splitting, and 16-language localization.",
+      "Typed products built end to end from first commit to production, combining crisp interface physics, code splitting, and full internationalization.",
     proofMetric: "+80% perf · Lighthouse 100 SEO/A11y",
     deliverables: [
       "End-to-end Next.js App Router and TypeScript web applications from first commit",
       "Core Web Vitals tuning, route-level code splitting, and zero-shift layouts",
-      "16-language localization with next-intl and RTL-safe logical CSS",
+      "Internationalization (i18n) with next-intl and RTL-safe logical CSS",
       "WCAG 2.2 keyboard navigation, focus management, and semantic landmarks",
     ],
     stack: ["Next.js", "React", "TypeScript", "Zustand", "TanStack Query", "next-intl"],

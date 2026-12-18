@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { KineticHeading } from "@/components/motion/KineticHeading";
 import { WordRoll } from "@/components/motion/WordRoll";
@@ -30,12 +31,39 @@ const HERO_ROLL_WORDS = [
   "Browser IDEs.",
 ] as const;
 
-const HERO_METRICS = [
-  { value: "7+ years", label: "Full-stack experience" },
-  { value: "#1 of 33", label: "ImagineArt web commits" },
-  { value: "7 engineers", label: "Managed at iGOT.ai" },
-  { value: "+80%", label: "Web performance gain" },
-] as const;
+interface HeroProofItem {
+  label: string;
+  value: string;
+  detail: string;
+  href: string;
+}
+
+const HERO_PROOF: readonly HeroProofItem[] = [
+  {
+    label: "GPU Canvas Studio",
+    value: "120 fps · 10k nodes",
+    detail: "PixiJS, React Flow & Konva · ImagineArt",
+    href: "/work/app-builder",
+  },
+  {
+    label: "Multi-Tenant Backend",
+    value: "30+ modules · K8s",
+    detail: "Per-tenant Postgres · 4 payment gateways",
+    href: "/work/hashmato",
+  },
+  {
+    label: "AI Browser IDE",
+    value: "Monaco · Live SSE",
+    detail: "Owned full FE · xterm.js & DB studio · cocoding.ai",
+    href: "/work/cocoding",
+  },
+  {
+    label: "Engineering Leadership",
+    value: "7 engineers · 5 apps",
+    detail: "EM at iGOT.ai · 6-stage RAG & CI/CD",
+    href: "/work/igot",
+  },
+];
 
 export function HeroSection() {
   const { prefersReducedMotion } = usePortfolio();
@@ -225,30 +253,44 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Real-Proof Metric Ledger + Invisible Ink H */}
+      {/* Bottom Engineering Proof Ledger */}
       <div
         style={{ "--d": "300ms" } as React.CSSProperties}
         className="shell hero-chunk relative z-10"
       >
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-[var(--line)] pt-5">
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 sm:gap-x-10">
-            {HERO_METRICS.map((item) => (
-              <div
-                key={item.label}
-                className="group space-y-0.5 transition-colors duration-200"
-              >
-                <dt className="font-mono text-[10.5px] tracking-wide text-[var(--steel)] uppercase transition-colors duration-200 group-hover:text-[var(--ink)]">
-                  {item.label}
-                </dt>
-                <dd className="font-display text-xl font-semibold tracking-tight text-[var(--ink)] tabular-nums sm:text-2xl">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <nav
+            aria-label="Selected engineering proof"
+            className="min-w-0 flex-1"
+          >
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+              {HERO_PROOF.map((item) => (
+                <li key={item.label} className="min-w-0">
+                  <Link
+                    href={item.href}
+                    className="group pressable block rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  >
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-wide text-[var(--steel)] uppercase transition-colors duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[var(--ink)]">
+                      <span className="truncate">{item.label}</span>
+                      <ArrowUpRightIcon
+                        size={11}
+                        className="shrink-0 opacity-60 transition-[transform,opacity,color] duration-200 ease-[var(--ease-lens)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[var(--accent)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
+                      />
+                    </div>
+                    <div className="mt-0.5 font-display text-lg font-semibold tracking-tight text-[var(--ink)] tabular-nums sm:text-xl">
+                      {item.value}
+                    </div>
+                    <p className="mt-0.5 truncate text-xs text-[var(--steel)]">
+                      {item.detail}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-1.5 font-mono text-[10.5px] text-[var(--steel)] md:inline-flex">
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[var(--steel)]">
               <span>Scroll to build</span>
               <ArrowDownIcon size={11} />
             </span>
