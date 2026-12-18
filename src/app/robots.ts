@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getRequestOrigin } from "@/lib/origin";
+import { getCanonicalOrigin } from "@/lib/origin";
 
-export default async function robots(): Promise<MetadataRoute.Robots> {
-  const origin = await getRequestOrigin();
+export default function robots(): MetadataRoute.Robots {
+  const origin = getCanonicalOrigin();
 
   return {
     rules: {

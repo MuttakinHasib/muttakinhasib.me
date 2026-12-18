@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: "Start a project",
   description:
     "Send a structured engineering brief for a full-time remote role or a product build with Muttakin Islam Hasib.",
+  alternates: {
+    canonical: "/start-project",
+  },
+  openGraph: {
+    url: "/start-project",
+    title: "Start a project · Hasib",
+    description:
+      "Send a structured engineering brief for a full-time remote role or a product build with Muttakin Islam Hasib.",
+  },
 };
 
 export default function StartProjectPage() {

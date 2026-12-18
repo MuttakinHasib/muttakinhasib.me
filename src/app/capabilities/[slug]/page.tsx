@@ -29,6 +29,14 @@ export async function generateMetadata({
   return {
     title: cap.title,
     description: `${cap.summary} ${cap.detail}`,
+    alternates: {
+      canonical: `/capabilities/${cap.slug}`,
+    },
+    openGraph: {
+      url: `/capabilities/${cap.slug}`,
+      title: `${cap.title} · Hasib`,
+      description: `${cap.summary} ${cap.detail}`,
+    },
   };
 }
 
@@ -64,7 +72,7 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
           {/* Left 7 cols: title, positioning & CTAs */}
           <div className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="measure font-medium text-[var(--accent)]">
+              <span className="measure font-medium text-[var(--accent-deep)]">
                 {cap.index} / 08
               </span>
               <span className="measure text-[var(--steel)]">{cap.proofMetric}</span>
@@ -131,7 +139,7 @@ export default async function CapabilityDetailPage({ params }: CapabilityDetailP
                   data-x={`Scope 0${idx + 1}`}
                   className="rule space-y-2.5 pt-5"
                 >
-                  <div className="measure text-[var(--accent)]">
+                  <div className="measure text-[var(--accent-deep)]">
                     {String(idx + 1).padStart(2, "0")}
                   </div>
                   <p className="text-sm leading-relaxed text-[var(--ink)] md:text-base">

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getRequestOrigin } from "@/lib/origin";
+import { getCanonicalOrigin } from "@/lib/origin";
 import { capabilities } from "@/data/capabilities";
 
 const CASE_STUDY_SLUGS = [
@@ -16,8 +16,8 @@ const NOTE_SLUGS = [
   "timeline-not-a-spinner",
 ] as const;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const origin = await getRequestOrigin();
+export default function sitemap(): MetadataRoute.Sitemap {
+  const origin = getCanonicalOrigin();
   const lastModified = new Date("2026-10-12");
 
   const staticRoutes = [

@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: "Notes",
   description:
     "Engineering notes and interactive diagrams on 120fps canvas rendering budgets, batched PostgreSQL pricing queries, and SSE multi-agent timelines.",
+  alternates: {
+    canonical: "/notes",
+  },
+  openGraph: {
+    url: "/notes",
+    title: "Notes · Hasib",
+    description:
+      "Engineering notes and interactive diagrams on 120fps canvas rendering budgets, batched PostgreSQL pricing queries, and SSE multi-agent timelines.",
+  },
 };
 
 export default function NotesPage() {

@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Muttakin Islam Hasib — Senior Full Stack Engineer in Dhaka, Bangladesh with 7+ years building AI products, canvas editors, and multi-tenant SaaS.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    url: "/about",
+    title: "About · Hasib",
+    description:
+      "Muttakin Islam Hasib — Senior Full Stack Engineer in Dhaka, Bangladesh with 7+ years building AI products, canvas editors, and multi-tenant SaaS.",
+  },
 };
 
 export default function AboutPage() {
@@ -77,7 +86,7 @@ export default function AboutPage() {
         <dl className="grid grid-cols-2 gap-x-8 gap-y-5 border-y border-[var(--line)] py-6 sm:grid-cols-4">
           {profile.teams.map((entry, idx) => (
             <div key={entry.place} className="min-w-0 space-y-1">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.11em] text-[var(--accent)]">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.11em] text-[var(--accent-deep)]">
                 0{idx + 1} · {entry.place}
               </dt>
               <dd className="font-display text-base font-medium text-[var(--ink)]">
@@ -114,7 +123,7 @@ export default function AboutPage() {
                   key={group.label}
                   className="rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/55 p-5"
                 >
-                  <h3 className="label mb-3 text-[var(--accent)]">{group.label}</h3>
+                  <h3 className="label mb-3 text-[var(--accent-deep)]">{group.label}</h3>
                   <div className="flex flex-wrap gap-1.5">
                     {group.items.map((item) => (
                       <span
@@ -142,7 +151,7 @@ export default function AboutPage() {
                     {edu.degree}
                   </h3>
                   <div className="mt-1 text-sm text-[var(--ink-2)]">{edu.school}</div>
-                  <div className="mt-2 font-mono text-xs text-[var(--accent)]">{edu.note}</div>
+                  <div className="mt-2 font-mono text-xs text-[var(--accent-deep)]">{edu.note}</div>
                 </div>
               ))}
             </div>

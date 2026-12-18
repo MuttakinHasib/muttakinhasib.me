@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Direct contact channels, Resume PDF, and Dhaka GMT+6 availability for Muttakin Islam Hasib.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    url: "/contact",
+    title: "Contact · Hasib",
+    description:
+      "Direct contact channels, Resume PDF, and Dhaka GMT+6 availability for Muttakin Islam Hasib.",
+  },
 };
 
 export default function ContactPage() {

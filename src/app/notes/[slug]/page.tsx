@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getNote, notes } from "@/data/notes";
 import { getCaseStudy } from "@/data/case-studies";
-import { getRequestOrigin } from "@/lib/origin";
+import { getCanonicalOrigin } from "@/lib/origin";
+import { profile } from "@/data/profile";
 import { NoteDiagram } from "@/components/showcases/NoteDiagrams";
 import { CodeSnippetBlock } from "@/components/notes/CodeSnippetBlock";
 import { KineticHeading } from "@/components/motion/KineticHeading";
@@ -24,12 +25,17 @@ export async function generateMetadata({
   const note = getNote(slug);
   if (!note) return { title: "Note" };
 
-  const origin = await getRequestOrigin();
   return {
     title: note.title,
     description: note.summary,
     alternates: {
-      canonical: `${origin}/notes/${note.slug}`,
+      canonical: `/notes/${note.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: `/notes/${note.slug}`,
+      title: `${note.title} · Hasib`,
+      description: note.summary,
     },
   };
 }
@@ -44,9 +50,38 @@ export default async function NoteDetailPage({
   if (!note) notFound();
 
   const related = getCaseStudy(note.relatedCaseStudy);
+  const origin = getCanonicalOrigin();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: note.title,
+        description: note.summary,
+        url: `${origin}/notes/${note.slug}`,
+        author: {
+          "@type": "Person",
+          name: profile.name,
+          url: origin,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: origin },
+          { "@type": "ListItem", position: 2, name: "Notes", item: `${origin}/notes` },
+          { "@type": "ListItem", position: 3, name: note.title, item: `${origin}/notes/${note.slug}` },
+        ],
+      },
+    ],
+  };
 
   return (
     <article className="pt-[calc(var(--nav-h)+3rem)] pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="shell max-w-[960px] space-y-10">
         <div className="space-y-4">
           <div className="measure flex flex-wrap items-center gap-3 text-[var(--steel)]">
@@ -61,7 +96,7 @@ export default async function NoteDetailPage({
               <span>Notes</span>
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[var(--accent)]">{note.cropLabel}</span>
+            <span className="text-[var(--accent-deep)]">{note.cropLabel}</span>
             <span>{note.dateLabel}</span>
             <span>· {note.readTime}</span>
           </div>
@@ -80,7 +115,7 @@ export default async function NoteDetailPage({
 
         {/* Key takeaways */}
         <div className="rounded-[var(--radius-media)] border border-[var(--line)] bg-[var(--paper-2)]/60 p-6">
-          <h2 className="label mb-3 text-[var(--accent)]">Key takeaways</h2>
+          <h2 className="label mb-3 text-[var(--accent-deep)]">Key takeaways</h2>
           <ul className="space-y-2">
             {note.takeaways.map((point) => (
               <li key={point} className="flex gap-3 text-sm leading-relaxed text-[var(--ink)]">

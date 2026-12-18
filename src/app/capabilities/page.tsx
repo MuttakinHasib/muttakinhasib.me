@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   title: "Capabilities",
   description:
     "Eight engineering disciplines across React Flow canvas editors, AI agents, full-stack Next.js, multi-tenant NestJS backends, payments, browser IDEs, Kubernetes, and Expo mobile apps.",
+  alternates: {
+    canonical: "/capabilities",
+  },
+  openGraph: {
+    url: "/capabilities",
+    title: "Capabilities · Hasib",
+    description:
+      "Eight engineering disciplines across React Flow canvas editors, AI agents, full-stack Next.js, multi-tenant NestJS backends, payments, browser IDEs, Kubernetes, and Expo mobile apps.",
+  },
 };
 
 export default function CapabilitiesPage() {
@@ -67,7 +76,7 @@ export default function CapabilitiesPage() {
                 {/* Middle 6 cols: index, title, summary & detail */}
                 <div className="min-w-0 space-y-3 md:col-span-6">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="measure font-medium text-[var(--accent)]">{cap.index}</span>
+                    <span className="measure font-medium text-[var(--accent-deep)]">{cap.index}</span>
                     <span className="measure text-[var(--steel)]">{cap.proofMetric}</span>
                   </div>
                   <KineticHeading

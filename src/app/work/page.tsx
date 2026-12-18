@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "Work",
   description:
     "Five flagship engineering case studies and seven additional shipped systems across AI workflows, canvas editors, browser IDEs, and multi-tenant SaaS.",
+  alternates: {
+    canonical: "/work",
+  },
+  openGraph: {
+    url: "/work",
+    title: "Work · Hasib",
+    description:
+      "Five flagship engineering case studies and seven additional shipped systems across AI workflows, canvas editors, browser IDEs, and multi-tenant SaaS.",
+  },
 };
 
 export default function WorkPage() {
@@ -63,7 +72,7 @@ export default function WorkPage() {
                 key={`${item.company}-${item.title}`}
                 className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline"
               >
-                <div className="measure text-[var(--accent)] md:col-span-1">0{idx + 1}</div>
+                <div className="measure text-[var(--accent-deep)] md:col-span-1">0{idx + 1}</div>
                 <div className="label text-[var(--steel)] md:col-span-2">{item.company}</div>
                 <h3 className="display-4 text-[var(--ink)] md:col-span-4">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-[var(--ink-2)] md:col-span-5">

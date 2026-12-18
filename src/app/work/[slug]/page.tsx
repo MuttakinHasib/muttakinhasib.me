@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/data/case-studies";
-import { getRequestOrigin } from "@/lib/origin";
+import { getCanonicalOrigin } from "@/lib/origin";
+import { profile } from "@/data/profile";
 import { CaseStudyShowcase } from "@/components/showcases/CaseStudyShowcase";
 import { ArchitectureBlueprintGrid } from "@/components/showcases/ArchitectureBlueprintGrid";
 import { AppBuilderDeepDives } from "@/components/showcases/AppBuilderShowcase";
@@ -28,12 +29,17 @@ export async function generateMetadata({
   const study = getCaseStudy(slug);
   if (!study) return { title: "Case Study" };
 
-  const origin = await getRequestOrigin();
   return {
     title: study.title,
     description: study.seoDescription,
     alternates: {
-      canonical: `${origin}/work/${study.slug}`,
+      canonical: `/work/${study.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: `/work/${study.slug}`,
+      title: `${study.title} · Hasib`,
+      description: study.seoDescription,
     },
   };
 }
@@ -50,9 +56,38 @@ export default async function CaseStudyDetailPage({
   }
 
   const nextStudy = getNextCaseStudy(study.slug);
+  const origin = getCanonicalOrigin();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: study.title,
+        description: study.seoDescription,
+        url: `${origin}/work/${study.slug}`,
+        author: {
+          "@type": "Person",
+          name: profile.name,
+          url: origin,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: origin },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${origin}/work` },
+          { "@type": "ListItem", position: 3, name: study.title, item: `${origin}/work/${study.slug}` },
+        ],
+      },
+    ],
+  };
 
   return (
     <article className="pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. Hero: Eyebrow + Kinetic H1 + 12-col Summary & Visit Site CTA (metic.studio structure) */}
       <section
         data-chapter={study.shortTitle}
@@ -86,7 +121,7 @@ export default async function CaseStudyDetailPage({
               /
             </li>
             <li aria-current="page" className="flex items-center gap-2">
-              <span className="tabular-nums text-[var(--accent)]">{study.index}</span>
+              <span className="tabular-nums text-[var(--accent-deep)]">{study.index}</span>
               <span className="text-[var(--ink)]">{study.company}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{study.period}</span>

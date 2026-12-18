@@ -2,11 +2,10 @@ import React from "react";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { getRequestOrigin } from "@/lib/origin";
+import { getCanonicalOrigin } from "@/lib/origin";
 import { profile } from "@/data/profile";
 import { PortfolioProvider } from "@/components/providers/PortfolioProvider";
 import { TransitionProvider } from "@/components/providers/TransitionProvider";
-import { Preloader } from "@/components/chrome/Preloader";
 import { Header } from "@/components/chrome/Header";
 import { MenuDrawer } from "@/components/chrome/MenuDrawer";
 import { EdgeRulers } from "@/components/chrome/EdgeRulers";
@@ -40,10 +39,10 @@ const caveat = Caveat({
   subsets: ["latin"],
   weight: "variable",
   variable: "--font-caveat",
-  display: "optional",
+  display: "swap",
 });
 
-const INIT_SCRIPT = `(function(){try{var d=document.documentElement;var dark=localStorage.getItem('hasib-theme')==='dark';if(dark){d.dataset.theme='dark';}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',dark?'#0f0f11':'#f4f4f2');}if(sessionStorage.getItem('hasib-intro-seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-done');}}catch(e){}})();`;
+const INIT_SCRIPT = `(function(){try{var d=document.documentElement;var dark=localStorage.getItem('hasib-theme')==='dark';if(dark){d.dataset.theme='dark';}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',dark?'#0f0f11':'#f4f4f2');}}catch(e){}})();`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -56,33 +55,28 @@ export const viewport: Viewport = {
   ],
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const origin = await getRequestOrigin();
+const SITE_ORIGIN = getCanonicalOrigin();
 
-  return {
-    metadataBase: new URL(origin),
-    title: {
-      default: `${profile.name} — ${profile.title}`,
-      template: `%s · ${profile.shortName}`,
-    },
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
+  title: {
+    default: `${profile.name} — ${profile.title}`,
+    template: `%s · ${profile.shortName}`,
+  },
+  description: profile.description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: `${profile.wordmark}.`,
+    title: `${profile.name} — ${profile.title}`,
     description: profile.description,
-    alternates: {
-      canonical: origin,
-    },
-    openGraph: {
-      type: "website",
-      url: origin,
-      siteName: `${profile.wordmark}.`,
-      title: `${profile.name} — ${profile.title}`,
-      description: profile.description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${profile.name} — ${profile.title}`,
-      description: profile.description,
-    },
-  };
-}
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — ${profile.title}`,
+    description: profile.description,
+  },
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -106,7 +100,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             >
               Skip to main content
             </a>
-            <Preloader />
             <Header />
             <MenuDrawer />
             <EdgeRulers />

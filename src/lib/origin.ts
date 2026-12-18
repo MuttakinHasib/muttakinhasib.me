@@ -14,6 +14,19 @@ export const ALLOWED_HOSTS = new Set([
 const CANONICAL_ORIGIN = "https://muttakin.com";
 const DEFAULT_ORIGIN = CANONICAL_ORIGIN;
 
+export function getCanonicalOrigin(): string {
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (envUrl) {
+    return envUrl.replace(/\/+$/, "");
+  }
+
+  if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+
+  return DEFAULT_ORIGIN;
+}
+
 export function normalizeOriginFromHost(rawHost: string | null | undefined): string | null {
   if (!rawHost) return null;
   const first = rawHost.split(",")[0]?.trim().toLowerCase();
